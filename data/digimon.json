@@ -1,0 +1,3327 @@
+[
+  {
+    "id": 1,
+    "name": "Kuramon",
+    "stage": "In-Training I",
+    "attribute": "No Data",
+    "image": "/images/digimon/kuramon.png"
+  },
+  {
+    "id": 2,
+    "name": "Choromon",
+    "stage": "In-Training I",
+    "attribute": "No Data",
+    "image": "/images/digimon/choromon.png"
+  },
+  {
+    "id": 3,
+    "name": "Dodomon",
+    "stage": "In-Training I",
+    "attribute": "No Data",
+    "image": "/images/digimon/dodomon.png"
+  },
+  {
+    "id": 4,
+    "name": "Pabumon",
+    "stage": "In-Training I",
+    "attribute": "No Data",
+    "image": "/images/digimon/pabumon.png"
+  },
+  {
+    "id": 5,
+    "name": "Punimon",
+    "stage": "In-Training I",
+    "attribute": "No Data",
+    "image": "/images/digimon/punimon.png"
+  },
+  {
+    "id": 6,
+    "name": "Botamon",
+    "stage": "In-Training I",
+    "attribute": "No Data",
+    "image": "/images/digimon/botamon.png"
+  },
+  {
+    "id": 7,
+    "name": "Poyomon",
+    "stage": "In-Training I",
+    "attribute": "No Data",
+    "image": "/images/digimon/poyomon.png"
+  },
+  {
+    "id": 8,
+    "name": "Kapurimon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/kapurimon.png"
+  },
+  {
+    "id": 9,
+    "name": "Koromon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/koromon.png"
+  },
+  {
+    "id": 10,
+    "name": "Tanemon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/tanemon.png"
+  },
+  {
+    "id": 11,
+    "name": "Tsunomon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/tsunomon.png"
+  },
+  {
+    "id": 12,
+    "name": "Tsumemon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/tsumemon.png"
+  },
+  {
+    "id": 13,
+    "name": "Tokomon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/tokomon.png"
+  },
+  {
+    "id": 14,
+    "name": "Dorimon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/dorimon.png"
+  },
+  {
+    "id": 15,
+    "name": "Nyaromon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/nyaromon.png"
+  },
+  {
+    "id": 16,
+    "name": "Pagumon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/pagumon.png"
+  },
+  {
+    "id": 17,
+    "name": "Yokomon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/yokomon.png"
+  },
+  {
+    "id": 18,
+    "name": "Bukamon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/bukamon.png"
+  },
+  {
+    "id": 19,
+    "name": "Motimon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/motimon.png"
+  },
+  {
+    "id": 20,
+    "name": "Wanyamon",
+    "stage": "In-Training II",
+    "attribute": "No Data",
+    "image": "/images/digimon/wanyamon.png"
+  },
+  {
+    "id": 21,
+    "name": "Agumon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/agumon.png"
+  },
+  {
+    "id": 22,
+    "name": "Kudamon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/kudamon.png"
+  },
+  {
+    "id": 23,
+    "name": "Gomamon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/gomamon.png"
+  },
+  {
+    "id": 24,
+    "name": "Coronamon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/coronamon.png"
+  },
+  {
+    "id": 25,
+    "name": "Zubamon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/zubamon.png"
+  },
+  {
+    "id": 26,
+    "name": "Solarmon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/solarmon.png"
+  },
+  {
+    "id": 27,
+    "name": "Terriermon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/terriermon.png"
+  },
+  {
+    "id": 28,
+    "name": "Tentomon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/tentomon.png"
+  },
+  {
+    "id": 29,
+    "name": "ToyAgumon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/toyagumon.png"
+  },
+  {
+    "id": 30,
+    "name": "Tapirmon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/tapirmon.png"
+  },
+  {
+    "id": 31,
+    "name": "Hyokomon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/hyokomon.png"
+  },
+  {
+    "id": 32,
+    "name": "Biyomon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/biyomon.png"
+  },
+  {
+    "id": 33,
+    "name": "Falcomon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/falcomon.png"
+  },
+  {
+    "id": 34,
+    "name": "Salamon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/salamon.png"
+  },
+  {
+    "id": 35,
+    "name": "Bearmon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/bearmon.png"
+  },
+  {
+    "id": 36,
+    "name": "Penmon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/penmon.png"
+  },
+  {
+    "id": 37,
+    "name": "Monodramon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/monodramon.png"
+  },
+  {
+    "id": 38,
+    "name": "Ryudamon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ryudamon.png"
+  },
+  {
+    "id": 39,
+    "name": "Lucemon",
+    "stage": "Rookie",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/lucemon.png"
+  },
+  {
+    "id": 40,
+    "name": "Elecmon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/elecmon.png"
+  },
+  {
+    "id": 41,
+    "name": "Gaomon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/gaomon.png"
+  },
+  {
+    "id": 42,
+    "name": "Crabmon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/crabmon.png"
+  },
+  {
+    "id": 43,
+    "name": "Gabumon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/gabumon.png"
+  },
+  {
+    "id": 44,
+    "name": "Kamemon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/kamemon.png"
+  },
+  {
+    "id": 45,
+    "name": "Kokuwamon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/kokuwamon.png"
+  },
+  {
+    "id": 46,
+    "name": "Gotsumon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/gotsumon.png"
+  },
+  {
+    "id": 47,
+    "name": "Kotemon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/kotemon.png"
+  },
+  {
+    "id": 48,
+    "name": "Shoutmon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/shoutmon.png"
+  },
+  {
+    "id": 49,
+    "name": "Dracomon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/dracomon.png"
+  },
+  {
+    "id": 50,
+    "name": "Dorumon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/dorumon.png"
+  },
+  {
+    "id": 51,
+    "name": "Patamon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/patamon.png"
+  },
+  {
+    "id": 52,
+    "name": "Huckmon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/huckmon.png"
+  },
+  {
+    "id": 53,
+    "name": "Palmon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/palmon.png"
+  },
+  {
+    "id": 54,
+    "name": "Floramon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/floramon.png"
+  },
+  {
+    "id": 55,
+    "name": "Muchomon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/muchomon.png"
+  },
+  {
+    "id": 56,
+    "name": "Lalamon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/lalamon.png"
+  },
+  {
+    "id": 57,
+    "name": "Lunamon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/lunamon.png"
+  },
+  {
+    "id": 58,
+    "name": "Renamon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/renamon.png"
+  },
+  {
+    "id": 59,
+    "name": "Lopmon",
+    "stage": "Rookie",
+    "attribute": "Data",
+    "image": "/images/digimon/lopmon.png"
+  },
+  {
+    "id": 60,
+    "name": "Impmon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/impmon.png"
+  },
+  {
+    "id": 61,
+    "name": "Otamamon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/otamamon.png"
+  },
+  {
+    "id": 62,
+    "name": "Gazimon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/gazimon.png"
+  },
+  {
+    "id": 63,
+    "name": "Gizamon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/gizamon.png"
+  },
+  {
+    "id": 64,
+    "name": "Guilmon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/guilmon.png"
+  },
+  {
+    "id": 65,
+    "name": "Goblimon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/goblimon.png"
+  },
+  {
+    "id": 66,
+    "name": "Shamamon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/shamamon.png"
+  },
+  {
+    "id": 67,
+    "name": "Syakomon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/syakomon.png"
+  },
+  {
+    "id": 68,
+    "name": "SnowGoblimon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/snowgoblimon.png"
+  },
+  {
+    "id": 69,
+    "name": "Chuumon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/chuumon.png"
+  },
+  {
+    "id": 70,
+    "name": "Dracmon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/dracmon.png"
+  },
+  {
+    "id": 71,
+    "name": "Hagurumon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/hagurumon.png"
+  },
+  {
+    "id": 72,
+    "name": "DemiDevimon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/demidevimon.png"
+  },
+  {
+    "id": 73,
+    "name": "FunBeemon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/funbeemon.png"
+  },
+  {
+    "id": 74,
+    "name": "Betamon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/betamon.png"
+  },
+  {
+    "id": 75,
+    "name": "Mushroomon",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/mushroomon.png"
+  },
+  {
+    "id": 76,
+    "name": "Armadillomon",
+    "stage": "Rookie",
+    "attribute": "Free",
+    "image": "/images/digimon/armadillomon.png"
+  },
+  {
+    "id": 77,
+    "name": "Veemon",
+    "stage": "Rookie",
+    "attribute": "Free",
+    "image": "/images/digimon/veemon.png"
+  },
+  {
+    "id": 78,
+    "name": "Hawkmon",
+    "stage": "Rookie",
+    "attribute": "Free",
+    "image": "/images/digimon/hawkmon.png"
+  },
+  {
+    "id": 79,
+    "name": "Wormmon",
+    "stage": "Rookie",
+    "attribute": "Free",
+    "image": "/images/digimon/wormmon.png"
+  },
+  {
+    "id": 80,
+    "name": "Keramon",
+    "stage": "Rookie",
+    "attribute": "Unknown",
+    "image": "/images/digimon/keramon.png"
+  },
+  {
+    "id": 81,
+    "name": "Aegiomon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/aegiomon.png"
+  },
+  {
+    "id": 82,
+    "name": "Ikkakumon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ikkakumon.png"
+  },
+  {
+    "id": 83,
+    "name": "Airdramon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/airdramon.png"
+  },
+  {
+    "id": 84,
+    "name": "Angemon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/angemon.png"
+  },
+  {
+    "id": 85,
+    "name": "Kabuterimon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/kabuterimon.png"
+  },
+  {
+    "id": 86,
+    "name": "Gargomon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/gargomon.png"
+  },
+  {
+    "id": 87,
+    "name": "Garurumon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/garurumon.png"
+  },
+  {
+    "id": 88,
+    "name": "Ginryumon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ginryumon.png"
+  },
+  {
+    "id": 89,
+    "name": "Grizzlymon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/grizzlymon.png"
+  },
+  {
+    "id": 90,
+    "name": "Greymon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/greymon.png"
+  },
+  {
+    "id": 91,
+    "name": "Coredramon (Blue)",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/coredramon-blue.png"
+  },
+  {
+    "id": 92,
+    "name": "GeoGreymon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/geogreymon.png"
+  },
+  {
+    "id": 93,
+    "name": "Strikedramon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/strikedramon.png"
+  },
+  {
+    "id": 94,
+    "name": "Snimon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/snimon.png"
+  },
+  {
+    "id": 95,
+    "name": "ZubaEagermon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/zubaeagermon.png"
+  },
+  {
+    "id": 96,
+    "name": "Sorcermon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/sorcermon.png"
+  },
+  {
+    "id": 97,
+    "name": "Gatomon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/gatomon.png"
+  },
+  {
+    "id": 98,
+    "name": "Dobermon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/dobermon.png"
+  },
+  {
+    "id": 99,
+    "name": "Birdramon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/birdramon.png"
+  },
+  {
+    "id": 100,
+    "name": "Firamon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/firamon.png"
+  },
+  {
+    "id": 101,
+    "name": "Veedramon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/veedramon.png"
+  },
+  {
+    "id": 102,
+    "name": "Buraimon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/buraimon.png"
+  },
+  {
+    "id": 103,
+    "name": "Peckmon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/peckmon.png"
+  },
+  {
+    "id": 104,
+    "name": "Mojyamon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/mojyamon.png"
+  },
+  {
+    "id": 105,
+    "name": "Frigimon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/frigimon.png"
+  },
+  {
+    "id": 106,
+    "name": "Unimon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/unimon.png"
+  },
+  {
+    "id": 107,
+    "name": "Raptordramon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/raptordramon.png"
+  },
+  {
+    "id": 108,
+    "name": "Deputymon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/deputymon.png"
+  },
+  {
+    "id": 109,
+    "name": "Leomon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/leomon.png"
+  },
+  {
+    "id": 110,
+    "name": "Reppamon",
+    "stage": "Champion",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/reppamon.png"
+  },
+  {
+    "id": 111,
+    "name": "Icemon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/icemon.png"
+  },
+  {
+    "id": 112,
+    "name": "Wizardmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/wizardmon.png"
+  },
+  {
+    "id": 113,
+    "name": "Witchmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/witchmon.png"
+  },
+  {
+    "id": 114,
+    "name": "Gaogamon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/gaogamon.png"
+  },
+  {
+    "id": 115,
+    "name": "Gawappamon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/gawappamon.png"
+  },
+  {
+    "id": 116,
+    "name": "Kiwimon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/kiwimon.png"
+  },
+  {
+    "id": 117,
+    "name": "Kyubimon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/kyubimon.png"
+  },
+  {
+    "id": 118,
+    "name": "Clockmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/clockmon.png"
+  },
+  {
+    "id": 119,
+    "name": "Centarumon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/centarumon.png"
+  },
+  {
+    "id": 120,
+    "name": "Sunflowmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/sunflowmon.png"
+  },
+  {
+    "id": 121,
+    "name": "Seadramon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/seadramon.png"
+  },
+  {
+    "id": 122,
+    "name": "Coelamon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/coelamon.png"
+  },
+  {
+    "id": 123,
+    "name": "Shellmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/shellmon.png"
+  },
+  {
+    "id": 124,
+    "name": "Starmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/starmon.png"
+  },
+  {
+    "id": 125,
+    "name": "Tankmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/tankmon.png"
+  },
+  {
+    "id": 126,
+    "name": "MudFrigimon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/mudfrigimon.png"
+  },
+  {
+    "id": 127,
+    "name": "Dinohyumon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/dinohyumon.png"
+  },
+  {
+    "id": 128,
+    "name": "Tyrannomon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/tyrannomon.png"
+  },
+  {
+    "id": 129,
+    "name": "Turuiemon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/turuiemon.png"
+  },
+  {
+    "id": 130,
+    "name": "Togemon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/togemon.png"
+  },
+  {
+    "id": 131,
+    "name": "Drimogemon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/drimogemon.png"
+  },
+  {
+    "id": 132,
+    "name": "Dorugamon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/dorugamon.png"
+  },
+  {
+    "id": 133,
+    "name": "BaoHuckmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/baohuckmon.png"
+  },
+  {
+    "id": 134,
+    "name": "Blimpmon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/blimpmon.png"
+  },
+  {
+    "id": 135,
+    "name": "Meramon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/meramon.png"
+  },
+  {
+    "id": 136,
+    "name": "Monochromon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/monochromon.png"
+  },
+  {
+    "id": 137,
+    "name": "Lekismon",
+    "stage": "Champion",
+    "attribute": "Data",
+    "image": "/images/digimon/lekismon.png"
+  },
+  {
+    "id": 138,
+    "name": "IceDevimon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/icedevimon.png"
+  },
+  {
+    "id": 139,
+    "name": "Wendigomon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/wendigomon.png"
+  },
+  {
+    "id": 140,
+    "name": "Woodmon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/woodmon.png"
+  },
+  {
+    "id": 141,
+    "name": "Ogremon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/ogremon.png"
+  },
+  {
+    "id": 142,
+    "name": "Octomon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/octomon.png"
+  },
+  {
+    "id": 143,
+    "name": "Guardromon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/guardromon.png"
+  },
+  {
+    "id": 144,
+    "name": "ShellNumemon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/shellnumemon.png"
+  },
+  {
+    "id": 145,
+    "name": "Growlmon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/growlmon.png"
+  },
+  {
+    "id": 146,
+    "name": "Kuwagamon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/kuwagamon.png"
+  },
+  {
+    "id": 147,
+    "name": "Gekomon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/gekomon.png"
+  },
+  {
+    "id": 148,
+    "name": "Geremon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/geremon.png"
+  },
+  {
+    "id": 149,
+    "name": "Coredramon (Green)",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/coredramon-green.png"
+  },
+  {
+    "id": 150,
+    "name": "GoldNumemon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/goldnumemon.png"
+  },
+  {
+    "id": 151,
+    "name": "Golemon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/golemon.png"
+  },
+  {
+    "id": 152,
+    "name": "Cyclonemon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/cyclonemon.png"
+  },
+  {
+    "id": 153,
+    "name": "Sangloupmon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/sangloupmon.png"
+  },
+  {
+    "id": 154,
+    "name": "Sukamon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/sukamon.png"
+  },
+  {
+    "id": 155,
+    "name": "Tuskmon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/tuskmon.png"
+  },
+  {
+    "id": 156,
+    "name": "Devimon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/devimon.png"
+  },
+  {
+    "id": 157,
+    "name": "Deltamon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/deltamon.png"
+  },
+  {
+    "id": 158,
+    "name": "Dokugumon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/dokugumon.png"
+  },
+  {
+    "id": 159,
+    "name": "Nanimon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/nanimon.png"
+  },
+  {
+    "id": 160,
+    "name": "Numemon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/numemon.png"
+  },
+  {
+    "id": 161,
+    "name": "Bakemon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/bakemon.png"
+  },
+  {
+    "id": 162,
+    "name": "Hyogamon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/hyogamon.png"
+  },
+  {
+    "id": 163,
+    "name": "Fugamon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/fugamon.png"
+  },
+  {
+    "id": 164,
+    "name": "Flymon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/flymon.png"
+  },
+  {
+    "id": 165,
+    "name": "PlatinumSukamon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/platinumsukamon.png"
+  },
+  {
+    "id": 166,
+    "name": "BlackGatomon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/blackgatomon.png"
+  },
+  {
+    "id": 167,
+    "name": "Vegiemon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/vegiemon.png"
+  },
+  {
+    "id": 168,
+    "name": "Minotarumon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/minotarumon.png"
+  },
+  {
+    "id": 169,
+    "name": "Musyamon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/musyamon.png"
+  },
+  {
+    "id": 170,
+    "name": "Mekanorimon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/mekanorimon.png"
+  },
+  {
+    "id": 171,
+    "name": "Raremon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/raremon.png"
+  },
+  {
+    "id": 172,
+    "name": "Waspmon",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/waspmon.png"
+  },
+  {
+    "id": 173,
+    "name": "Aquilamon",
+    "stage": "Champion",
+    "attribute": "Free",
+    "image": "/images/digimon/aquilamon.png"
+  },
+  {
+    "id": 174,
+    "name": "Ankylomon",
+    "stage": "Champion",
+    "attribute": "Free",
+    "image": "/images/digimon/ankylomon.png"
+  },
+  {
+    "id": 175,
+    "name": "ExVeemon",
+    "stage": "Champion",
+    "attribute": "Free",
+    "image": "/images/digimon/exveemon.png"
+  },
+  {
+    "id": 176,
+    "name": "Guardromon (Gold)",
+    "stage": "Champion",
+    "attribute": "Free",
+    "image": "/images/digimon/guardromon-gold.png"
+  },
+  {
+    "id": 177,
+    "name": "Stingmon",
+    "stage": "Champion",
+    "attribute": "Free",
+    "image": "/images/digimon/stingmon.png"
+  },
+  {
+    "id": 178,
+    "name": "Kurisarimon",
+    "stage": "Champion",
+    "attribute": "Unknown",
+    "image": "/images/digimon/kurisarimon.png"
+  },
+  {
+    "id": 179,
+    "name": "Submarimon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/submarimon.png"
+  },
+  {
+    "id": 180,
+    "name": "Shurimon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/shurimon.png"
+  },
+  {
+    "id": 181,
+    "name": "Digmon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/digmon.png"
+  },
+  {
+    "id": 182,
+    "name": "Nefertimon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/nefertimon.png"
+  },
+  {
+    "id": 183,
+    "name": "Flamedramon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/flamedramon.png"
+  },
+  {
+    "id": 184,
+    "name": "Pegasusmon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/pegasusmon.png"
+  },
+  {
+    "id": 185,
+    "name": "Halsemon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/halsemon.png"
+  },
+  {
+    "id": 186,
+    "name": "Lighdramon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/lighdramon.png"
+  },
+  {
+    "id": 187,
+    "name": "Agunimon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/agunimon.png"
+  },
+  {
+    "id": 188,
+    "name": "Lobomon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/lobomon.png"
+  },
+  {
+    "id": 189,
+    "name": "Lanamon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/lanamon.png"
+  },
+  {
+    "id": 190,
+    "name": "BurningGreymon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/burninggreymon.png"
+  },
+  {
+    "id": 191,
+    "name": "Calmaramon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/calmaramon.png"
+  },
+  {
+    "id": 192,
+    "name": "KendoGarurumon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/kendogarurumon.png"
+  },
+  {
+    "id": 193,
+    "name": "Aegiochusmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/aegiochusmon.png"
+  },
+  {
+    "id": 194,
+    "name": "Aegiochusmon: Green",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/aegiochusmon-green.png"
+  },
+  {
+    "id": 195,
+    "name": "Aegiochusmon: Dark",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/aegiochusmon-dark.png"
+  },
+  {
+    "id": 196,
+    "name": "Aegiochusmon: Blue",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/aegiochusmon-blue.png"
+  },
+  {
+    "id": 197,
+    "name": "Aegiochusmon: Holy",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/aegiochusmon-holy.png"
+  },
+  {
+    "id": 198,
+    "name": "MegaKabuterimon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/megakabuterimon.png"
+  },
+  {
+    "id": 199,
+    "name": "Andromon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/andromon.png"
+  },
+  {
+    "id": 200,
+    "name": "Wingdramon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/wingdramon.png"
+  },
+  {
+    "id": 201,
+    "name": "AeroVeedramon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/aeroveedramon.png"
+  },
+  {
+    "id": 202,
+    "name": "ExTyrannomon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/extyrannomon.png"
+  },
+  {
+    "id": 203,
+    "name": "Angewomon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/angewomon.png"
+  },
+  {
+    "id": 204,
+    "name": "Garudamon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/garudamon.png"
+  },
+  {
+    "id": 205,
+    "name": "GrapLeomon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/grapleomon.png"
+  },
+  {
+    "id": 206,
+    "name": "Grademon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/grademon.png"
+  },
+  {
+    "id": 207,
+    "name": "GreatGrizzlymon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/greatgrizzlymon.png"
+  },
+  {
+    "id": 208,
+    "name": "Cerberusmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/cerberusmon.png"
+  },
+  {
+    "id": 209,
+    "name": "Cerberusmon WM",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/cerberusmon-wm.png"
+  },
+  {
+    "id": 210,
+    "name": "Cyberdramon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/cyberdramon.png"
+  },
+  {
+    "id": 211,
+    "name": "JewelBeemon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/jewelbeemon.png"
+  },
+  {
+    "id": 212,
+    "name": "Zudomon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/zudomon.png"
+  },
+  {
+    "id": 213,
+    "name": "Chirinmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/chirinmon.png"
+  },
+  {
+    "id": 214,
+    "name": "Duramon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/duramon.png"
+  },
+  {
+    "id": 215,
+    "name": "Parrotmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/parrotmon.png"
+  },
+  {
+    "id": 216,
+    "name": "IceLeomon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/iceleomon.png"
+  },
+  {
+    "id": 217,
+    "name": "Hisyaryumon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/hisyaryumon.png"
+  },
+  {
+    "id": 218,
+    "name": "Butenmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/butenmon.png"
+  },
+  {
+    "id": 219,
+    "name": "Flaremon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/flaremon.png"
+  },
+  {
+    "id": 220,
+    "name": "Whamon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/whamon.png"
+  },
+  {
+    "id": 221,
+    "name": "MagnaAngemon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/magnaangemon.png"
+  },
+  {
+    "id": 222,
+    "name": "Mammothmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/mammothmon.png"
+  },
+  {
+    "id": 223,
+    "name": "MetalGreymon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/metalgreymon.png"
+  },
+  {
+    "id": 224,
+    "name": "Monzaemon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/monzaemon.png"
+  },
+  {
+    "id": 225,
+    "name": "Crowmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/crowmon.png"
+  },
+  {
+    "id": 226,
+    "name": "RizeGreymon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/rizegreymon.png"
+  },
+  {
+    "id": 227,
+    "name": "Rapidmon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/rapidmon.png"
+  },
+  {
+    "id": 228,
+    "name": "LoaderLeomon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/loaderleomon.png"
+  },
+  {
+    "id": 229,
+    "name": "WereGarurumon",
+    "stage": "Ultimate",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/weregarurumon.png"
+  },
+  {
+    "id": 230,
+    "name": "Scorpiomon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/scorpiomon.png"
+  },
+  {
+    "id": 231,
+    "name": "Enbarrmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/enbarrmon.png"
+  },
+  {
+    "id": 232,
+    "name": "Antylamon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/antylamon.png"
+  },
+  {
+    "id": 233,
+    "name": "Meteormon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/meteormon.png"
+  },
+  {
+    "id": 234,
+    "name": "OmniShoutmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/omnishoutmon.png"
+  },
+  {
+    "id": 235,
+    "name": "Kimeramon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/kimeramon.png"
+  },
+  {
+    "id": 236,
+    "name": "CatchMamemon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/catchmamemon.png"
+  },
+  {
+    "id": 237,
+    "name": "Crescemon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/crescemon.png"
+  },
+  {
+    "id": 238,
+    "name": "SuperStarmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/superstarmon.png"
+  },
+  {
+    "id": 239,
+    "name": "SkullBaluchimon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/skullbaluchimon.png"
+  },
+  {
+    "id": 240,
+    "name": "SaviorHuckmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/saviorhuckmon.png"
+  },
+  {
+    "id": 241,
+    "name": "Sirenmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/sirenmon.png"
+  },
+  {
+    "id": 242,
+    "name": "Taomon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/taomon.png"
+  },
+  {
+    "id": 243,
+    "name": "Digitamamon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/digitamamon.png"
+  },
+  {
+    "id": 244,
+    "name": "SkullMeramon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/skullmeramon.png"
+  },
+  {
+    "id": 245,
+    "name": "Deramon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/deramon.png"
+  },
+  {
+    "id": 246,
+    "name": "Triceramon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/triceramon.png"
+  },
+  {
+    "id": 247,
+    "name": "DoruGreymon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/dorugreymon.png"
+  },
+  {
+    "id": 248,
+    "name": "Knightmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/knightmon.png"
+  },
+  {
+    "id": 249,
+    "name": "Divermon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/divermon.png"
+  },
+  {
+    "id": 250,
+    "name": "Pandamon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/pandamon.png"
+  },
+  {
+    "id": 251,
+    "name": "Pumpkinmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/pumpkinmon.png"
+  },
+  {
+    "id": 252,
+    "name": "BigMamemon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/bigmamemon.png"
+  },
+  {
+    "id": 253,
+    "name": "Piximon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/piximon.png"
+  },
+  {
+    "id": 254,
+    "name": "HippoGryphonmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/hippogryphonmon.png"
+  },
+  {
+    "id": 255,
+    "name": "Brachiomon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/brachiomon.png"
+  },
+  {
+    "id": 256,
+    "name": "Volcanomon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/volcanomon.png"
+  },
+  {
+    "id": 257,
+    "name": "MasterBlimpmon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/masterblimpmon.png"
+  },
+  {
+    "id": 258,
+    "name": "MachGaogamon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/machgaogamon.png"
+  },
+  {
+    "id": 259,
+    "name": "Mamemon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/mamemon.png"
+  },
+  {
+    "id": 260,
+    "name": "MegaSeadramon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/megaseadramon.png"
+  },
+  {
+    "id": 261,
+    "name": "MetalMamemon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/metalmamemon.png"
+  },
+  {
+    "id": 262,
+    "name": "Lilamon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/lilamon.png"
+  },
+  {
+    "id": 263,
+    "name": "Lillymon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/lillymon.png"
+  },
+  {
+    "id": 264,
+    "name": "Locomon",
+    "stage": "Ultimate",
+    "attribute": "Data",
+    "image": "/images/digimon/locomon.png"
+  },
+  {
+    "id": 265,
+    "name": "Astamon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/astamon.png"
+  },
+  {
+    "id": 266,
+    "name": "Arukenimon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/arukenimon.png"
+  },
+  {
+    "id": 267,
+    "name": "Myotismon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/myotismon.png"
+  },
+  {
+    "id": 268,
+    "name": "Etemon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/etemon.png"
+  },
+  {
+    "id": 269,
+    "name": "Okuwamon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/okuwamon.png"
+  },
+  {
+    "id": 270,
+    "name": "Orochimon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/orochimon.png"
+  },
+  {
+    "id": 271,
+    "name": "Garbagemon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/garbagemon.png"
+  },
+  {
+    "id": 272,
+    "name": "Gigadramon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/gigadramon.png"
+  },
+  {
+    "id": 273,
+    "name": "CannonBeemon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/cannonbeemon.png"
+  },
+  {
+    "id": 274,
+    "name": "Groundramon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/groundramon.png"
+  },
+  {
+    "id": 275,
+    "name": "Sharkmon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/sharkmon.png"
+  },
+  {
+    "id": 276,
+    "name": "Shaujinmon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/shaujinmon.png"
+  },
+  {
+    "id": 277,
+    "name": "Cherrymon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/cherrymon.png"
+  },
+  {
+    "id": 278,
+    "name": "SkullGreymon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/skullgreymon.png"
+  },
+  {
+    "id": 279,
+    "name": "SkullSatamon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/skullsatamon.png"
+  },
+  {
+    "id": 280,
+    "name": "SkullSeadramon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/skullseadramon.png"
+  },
+  {
+    "id": 281,
+    "name": "DarkSuperStarmon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/darksuperstarmon.png"
+  },
+  {
+    "id": 282,
+    "name": "Dragomon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/dragomon.png"
+  },
+  {
+    "id": 283,
+    "name": "Tankdramon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/tankdramon.png"
+  },
+  {
+    "id": 284,
+    "name": "ShogunGekomon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/shogungekomon.png"
+  },
+  {
+    "id": 285,
+    "name": "Datamon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/datamon.png"
+  },
+  {
+    "id": 286,
+    "name": "Phantomon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/phantomon.png"
+  },
+  {
+    "id": 287,
+    "name": "BlackKingNumemon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/blackkingnumemon.png"
+  },
+  {
+    "id": 288,
+    "name": "BlueMeramon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/bluemeramon.png"
+  },
+  {
+    "id": 289,
+    "name": "Vademon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/vademon.png"
+  },
+  {
+    "id": 290,
+    "name": "Matadormon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/matadormon.png"
+  },
+  {
+    "id": 291,
+    "name": "Mummymon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/mummymon.png"
+  },
+  {
+    "id": 292,
+    "name": "Mistymon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/mistymon.png"
+  },
+  {
+    "id": 293,
+    "name": "Megadramon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/megadramon.png"
+  },
+  {
+    "id": 294,
+    "name": "WarGrowlmon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/wargrowlmon.png"
+  },
+  {
+    "id": 295,
+    "name": "MetalTyrannomon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/metaltyrannomon.png"
+  },
+  {
+    "id": 296,
+    "name": "Lucemon CM",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/lucemon-cm.png"
+  },
+  {
+    "id": 297,
+    "name": "LadyDevimon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/ladydevimon.png"
+  },
+  {
+    "id": 298,
+    "name": "Wisemon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/wisemon.png"
+  },
+  {
+    "id": 299,
+    "name": "WaruSeadramon",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/waruseadramon.png"
+  },
+  {
+    "id": 300,
+    "name": "Shakkoumon",
+    "stage": "Ultimate",
+    "attribute": "Free",
+    "image": "/images/digimon/shakkoumon.png"
+  },
+  {
+    "id": 301,
+    "name": "Silphymon",
+    "stage": "Ultimate",
+    "attribute": "Free",
+    "image": "/images/digimon/silphymon.png"
+  },
+  {
+    "id": 302,
+    "name": "Dinobeemon",
+    "stage": "Ultimate",
+    "attribute": "Free",
+    "image": "/images/digimon/dinobeemon.png"
+  },
+  {
+    "id": 303,
+    "name": "Paildramon",
+    "stage": "Ultimate",
+    "attribute": "Free",
+    "image": "/images/digimon/paildramon.png"
+  },
+  {
+    "id": 304,
+    "name": "Infermon",
+    "stage": "Ultimate",
+    "attribute": "Unknown",
+    "image": "/images/digimon/infermon.png"
+  },
+  {
+    "id": 305,
+    "name": "Aldamon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/aldamon.png"
+  },
+  {
+    "id": 306,
+    "name": "Beowolfmon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/beowolfmon.png"
+  },
+  {
+    "id": 307,
+    "name": "Apollomon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/apollomon.png"
+  },
+  {
+    "id": 308,
+    "name": "Alphamon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/alphamon.png"
+  },
+  {
+    "id": 309,
+    "name": "UlforceVeedramon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ulforceveedramon.png"
+  },
+  {
+    "id": 310,
+    "name": "Varodurumon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/varodurumon.png"
+  },
+  {
+    "id": 311,
+    "name": "Venusmon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/venusmon.png"
+  },
+  {
+    "id": 312,
+    "name": "WarGreymon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/wargreymon.png"
+  },
+  {
+    "id": 313,
+    "name": "Ouryumon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ouryumon.png"
+  },
+  {
+    "id": 314,
+    "name": "Ophanimon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ophanimon.png"
+  },
+  {
+    "id": 315,
+    "name": "ClavisAngemon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/clavisangemon.png"
+  },
+  {
+    "id": 316,
+    "name": "Craniamon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/craniamon.png"
+  },
+  {
+    "id": 317,
+    "name": "Eaglemon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/eaglemon.png"
+  },
+  {
+    "id": 318,
+    "name": "Chronomon HM",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/chronomon-hm.png"
+  },
+  {
+    "id": 319,
+    "name": "Cherubimon (Black)",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/cherubimon-black.png"
+  },
+  {
+    "id": 320,
+    "name": "Cherubimon (Good)",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/cherubimon-good.png"
+  },
+  {
+    "id": 321,
+    "name": "Goldramon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/goldramon.png"
+  },
+  {
+    "id": 322,
+    "name": "ShineGreymon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/shinegreymon.png"
+  },
+  {
+    "id": 323,
+    "name": "Justimon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/justimon.png"
+  },
+  {
+    "id": 324,
+    "name": "SkullMammothmon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/skullmammothmon.png"
+  },
+  {
+    "id": 325,
+    "name": "SlashAngemon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/slashangemon.png"
+  },
+  {
+    "id": 326,
+    "name": "Kentaurosmon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/kentaurosmon.png"
+  },
+  {
+    "id": 327,
+    "name": "Slayerdramon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/slayerdramon.png"
+  },
+  {
+    "id": 328,
+    "name": "Seraphimon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/seraphimon.png"
+  },
+  {
+    "id": 329,
+    "name": "MegaGargomon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/megagargomon.png"
+  },
+  {
+    "id": 330,
+    "name": "Durandamon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/durandamon.png"
+  },
+  {
+    "id": 331,
+    "name": "Neptunemon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/neptunemon.png"
+  },
+  {
+    "id": 332,
+    "name": "HiAndromon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/hiandromon.png"
+  },
+  {
+    "id": 333,
+    "name": "BanchoLeomon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/bancholeomon.png"
+  },
+  {
+    "id": 334,
+    "name": "HerculesKabuterimon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/herculeskabuterimon.png"
+  },
+  {
+    "id": 335,
+    "name": "Phoenixmon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/phoenixmon.png"
+  },
+  {
+    "id": 336,
+    "name": "Magnadramon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/magnadramon.png"
+  },
+  {
+    "id": 337,
+    "name": "Mastemon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/mastemon.png"
+  },
+  {
+    "id": 338,
+    "name": "MarineAngemon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/marineangemon.png"
+  },
+  {
+    "id": 339,
+    "name": "Marsmon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/marsmon.png"
+  },
+  {
+    "id": 340,
+    "name": "Jupitermon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/jupitermon.png"
+  },
+  {
+    "id": 341,
+    "name": "Ravemon",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ravemon.png"
+  },
+  {
+    "id": 342,
+    "name": "UltimateBrachiomon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/ultimatebrachiomon.png"
+  },
+  {
+    "id": 343,
+    "name": "Vulcanusmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/vulcanusmon.png"
+  },
+  {
+    "id": 344,
+    "name": "Gankoomon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/gankoomon.png"
+  },
+  {
+    "id": 345,
+    "name": "Kuzuhamon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/kuzuhamon.png"
+  },
+  {
+    "id": 346,
+    "name": "GroundLocomon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/groundlocomon.png"
+  },
+  {
+    "id": 347,
+    "name": "Gryphonmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/gryphonmon.png"
+  },
+  {
+    "id": 348,
+    "name": "Ceresmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/ceresmon.png"
+  },
+  {
+    "id": 349,
+    "name": "Ceresmon Medium",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/ceresmon-medium.png"
+  },
+  {
+    "id": 350,
+    "name": "SaberLeomon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/saberleomon.png"
+  },
+  {
+    "id": 351,
+    "name": "Sakuyamon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/sakuyamon.png"
+  },
+  {
+    "id": 352,
+    "name": "Jesmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/jesmon.png"
+  },
+  {
+    "id": 353,
+    "name": "JumboGamemon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/jumbogamemon.png"
+  },
+  {
+    "id": 354,
+    "name": "Dianamon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/dianamon.png"
+  },
+  {
+    "id": 355,
+    "name": "Dynasmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/dynasmon.png"
+  },
+  {
+    "id": 356,
+    "name": "Leopardmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/leopardmon.png"
+  },
+  {
+    "id": 357,
+    "name": "Leopardmon LM",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/leopardmon-lm.png"
+  },
+  {
+    "id": 358,
+    "name": "Dorugoramon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/dorugoramon.png"
+  },
+  {
+    "id": 359,
+    "name": "PileVolcanomon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/pilevolcanomon.png"
+  },
+  {
+    "id": 360,
+    "name": "PrinceMamemon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/princemamemon.png"
+  },
+  {
+    "id": 361,
+    "name": "Plesiomon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/plesiomon.png"
+  },
+  {
+    "id": 362,
+    "name": "Boltmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/boltmon.png"
+  },
+  {
+    "id": 363,
+    "name": "MirageGaogamon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/miragegaogamon.png"
+  },
+  {
+    "id": 364,
+    "name": "MetalGarurumon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/metalgarurumon.png"
+  },
+  {
+    "id": 365,
+    "name": "MetalSeadramon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/metalseadramon.png"
+  },
+  {
+    "id": 366,
+    "name": "MedievalGallantmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/medievalgallantmon.png"
+  },
+  {
+    "id": 367,
+    "name": "Rosemon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/rosemon.png"
+  },
+  {
+    "id": 368,
+    "name": "Lotosmon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/lotosmon.png"
+  },
+  {
+    "id": 369,
+    "name": "AvengeKidmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/avengekidmon.png"
+  },
+  {
+    "id": 370,
+    "name": "Ebemon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/ebemon.png"
+  },
+  {
+    "id": 371,
+    "name": "VenomMyotismon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/venommyotismon.png"
+  },
+  {
+    "id": 372,
+    "name": "AncientWisemon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/ancientwisemon.png"
+  },
+  {
+    "id": 373,
+    "name": "Gaiomon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/gaiomon.png"
+  },
+  {
+    "id": 374,
+    "name": "ChaosGallantmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/chaosgallantmon.png"
+  },
+  {
+    "id": 375,
+    "name": "Chaosdramon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/chaosdramon.png"
+  },
+  {
+    "id": 376,
+    "name": "Callismon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/callismon.png"
+  },
+  {
+    "id": 377,
+    "name": "Gundramon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/gundramon.png"
+  },
+  {
+    "id": 378,
+    "name": "KingEtemon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/kingetemon.png"
+  },
+  {
+    "id": 379,
+    "name": "GranDracmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/grandracmon.png"
+  },
+  {
+    "id": 380,
+    "name": "Chronomon DM",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/chronomon-dm.png"
+  },
+  {
+    "id": 381,
+    "name": "Zanbamon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/zanbamon.png"
+  },
+  {
+    "id": 382,
+    "name": "ZombiePlutomon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/zombieplutomon.png"
+  },
+  {
+    "id": 383,
+    "name": "Darkdramon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/darkdramon.png"
+  },
+  {
+    "id": 384,
+    "name": "TigerVespamon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/tigervespamon.png"
+  },
+  {
+    "id": 385,
+    "name": "Titamon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/titamon.png"
+  },
+  {
+    "id": 386,
+    "name": "TyrantKabuterimon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/tyrantkabuterimon.png"
+  },
+  {
+    "id": 387,
+    "name": "Creepymon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/creepymon.png"
+  },
+  {
+    "id": 388,
+    "name": "Gallantmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/gallantmon.png"
+  },
+  {
+    "id": 389,
+    "name": "Bacchusmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/bacchusmon.png"
+  },
+  {
+    "id": 390,
+    "name": "Bacchusmon DM",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/bacchusmon-dm.png"
+  },
+  {
+    "id": 391,
+    "name": "Barbamon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/barbamon.png"
+  },
+  {
+    "id": 392,
+    "name": "Piedmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/piedmon.png"
+  },
+  {
+    "id": 393,
+    "name": "Puppetmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/puppetmon.png"
+  },
+  {
+    "id": 394,
+    "name": "Pharaohmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/pharaohmon.png"
+  },
+  {
+    "id": 395,
+    "name": "Pukumon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/pukumon.png"
+  },
+  {
+    "id": 396,
+    "name": "PlatinumNumemon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/platinumnumemon.png"
+  },
+  {
+    "id": 397,
+    "name": "Plutomon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/plutomon.png"
+  },
+  {
+    "id": 398,
+    "name": "Breakdramon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/breakdramon.png"
+  },
+  {
+    "id": 399,
+    "name": "MaloMyotismon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/malomyotismon.png"
+  },
+  {
+    "id": 400,
+    "name": "BeelStarmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/beelstarmon.png"
+  },
+  {
+    "id": 401,
+    "name": "Beelzemon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/beelzemon.png"
+  },
+  {
+    "id": 402,
+    "name": "Belphemon SM",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/belphemon-sm.png"
+  },
+  {
+    "id": 403,
+    "name": "MagnaKidmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/magnakidmon.png"
+  },
+  {
+    "id": 404,
+    "name": "Minervamon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/minervamon.png"
+  },
+  {
+    "id": 405,
+    "name": "Millenniummon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/millenniummon.png"
+  },
+  {
+    "id": 406,
+    "name": "Machinedramon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/machinedramon.png"
+  },
+  {
+    "id": 407,
+    "name": "Megidramon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/megidramon.png"
+  },
+  {
+    "id": 408,
+    "name": "MetalEtemon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/metaletemon.png"
+  },
+  {
+    "id": 409,
+    "name": "Merukimon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/merukimon.png"
+  },
+  {
+    "id": 410,
+    "name": "Junomon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/junomon.png"
+  },
+  {
+    "id": 411,
+    "name": "Junomon HM",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/junomon-hm.png"
+  },
+  {
+    "id": 412,
+    "name": "RustTyrannomon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/rusttyrannomon.png"
+  },
+  {
+    "id": 413,
+    "name": "Leviamon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/leviamon.png"
+  },
+  {
+    "id": 414,
+    "name": "Lilithmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/lilithmon.png"
+  },
+  {
+    "id": 415,
+    "name": "LordKnightmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/lordknightmon.png"
+  },
+  {
+    "id": 416,
+    "name": "Imperialdramon DM",
+    "stage": "Mega",
+    "attribute": "Free",
+    "image": "/images/digimon/imperialdramon-dm.png"
+  },
+  {
+    "id": 417,
+    "name": "Imperialdramon FM",
+    "stage": "Mega",
+    "attribute": "Free",
+    "image": "/images/digimon/imperialdramon-fm.png"
+  },
+  {
+    "id": 418,
+    "name": "Vikemon",
+    "stage": "Mega",
+    "attribute": "Free",
+    "image": "/images/digimon/vikemon.png"
+  },
+  {
+    "id": 419,
+    "name": "Valkyrimon",
+    "stage": "Mega",
+    "attribute": "Free",
+    "image": "/images/digimon/valkyrimon.png"
+  },
+  {
+    "id": 420,
+    "name": "GranKuwagamon",
+    "stage": "Mega",
+    "attribute": "Free",
+    "image": "/images/digimon/grankuwagamon.png"
+  },
+  {
+    "id": 421,
+    "name": "Diaboromon",
+    "stage": "Mega",
+    "attribute": "Unknown",
+    "image": "/images/digimon/diaboromon.png"
+  },
+  {
+    "id": 422,
+    "name": "Rapidmon (Armor)",
+    "stage": "Armor",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/rapidmon-armor.png"
+  },
+  {
+    "id": 423,
+    "name": "Magnamon",
+    "stage": "Armor",
+    "attribute": "Free",
+    "image": "/images/digimon/magnamon.png"
+  },
+  {
+    "id": 424,
+    "name": "EmperorGreymon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/emperorgreymon.png"
+  },
+  {
+    "id": 425,
+    "name": "MagnaGarurumon",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/magnagarurumon.png"
+  },
+  {
+    "id": 426,
+    "name": "MagnaGarurumon (Detached)",
+    "stage": "Hybrid",
+    "attribute": "Variable",
+    "image": "/images/digimon/magnagarurumon-detached.png"
+  },
+  {
+    "id": 427,
+    "name": "Alphamon: Ouryuken",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/alphamon-ouryuken.png"
+  },
+  {
+    "id": 428,
+    "name": "Craniamon + Enbarrmon",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/craniamon-plus-enbarrmon.png"
+  },
+  {
+    "id": 429,
+    "name": "Imperialdramon PM",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/imperialdramon-pm.png"
+  },
+  {
+    "id": 430,
+    "name": "Omnimon",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/omnimon.png"
+  },
+  {
+    "id": 431,
+    "name": "Omnimon Zwart",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/omnimon-zwart.png"
+  },
+  {
+    "id": 432,
+    "name": "Chaosmon",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/chaosmon.png"
+  },
+  {
+    "id": 433,
+    "name": "Chaosmon: Valdur Arm",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/chaosmon-valdur-arm.png"
+  },
+  {
+    "id": 434,
+    "name": "GraceNovamon",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/gracenovamon.png"
+  },
+  {
+    "id": 435,
+    "name": "ShineGreymon BM",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/shinegreymon-bm.png"
+  },
+  {
+    "id": 436,
+    "name": "Susanomon",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/susanomon.png"
+  },
+  {
+    "id": 437,
+    "name": "Jupitermon WM",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/jupitermon-wm.png"
+  },
+  {
+    "id": 438,
+    "name": "Ravemon BM",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ravemon-bm.png"
+  },
+  {
+    "id": 439,
+    "name": "Examon",
+    "stage": "Mega +",
+    "attribute": "Data",
+    "image": "/images/digimon/examon.png"
+  },
+  {
+    "id": 440,
+    "name": "MirageGaogamon BM",
+    "stage": "Mega +",
+    "attribute": "Data",
+    "image": "/images/digimon/miragegaogamon-bm.png"
+  },
+  {
+    "id": 441,
+    "name": "Rosemon BM",
+    "stage": "Mega +",
+    "attribute": "Data",
+    "image": "/images/digimon/rosemon-bm.png"
+  },
+  {
+    "id": 442,
+    "name": "Titamon + SkullBaluchimon",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/titamon-plus-skullbaluchimon.png"
+  },
+  {
+    "id": 443,
+    "name": "Gallantmon CM",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/gallantmon-cm.png"
+  },
+  {
+    "id": 444,
+    "name": "Beelzemon BM",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/beelzemon-bm.png"
+  },
+  {
+    "id": 445,
+    "name": "Belphemon RM",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/belphemon-rm.png"
+  },
+  {
+    "id": 446,
+    "name": "Mervamon",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/mervamon.png"
+  },
+  {
+    "id": 447,
+    "name": "Lucemon SM",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/lucemon-sm.png"
+  },
+  {
+    "id": 448,
+    "name": "Armageddemon",
+    "stage": "Mega +",
+    "attribute": "Unknown",
+    "image": "/images/digimon/armageddemon.png"
+  },
+  {
+    "id": 449,
+    "name": "Agumon (Bond of Bravery)",
+    "stage": "Mega +",
+    "attribute": "Unknown",
+    "image": "/images/digimon/agumon-bond-of-bravery.png"
+  },
+  {
+    "id": 450,
+    "name": "Apocalymon",
+    "stage": "Mega +",
+    "attribute": "Unknown",
+    "image": "/images/digimon/apocalymon.png"
+  },
+  {
+    "id": 451,
+    "name": "Gabumon (Bond of Friendship)",
+    "stage": "Mega +",
+    "attribute": "Unknown",
+    "image": "/images/digimon/gabumon-bond-of-friendship.png"
+  },
+  {
+    "id": 452,
+    "name": "CresGarurumon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/cresgarurumon.png"
+  },
+  {
+    "id": 453,
+    "name": "Parallelmon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/parallelmon.png"
+  },
+  {
+    "id": 454,
+    "name": "BlitzGreymon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/blitzgreymon.png"
+  },
+  {
+    "id": 455,
+    "name": "Omnimon Alter-B",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/omnimon-alter-b.png"
+  },
+  {
+    "id": 456,
+    "name": "Omnimon Alter-S",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/omnimon-alter-s.png"
+  },
+  {
+    "id": 457,
+    "name": "Omnimon Zwart Defeat",
+    "stage": "Mega +",
+    "attribute": "Virus",
+    "image": "/images/digimon/omnimon-zwart-defeat.png"
+  },
+  {
+    "id": 458,
+    "name": "BanchoMamemon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/banchomamemon.png"
+  },
+  {
+    "id": 459,
+    "name": "BanchoLillymon",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/bancholillymon.png"
+  },
+  {
+    "id": 460,
+    "name": "BanchoGolemon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/banchogolemon.png"
+  },
+  {
+    "id": 461,
+    "name": "BanchoStingmon",
+    "stage": "Mega",
+    "attribute": "Free",
+    "image": "/images/digimon/banchostingmon.png"
+  },
+  {
+    "id": 462,
+    "name": "Omnimon MM",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/omnimon-mm.png"
+  },
+  {
+    "id": 463,
+    "name": "UlforceVeedramon (X Antibody)",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/ulforceveedramon-x-antibody.png"
+  },
+  {
+    "id": 464,
+    "name": "Magnamon (X Antibody)",
+    "stage": "Mega",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/magnamon-x-antibody.png"
+  },
+  {
+    "id": 465,
+    "name": "Jesmon (X Antibody)",
+    "stage": "Mega",
+    "attribute": "Data",
+    "image": "/images/digimon/jesmon-x-antibody.png"
+  },
+  {
+    "id": 466,
+    "name": "Gallantmon (X Antibody)",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/gallantmon-x-antibody.png"
+  },
+  {
+    "id": 467,
+    "name": "Omnimon (X Antibody)",
+    "stage": "Mega +",
+    "attribute": "Vaccine",
+    "image": "/images/digimon/omnimon-x-antibody.png"
+  },
+  {
+    "id": 468,
+    "name": "Agumon (Black)",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/agumon-black.png"
+  },
+  {
+    "id": 469,
+    "name": "Gabumon (Black)",
+    "stage": "Rookie",
+    "attribute": "Virus",
+    "image": "/images/digimon/gabumon-black.png"
+  },
+  {
+    "id": 470,
+    "name": "Garurumon (Black)",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/garurumon-black.png"
+  },
+  {
+    "id": 471,
+    "name": "Greymon (Blue)",
+    "stage": "Champion",
+    "attribute": "Virus",
+    "image": "/images/digimon/greymon-blue.png"
+  },
+  {
+    "id": 472,
+    "name": "MetalGreymon (Blue)",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/metalgreymon-blue.png"
+  },
+  {
+    "id": 473,
+    "name": "WereGarurumon (Black)",
+    "stage": "Ultimate",
+    "attribute": "Virus",
+    "image": "/images/digimon/weregarurumon-black.png"
+  },
+  {
+    "id": 474,
+    "name": "BlackWarGreymon",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/blackwargreymon.png"
+  },
+  {
+    "id": 475,
+    "name": "MetalGarurumon (Black)",
+    "stage": "Mega",
+    "attribute": "Virus",
+    "image": "/images/digimon/metalgarurumon-black.png"
+  }
+]
