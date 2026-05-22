@@ -66,7 +66,7 @@ export function GameModal({ open, onClose, title, children }: GameModalProps) {
           </h2>
           <hr className="mt-4 border-t border-white/40" />
 
-          <div className="mt-6 font-[family-name:var(--font-pixel)] text-[10px] leading-relaxed text-white/95 sm:text-[11px]">
+          <div className="mt-6 font-[family-name:var(--font-geist-sans)] text-[10px] leading-relaxed text-white/95 sm:text-[11px]">
             {children}
           </div>
         </div>

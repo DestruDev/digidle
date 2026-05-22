@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import { GameModal } from "@/components/game-modal";
+import { useGameSettings } from "@/components/game-settings-provider";
 
 const iconButtonClass =
   "inline-flex h-9 w-9 shrink-0 items-center justify-center self-center rounded-lg border-2 border-foreground/25 bg-foreground/5 text-foreground shadow-sm outline-none transition hover:bg-foreground/10 focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
 
 export function DigidleTitleBar() {
+  const { settings, setSetting } = useGameSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
 
@@ -66,25 +68,29 @@ export function DigidleTitleBar() {
       >
         <div className="space-y-4">
           <label className="flex items-center justify-between gap-4">
-            <span>Dark mode</span>
+            <span>Show guess target</span>
             <input
               type="checkbox"
               className="h-4 w-4 accent-[#6fb04a]"
-              disabled
-              title="Coming soon"
+              checked={settings.showGuessTarget}
+              onChange={(e) =>
+                setSetting("showGuessTarget", e.target.checked)
+              }
             />
           </label>
           <label className="flex items-center justify-between gap-4">
-            <span>Sound effects</span>
+            <span>Show random Digimon button</span>
             <input
               type="checkbox"
               className="h-4 w-4 accent-[#6fb04a]"
-              disabled
-              title="Coming soon"
+              checked={settings.showRandomButton}
+              onChange={(e) =>
+                setSetting("showRandomButton", e.target.checked)
+              }
             />
           </label>
           <p className="text-white/70">
-            More options will be added here as the game grows.
+            Dev options for testing Classic mode. Saved in this browser.
           </p>
         </div>
       </GameModal>
@@ -102,16 +108,10 @@ export function DigidleTitleBar() {
             <select
               id="language-select"
               defaultValue="en"
-              className="w-full appearance-none rounded border-2 border-white/30 bg-white py-2.5 pl-10 pr-10 text-black outline-none focus-visible:ring-2 focus-visible:ring-[#6fb04a]"
+              className="w-full appearance-none rounded border-2 border-white/30 bg-white py-2.5 pl-3 pr-10 text-base text-black outline-none focus-visible:ring-2 focus-visible:ring-[#6fb04a]"
             >
-              <option value="en">English</option>
+              <option value="en">🇺🇸 English</option>
             </select>
-            <span
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-base"
-              aria-hidden
-            >
-              🇺🇸
-            </span>
             <span
               className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-black/50"
               aria-hidden
