@@ -4,7 +4,7 @@ import type { Digimon } from "@/lib/digimon";
 export type GameMode = "classic" | "silhouette" | "digievopath";
 
 export type GameSession = {
-  /** UTC day this session belongs to; stale sessions reset at day rollover. */
+  /** Daily timezone day this session belongs to; stale sessions reset at day rollover. */
   dayKey: string;
   answer: Digimon;
   guesses: GuessResult[];

@@ -10,11 +10,35 @@ import {
 import {
   evaluateGuess,
   findDigimonByName,
+  formatCountdown,
+  getMsUntilNextDailyDay,
   getRandomAnswer,
 } from "@/lib/classic-game";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
 const MAX_SUGGESTIONS = 8;
+
+function NextDigimonCountdown() {
+  const [remainingMs, setRemainingMs] = useState(() => getMsUntilNextDailyDay());
+
+  useEffect(() => {
+    const tick = () => setRemainingMs(getMsUntilNextDailyDay());
+    tick();
+    const id = window.setInterval(tick, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <>
+      <p className="mt-1 text-center text-xs text-foreground/70">
+        Time until next Digimon: {formatCountdown(remainingMs)}
+      </p>
+      <p className="mt-0.5 text-center text-xs text-foreground/70">
+        Time zone: MDT (UTC-6)
+      </p>
+    </>
+  );
+}
 
 export function ClassicGame() {
   const { settings, updateSession } = useGameSettings();
@@ -248,9 +272,12 @@ export function ClassicGame() {
       </div>
 
       {won ? (
-        <p className="mt-4 text-center text-sm font-bold text-[#3d9c46]">
-          Correct! Come back tomorrow for a new Digimon.
-        </p>
+        <div className="mt-4 text-center">
+          <p className="text-sm font-bold text-[#3d9c46]">
+            Correct! Come back tomorrow for a new Digimon.
+          </p>
+          <NextDigimonCountdown />
+        </div>
       ) : null}
 
       {settings.showRandomButton ? (

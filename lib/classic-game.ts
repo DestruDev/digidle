@@ -54,7 +54,7 @@ export function getStageHint(
 }
 
 function dateSeed(date: Date): number {
-  const key = getUtcDayKey(date);
+  const key = getDailyDayKey(date);
   let hash = 0;
   for (let i = 0; i < key.length; i++) {
     hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
@@ -62,12 +62,50 @@ function dateSeed(date: Date): number {
   return hash;
 }
 
-/** UTC calendar day identifier, shared by daily answer selection and session reset. */
-export function getUtcDayKey(date = new Date()): string {
-  return `${date.getUTCFullYear()}-${date.getUTCMonth()}-${date.getUTCDate()}`;
+/** Mountain Time (America/Denver — MDT/MST with DST). */
+export const DAILY_TIME_ZONE = "America/Denver";
+
+/** Calendar day in the daily timezone, shared by answer selection and session reset. */
+export function getDailyDayKey(date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: DAILY_TIME_ZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
 }
 
-/** Same daily answer for everyone on a given UTC day (swap logic later if needed). */
+/** Start of the next calendar day in the daily timezone. */
+export function getNextDailyMidnight(from = new Date()): Date {
+  const currentDayKey = getDailyDayKey(from);
+  let lo = from.getTime() + 1;
+  let hi = from.getTime() + 48 * 60 * 60 * 1000;
+
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    if (getDailyDayKey(new Date(mid)) === currentDayKey) {
+      lo = mid + 1;
+    } else {
+      hi = mid;
+    }
+  }
+
+  return new Date(hi);
+}
+
+export function getMsUntilNextDailyDay(from = new Date()): number {
+  return Math.max(0, getNextDailyMidnight(from).getTime() - from.getTime());
+}
+
+export function formatCountdown(ms: number): string {
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+/** Same daily answer for everyone on a given Mountain day (swap logic later if needed). */
 export function getDailyAnswer(date = new Date()): Digimon {
   const index = dateSeed(date) % digimonList.length;
   return digimonList[index];

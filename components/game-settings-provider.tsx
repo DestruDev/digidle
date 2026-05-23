@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { getDailyAnswer, getUtcDayKey } from "@/lib/classic-game";
+import { getDailyAnswer, getDailyDayKey } from "@/lib/classic-game";
 import {
   defaultGameSettings,
   loadGameSettings,
@@ -41,11 +41,11 @@ const GameSettingsContext = createContext<GameSettingsContextValue | null>(
 );
 
 function createSession(): GameSession {
-  return { dayKey: getUtcDayKey(), answer: getDailyAnswer(), guesses: [] };
+  return { dayKey: getDailyDayKey(), answer: getDailyAnswer(), guesses: [] };
 }
 
 function isSessionCurrent(session: GameSession): boolean {
-  return session.dayKey === getUtcDayKey();
+  return session.dayKey === getDailyDayKey();
 }
 
 export function GameSettingsProvider({
