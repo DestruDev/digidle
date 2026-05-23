@@ -1,5 +1,20 @@
 import { digimonList, type Digimon } from "@/lib/digimon";
 
+/** Evolution order for generation higher/lower hints. */
+export const STAGE_ORDER = [
+  "In-Training I",
+  "In-Training II",
+  "Rookie",
+  "Champion",
+  "Armor",
+  "Hybrid",
+  "Ultimate",
+  "Mega",
+  "Mega +",
+] as const;
+
+export type StageHint = "higher" | "lower";
+
 export type GuessResult = {
   guess: Digimon;
   correct: {
@@ -9,7 +24,34 @@ export type GuessResult = {
     type: boolean;
     personality: boolean;
   };
+  /** Set when generation is wrong: target is above or below the guess. */
+  stageHint: StageHint | null;
 };
+
+function stageRank(stage: string): number {
+  return STAGE_ORDER.indexOf(stage as (typeof STAGE_ORDER)[number]);
+}
+
+const STAGES_WITHOUT_DIRECTION_HINT = new Set(["Armor", "Hybrid"]);
+
+export function getStageHint(
+  guessStage: string,
+  answerStage: string,
+): StageHint | null {
+  // No arrow when target or guess is Armor/Hybrid (side evolution branches).
+  if (
+    STAGES_WITHOUT_DIRECTION_HINT.has(answerStage) ||
+    STAGES_WITHOUT_DIRECTION_HINT.has(guessStage)
+  ) {
+    return null;
+  }
+  const guessRank = stageRank(guessStage);
+  const answerRank = stageRank(answerStage);
+  if (guessRank === -1 || answerRank === -1 || guessRank === answerRank) {
+    return null;
+  }
+  return answerRank > guessRank ? "higher" : "lower";
+}
 
 function dateSeed(date: Date): number {
   const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}-${date.getUTCDate()}`;
@@ -49,14 +91,18 @@ export function findDigimonByName(name: string): Digimon | undefined {
 }
 
 export function evaluateGuess(guess: Digimon, answer: Digimon): GuessResult {
+  const stageCorrect = guess.stage === answer.stage;
   return {
     guess,
     correct: {
       name: guess.id === answer.id,
-      stage: guess.stage === answer.stage,
+      stage: stageCorrect,
       attribute: guess.attribute === answer.attribute,
       type: guess.type === answer.type,
       personality: guess.personality === answer.personality,
     },
+    stageHint: stageCorrect
+      ? null
+      : getStageHint(guess.stage, answer.stage),
   };
 }

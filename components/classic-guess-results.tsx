@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import type { GuessResult } from "@/lib/classic-game";
+import type { GuessResult, StageHint } from "@/lib/classic-game";
 import { guessCellTextClass, guessHeaderTextClass } from "@/lib/guess-text-size";
 
 const GUESS_GRID_COLS = "grid-cols-5";
@@ -19,22 +19,40 @@ function FeedbackText({ value }: { value: string }) {
   return <span className={guessCellTextClass(value)}>{value}</span>;
 }
 
+function StageDirectionArrow({ direction }: { direction: StageHint }) {
+  return (
+    <Image
+      src="/images/arrows/arrow-icon.png"
+      alt=""
+      width={48}
+      height={48}
+      aria-hidden
+      className={`pointer-events-none absolute left-1/2 top-1/2 h-[90%] w-[90%] -translate-x-1/2 -translate-y-1/2 object-contain opacity-40 ${
+        direction === "lower" ? "rotate-180" : ""
+      }`}
+    />
+  );
+}
+
 function FeedbackCell({
   match,
   children,
   variant = "text",
+  stageHint = null,
 }: {
   match: boolean;
   children: ReactNode;
   variant?: "image" | "text";
+  stageHint?: StageHint | null;
 }) {
   return (
     <div
-      className={`flex aspect-square min-w-0 items-center justify-center overflow-hidden font-bold text-white ${
+      className={`relative flex aspect-square min-w-0 items-center justify-center overflow-hidden font-bold text-white ${
         match ? "bg-[#3d9c46]" : "bg-[#b83a3a]"
       } ${variant === "image" ? "p-1" : "flex min-w-0 items-center justify-center p-0.5 text-center"}`}
     >
-      {children}
+      {!match && stageHint ? <StageDirectionArrow direction={stageHint} /> : null}
+      <div className="relative z-10 min-w-0">{children}</div>
     </div>
   );
 }
@@ -68,7 +86,10 @@ export function ClassicGuessResults({ guesses }: { guesses: GuessResult[] }) {
                 className="h-full w-full object-contain"
               />
             </FeedbackCell>
-            <FeedbackCell match={result.correct.stage}>
+            <FeedbackCell
+              match={result.correct.stage}
+              stageHint={result.stageHint}
+            >
               <FeedbackText value={result.guess.stage} />
             </FeedbackCell>
             <FeedbackCell match={result.correct.attribute}>
