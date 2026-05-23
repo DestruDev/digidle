@@ -1,5 +1,15 @@
 import digimonData from "@/data/digimon.json";
 
+export type DigimonSkill = {
+  name: string;
+  description: string;
+  spCost: number;
+  accuracy: string;
+  critRate: string;
+  power: number;
+  level?: number;
+};
+
 export type Digimon = {
   id: number;
   name: string;
@@ -8,6 +18,12 @@ export type Digimon = {
   type: string;
   personality: string;
   image: string;
+  traits?: string[];
+  description?: string;
+  evolvesFrom?: string[];
+  evolvesTo?: string[];
+  specialSkills?: DigimonSkill[];
+  attachmentSkills?: DigimonSkill[];
 };
 
 export const digimonList = digimonData as Digimon[];
