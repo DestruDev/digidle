@@ -4,20 +4,21 @@ import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import {
+  useGameSession,
+  useGameSettings,
+} from "@/components/game-settings-provider";
+import {
   evaluateGuess,
   findDigimonByName,
-  getDailyAnswer,
   getRandomAnswer,
-  type GuessResult,
 } from "@/lib/classic-game";
-import { useGameSettings } from "@/components/game-settings-provider";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
 const MAX_SUGGESTIONS = 8;
 
 export function ClassicGame() {
-  const { settings, setClassicAnswer } = useGameSettings();
-  const [answer, setAnswer] = useState(() => getDailyAnswer());
+  const { settings, updateSession } = useGameSettings();
+  const { guesses } = useGameSession("classic");
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -25,7 +26,6 @@ export function ClassicGame() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [highlightIndex, setHighlightIndex] = useState(-1);
-  const [guesses, setGuesses] = useState<GuessResult[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const won = guesses.some((g) => g.correct.name);
@@ -54,13 +54,16 @@ export function ClassicGame() {
         return;
       }
       setError(null);
-      setGuesses((prev) => [evaluateGuess(digimon, answer), ...prev]);
+      updateSession("classic", (session) => ({
+        ...session,
+        guesses: [evaluateGuess(digimon, session.answer), ...session.guesses],
+      }));
       setQuery("");
       setOpen(false);
       setHighlightIndex(-1);
       inputRef.current?.focus();
     },
-    [query, answer, won, guessedIds],
+    [query, won, guessedIds, updateSession],
   );
 
   const submitFromDropdown = useCallback(
@@ -71,22 +74,17 @@ export function ClassicGame() {
   );
 
   const newRandomPuzzle = useCallback(() => {
-    setAnswer((current) => getRandomAnswer(current.id));
-    setGuesses([]);
+    updateSession("classic", (session) => ({
+      ...session,
+      answer: getRandomAnswer(session.answer.id),
+      guesses: [],
+    }));
     setQuery("");
     setError(null);
     setOpen(false);
     setHighlightIndex(-1);
     inputRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    setClassicAnswer(answer);
-  }, [answer, setClassicAnswer]);
-
-  useEffect(() => {
-    return () => setClassicAnswer(null);
-  }, [setClassicAnswer]);
+  }, [updateSession]);
 
   useEffect(() => {
     setHighlightIndex(-1);
@@ -224,13 +222,15 @@ export function ClassicGame() {
                         : "hover:bg-[#2c72b6]/25"
                     }`}
                   >
-                    <Image
-                      src={digimon.image}
-                      alt=""
-                      width={36}
-                      height={36}
-                      className="h-9 w-9 shrink-0 rounded object-contain bg-black/20"
-                    />
+                    <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
+                      <Image
+                        src={digimon.image}
+                        alt=""
+                        fill
+                        sizes="36px"
+                        className="object-cover"
+                      />
+                    </span>
                     <span>{digimon.name}</span>
                   </button>
                 </li>

@@ -45,14 +45,23 @@ function FeedbackCell({
   variant?: "image" | "text";
   stageHint?: StageHint | null;
 }) {
+  const isImage = variant === "image";
   return (
     <div
-      className={`relative flex aspect-square min-w-0 items-center justify-center overflow-hidden font-bold text-white ${
+      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white ${
         match ? "bg-[#3d9c46]" : "bg-[#b83a3a]"
-      } ${variant === "image" ? "p-1" : "flex min-w-0 items-center justify-center p-0.5 text-center"}`}
+      } ${
+        isImage
+          ? ""
+          : "flex min-w-0 items-center justify-center p-0.5 text-center"
+      }`}
     >
       {!match && stageHint ? <StageDirectionArrow direction={stageHint} /> : null}
-      <div className="relative z-10 min-w-0">{children}</div>
+      {isImage ? (
+        children
+      ) : (
+        <div className="relative z-10 min-w-0">{children}</div>
+      )}
     </div>
   );
 }
@@ -81,9 +90,9 @@ export function ClassicGuessResults({ guesses }: { guesses: GuessResult[] }) {
               <Image
                 src={result.guess.image}
                 alt={result.guess.name}
-                width={64}
-                height={64}
-                className="h-full w-full object-contain"
+                fill
+                sizes="(max-width: 576px) 20vw, 115px"
+                className="relative z-10 object-cover"
               />
             </FeedbackCell>
             <FeedbackCell

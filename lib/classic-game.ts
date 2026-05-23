@@ -54,12 +54,17 @@ export function getStageHint(
 }
 
 function dateSeed(date: Date): number {
-  const key = `${date.getUTCFullYear()}-${date.getUTCMonth()}-${date.getUTCDate()}`;
+  const key = getUtcDayKey(date);
   let hash = 0;
   for (let i = 0; i < key.length; i++) {
     hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
   }
   return hash;
+}
+
+/** UTC calendar day identifier, shared by daily answer selection and session reset. */
+export function getUtcDayKey(date = new Date()): string {
+  return `${date.getUTCFullYear()}-${date.getUTCMonth()}-${date.getUTCDate()}`;
 }
 
 /** Same daily answer for everyone on a given UTC day (swap logic later if needed). */

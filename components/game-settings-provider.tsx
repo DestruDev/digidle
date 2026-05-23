@@ -8,13 +8,19 @@ import {
   useMemo,
   useState,
 } from "react";
+import { getDailyAnswer, getUtcDayKey } from "@/lib/classic-game";
 import {
   defaultGameSettings,
   loadGameSettings,
   saveGameSettings,
   type GameSettings,
 } from "@/lib/game-settings";
-import type { Digimon } from "@/lib/digimon";
+import {
+  emptyGameSessions,
+  type GameMode,
+  type GameSession,
+  type GameSessions,
+} from "@/lib/game-session";
 
 type GameSettingsContextValue = {
   settings: GameSettings;
@@ -22,13 +28,25 @@ type GameSettingsContextValue = {
     key: K,
     value: GameSettings[K],
   ) => void;
-  classicAnswer: Digimon | null;
-  setClassicAnswer: (digimon: Digimon | null) => void;
+  sessions: GameSessions;
+  ensureSession: (mode: GameMode) => void;
+  updateSession: (
+    mode: GameMode,
+    updater: (session: GameSession) => GameSession,
+  ) => void;
 };
 
 const GameSettingsContext = createContext<GameSettingsContextValue | null>(
   null,
 );
+
+function createSession(): GameSession {
+  return { dayKey: getUtcDayKey(), answer: getDailyAnswer(), guesses: [] };
+}
+
+function isSessionCurrent(session: GameSession): boolean {
+  return session.dayKey === getUtcDayKey();
+}
 
 export function GameSettingsProvider({
   children,
@@ -36,7 +54,7 @@ export function GameSettingsProvider({
   children: React.ReactNode;
 }) {
   const [settings, setSettings] = useState(defaultGameSettings);
-  const [classicAnswer, setClassicAnswer] = useState<Digimon | null>(null);
+  const [sessions, setSessions] = useState<GameSessions>(emptyGameSessions);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -56,9 +74,30 @@ export function GameSettingsProvider({
     [],
   );
 
+  const ensureSession = useCallback((mode: GameMode) => {
+    setSessions((prev) => {
+      const existing = prev[mode];
+      if (existing && isSessionCurrent(existing)) return prev;
+      return { ...prev, [mode]: createSession() };
+    });
+  }, []);
+
+  const updateSession = useCallback(
+    (mode: GameMode, updater: (session: GameSession) => GameSession) => {
+      setSessions((prev) => {
+        const current =
+          prev[mode] && isSessionCurrent(prev[mode]!)
+            ? prev[mode]!
+            : createSession();
+        return { ...prev, [mode]: updater(current) };
+      });
+    },
+    [],
+  );
+
   const value = useMemo(
-    () => ({ settings, setSetting, classicAnswer, setClassicAnswer }),
-    [settings, setSetting, classicAnswer],
+    () => ({ settings, setSetting, sessions, ensureSession, updateSession }),
+    [settings, setSetting, sessions, ensureSession, updateSession],
   );
 
   return (
@@ -74,4 +113,19 @@ export function useGameSettings() {
     throw new Error("useGameSettings must be used within GameSettingsProvider");
   }
   return ctx;
+}
+
+export function useGameSession(mode: GameMode): GameSession {
+  const { sessions, ensureSession } = useGameSettings();
+  const placeholder = useMemo(() => createSession(), []);
+  const session = sessions[mode];
+
+  useEffect(() => {
+    ensureSession(mode);
+  }, [mode, session?.dayKey, ensureSession]);
+
+  if (!session || !isSessionCurrent(session)) {
+    return placeholder;
+  }
+  return session;
 }

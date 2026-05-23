@@ -5,12 +5,13 @@ import { useGameSettings } from "@/components/game-settings-provider";
 
 export function GuessTargetDisplay() {
   const pathname = usePathname();
-  const { settings, classicAnswer } = useGameSettings();
+  const { settings, sessions } = useGameSettings();
+  const answer = sessions.classic?.answer;
 
   if (
     pathname !== "/classic" ||
     !settings.showGuessTarget ||
-    !classicAnswer
+    !answer
   ) {
     return null;
   }
@@ -23,7 +24,7 @@ export function GuessTargetDisplay() {
       <span className="block text-[9px] font-normal uppercase tracking-wide text-white/60">
         Target
       </span>
-      {classicAnswer.name}
+      {answer.name}
     </div>
   );
 }
