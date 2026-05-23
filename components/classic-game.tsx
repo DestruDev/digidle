@@ -33,8 +33,17 @@ function NextDigimonCountdown() {
       <p className="mt-1 text-center text-xs text-foreground/70">
         Time until next Digimon: {formatCountdown(remainingMs)}
       </p>
-      <p className="mt-0.5 text-center text-xs text-foreground/70">
-        Time zone: MDT (UTC-6)
+      <p className="mt-0.5 flex items-center justify-center gap-1.5 text-xs text-foreground/70">
+        <span>Time zone:</span>
+        <Image
+          src="/images/other/united-states-flag-icon.png"
+          alt=""
+          width={16}
+          height={16}
+          aria-hidden
+          className="h-4 w-4 shrink-0 rounded-sm object-cover"
+        />
+        <span>MDT (UTC-6)</span>
       </p>
     </>
   );
