@@ -185,7 +185,7 @@ export function ClassicGame() {
           }}
         >
           <label htmlFor="classic-guess" className="sr-only">
-            Guess the Digimon
+            Guess a Digimon
           </label>
           <input
             ref={inputRef}
@@ -201,7 +201,7 @@ export function ClassicGame() {
             }}
             onFocus={() => !won && setOpen(true)}
             onKeyDown={onKeyDown}
-            placeholder={won ? "You got it!" : "Guess the Digimon..."}
+            placeholder={won ? "You got it!" : "Guess a Digimon..."}
             autoComplete="off"
             spellCheck={false}
             role="combobox"

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { GameInfoContent } from "@/components/game-info-content";
 import { HowToPlayContent } from "@/components/how-to-play-content";
@@ -107,6 +108,7 @@ function LanguageSelect() {
 }
 
 export function DigidleTitleBar() {
+  const pathname = usePathname();
   const { settings, setSetting } = useGameSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -169,7 +171,15 @@ export function DigidleTitleBar() {
           <h1 className="m-0 shrink-0">
           <Link
             href="/"
-            className="block font-[family-name:var(--font-logo)] text-4xl font-bold tracking-tight no-underline outline-none sm:text-5xl md:text-6xl focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            aria-label="Back to home"
+            title="Back to home"
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className="block cursor-pointer font-[family-name:var(--font-logo)] text-4xl font-bold tracking-tight no-underline outline-none sm:text-5xl md:text-6xl focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             style={{
               color: "#ffcb05",
               textShadow: `
