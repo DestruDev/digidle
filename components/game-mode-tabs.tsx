@@ -55,12 +55,7 @@ export function GameModeTabs() {
       className="mt-5 w-full sm:mt-6"
       aria-label="Game mode"
     >
-      <div className="relative mx-auto flex max-w-md items-center justify-between px-2">
-        <div
-          className="pointer-events-none absolute top-1/2 right-6 left-6 h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-cyan-400/90 to-transparent shadow-[0_0_10px_rgba(34,211,238,0.75)]"
-          aria-hidden
-        />
-
+      <div className="mx-auto flex max-w-md items-center justify-center gap-3 px-2 sm:gap-4">
         {GAME_MODES.map((mode) => {
           const isActive = pathname === mode.href;
           const Icon = TAB_ICONS[mode.id];
@@ -71,7 +66,7 @@ export function GameModeTabs() {
               href={mode.href}
               aria-label={mode.label}
               aria-current={isActive ? "page" : undefined}
-              className={`relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#141414] transition outline-none sm:h-14 sm:w-14 ${
+              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#141414] transition outline-none sm:h-14 sm:w-14 ${
                 isActive
                   ? "border-[#ffcb05] text-[#ffcb05] shadow-[0_0_14px_rgba(255,203,5,0.55)]"
                   : "border-white/35 text-white/55 hover:border-white/55 hover:text-white/80 focus-visible:ring-2 focus-visible:ring-cyan-400/80"
