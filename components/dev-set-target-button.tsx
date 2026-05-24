@@ -1,0 +1,254 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { notifyStatsUpdated } from "@/components/daily-stats-bar";
+import { GameModal } from "@/components/game-modal";
+import { useGameSettings } from "@/components/game-settings-provider";
+import { findDigimonByName } from "@/lib/classic-game";
+import { resetClassicStats } from "@/lib/classic-stats-client";
+import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
+
+const MAX_SUGGESTIONS = 8;
+
+const devButtonClass =
+  "rounded border border-foreground/25 px-4 py-2 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+export function DevSetTargetButton() {
+  const { settings, updateSession } = useGameSettings();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [listOpen, setListOpen] = useState(false);
+  const [highlightIndex, setHighlightIndex] = useState(-1);
+  const [error, setError] = useState<string | null>(null);
+  const listboxId = useId();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const suggestions = useMemo(
+    () => filterDigimonByPrefix(query, MAX_SUGGESTIONS),
+    [query],
+  );
+  const showDropdown = open && listOpen && query.trim().length > 0;
+
+  const closeModal = useCallback(() => {
+    setOpen(false);
+    setQuery("");
+    setListOpen(false);
+    setHighlightIndex(-1);
+    setError(null);
+  }, []);
+
+  const applyTarget = useCallback(
+    (digimon: Digimon) => {
+      updateSession("classic", (session) => ({
+        ...session,
+        answer: digimon,
+        guesses: [],
+      }));
+      void resetClassicStats().then(() => {
+        notifyStatsUpdated();
+      });
+      closeModal();
+    },
+    [updateSession, closeModal],
+  );
+
+  const submitTarget = useCallback(
+    (name?: string) => {
+      const digimon = findDigimonByName(name ?? query);
+      if (!digimon) {
+        setError("Pick a Digimon from the list.");
+        return;
+      }
+      setError(null);
+      applyTarget(digimon);
+    },
+    [query, applyTarget],
+  );
+
+  useEffect(() => {
+    if (!open) return;
+    const id = window.requestAnimationFrame(() => inputRef.current?.focus());
+    return () => window.cancelAnimationFrame(id);
+  }, [open]);
+
+  useEffect(() => {
+    setHighlightIndex(-1);
+  }, [query]);
+
+  useEffect(() => {
+    if (!showDropdown) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
+        setListOpen(false);
+        setHighlightIndex(-1);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [showDropdown]);
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (showDropdown && highlightIndex >= 0 && suggestions[highlightIndex]) {
+        applyTarget(suggestions[highlightIndex]);
+        return;
+      }
+      submitTarget();
+      return;
+    }
+
+    if (!showDropdown) {
+      if (e.key === "ArrowDown" && suggestions.length > 0) {
+        setListOpen(true);
+        setHighlightIndex(0);
+        e.preventDefault();
+      }
+      return;
+    }
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setHighlightIndex((i) => (i < suggestions.length - 1 ? i + 1 : i));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setHighlightIndex((i) => (i > 0 ? i - 1 : -1));
+    } else if (e.key === "Escape") {
+      setListOpen(false);
+      setHighlightIndex(-1);
+    }
+  };
+
+  if (!settings.showSetTargetButton) return null;
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={devButtonClass}
+      >
+        Set target Digimon
+      </button>
+
+      <GameModal
+        open={open}
+        onClose={closeModal}
+        title="Set guess target"
+      >
+        <p className="text-white/70">
+          Choose which Digimon is the answer for this Classic puzzle. Guesses
+          reset.
+        </p>
+
+        <div ref={containerRef} className="relative mt-4">
+          <form
+            className="flex items-stretch gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submitTarget();
+            }}
+          >
+            <label htmlFor="set-target-digimon" className="sr-only">
+              Digimon name
+            </label>
+            <input
+              ref={inputRef}
+              id="set-target-digimon"
+              type="text"
+              value={query}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setListOpen(true);
+                setError(null);
+              }}
+              onFocus={() => setListOpen(true)}
+              onKeyDown={onKeyDown}
+              placeholder="Type a Digimon name..."
+              autoComplete="off"
+              spellCheck={false}
+              role="combobox"
+              aria-expanded={showDropdown}
+              aria-controls={showDropdown ? listboxId : undefined}
+              aria-autocomplete="list"
+              aria-activedescendant={
+                highlightIndex >= 0
+                  ? `${listboxId}-option-${highlightIndex}`
+                  : undefined
+              }
+              className="min-w-0 flex-1 border-2 border-foreground/25 bg-background px-3 py-2 text-sm text-foreground outline-none placeholder:text-foreground/50 focus-visible:border-[#2c72b6] focus-visible:ring-2 focus-visible:ring-[#2c72b6]/30"
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded bg-[#2c72b6] px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_#1a4a7a] transition hover:brightness-110 active:translate-y-px active:shadow-[0_2px_0_#1a4a7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              Set
+            </button>
+          </form>
+
+          {error ? (
+            <p className="mt-2 text-xs text-[#b83a3a]" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          {showDropdown ? (
+            <ul
+              id={listboxId}
+              role="listbox"
+              className="absolute top-full z-20 mt-1 max-h-48 w-full overflow-y-auto border-2 border-[#2c72b6]/60 bg-[#1e1e1e] py-1 shadow-lg"
+            >
+              {suggestions.length > 0 ? (
+                suggestions.map((digimon, index) => (
+                  <li
+                    key={digimon.id}
+                    id={`${listboxId}-option-${index}`}
+                    role="option"
+                    aria-selected={highlightIndex === index}
+                  >
+                    <button
+                      type="button"
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => applyTarget(digimon)}
+                      onMouseEnter={() => setHighlightIndex(index)}
+                      className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-white transition ${
+                        highlightIndex === index
+                          ? "bg-[#2c72b6]/40"
+                          : "hover:bg-[#2c72b6]/25"
+                      }`}
+                    >
+                      <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
+                        <Image
+                          src={digimon.image}
+                          alt=""
+                          fill
+                          sizes="36px"
+                          className="object-cover"
+                        />
+                      </span>
+                      <span>{digimon.name}</span>
+                    </button>
+                  </li>
+                ))
+              ) : (
+                <li
+                  className="px-3 py-2 text-sm text-white/60"
+                  role="presentation"
+                >
+                  No matches
+                </li>
+              )}
+            </ul>
+          ) : null}
+        </div>
+      </GameModal>
+    </>
+  );
+}

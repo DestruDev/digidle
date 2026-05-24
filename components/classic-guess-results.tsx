@@ -1,9 +1,14 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
-import { guessCellTextClass, guessHeaderTextClass } from "@/lib/guess-text-size";
+import {
+  getTraitsWithoutType,
+  hasPartialTraitsMatch,
+  type Digimon,
+} from "@/lib/digimon";
+import { guessCellTextClass, guessHeaderTextClass, guessTraitsCellTextClass } from "@/lib/guess-text-size";
 
-const GUESS_GRID_COLS = "grid-cols-5";
+const GUESS_GRID_COLS = "grid-cols-6";
 
 function ColumnHeader({ children }: { children: ReactNode }) {
   return (
@@ -17,6 +22,27 @@ function ColumnHeader({ children }: { children: ReactNode }) {
 
 function FeedbackText({ value }: { value: string }) {
   return <span className={guessCellTextClass(value)}>{value}</span>;
+}
+
+function TraitsFeedbackText({ digimon }: { digimon: Digimon }) {
+  const traits = getTraitsWithoutType(digimon);
+
+  if (traits.length === 0) {
+    return <span className={guessTraitsCellTextClass("—")}>—</span>;
+  }
+
+  return (
+    <span className="flex w-full min-w-0 flex-col items-center px-1 leading-[1.15]">
+      {traits.map((trait) => (
+        <span
+          key={trait}
+          className={`${guessTraitsCellTextClass(trait)} w-auto px-0`}
+        >
+          {trait}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 function StageDirectionArrow({ direction }: { direction: StageHint }) {
@@ -36,21 +62,26 @@ function StageDirectionArrow({ direction }: { direction: StageHint }) {
 
 function FeedbackCell({
   match,
+  partial = false,
   children,
   variant = "text",
   stageHint = null,
 }: {
   match: boolean;
+  partial?: boolean;
   children: ReactNode;
   variant?: "image" | "text";
   stageHint?: StageHint | null;
 }) {
   const isImage = variant === "image";
+  const backgroundClass = match
+    ? "bg-[#3d9c46]"
+    : partial
+      ? "bg-[#c9a227]"
+      : "bg-[#b83a3a]";
   return (
     <div
-      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white ${
-        match ? "bg-[#3d9c46]" : "bg-[#b83a3a]"
-      } ${
+      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white ${backgroundClass} ${
         isImage
           ? ""
           : "flex min-w-0 items-center justify-center p-0.5 text-center"
@@ -66,7 +97,13 @@ function FeedbackCell({
   );
 }
 
-export function ClassicGuessResults({ guesses }: { guesses: GuessResult[] }) {
+export function ClassicGuessResults({
+  guesses,
+  answer,
+}: {
+  guesses: GuessResult[];
+  answer: Digimon;
+}) {
   if (guesses.length === 0) return null;
 
   return (
@@ -77,39 +114,46 @@ export function ClassicGuessResults({ guesses }: { guesses: GuessResult[] }) {
         <ColumnHeader>Attribute</ColumnHeader>
         <ColumnHeader>Type</ColumnHeader>
         <ColumnHeader>Base Personality</ColumnHeader>
+        <ColumnHeader>Traits</ColumnHeader>
       </div>
       <hr className="my-1.5 border-foreground/30" />
 
       <div className="flex flex-col gap-1">
         {guesses.map((result, index) => (
-          <div
-            key={`${result.guess.id}-${index}`}
-            className={`grid ${GUESS_GRID_COLS} gap-1`}
-          >
-            <FeedbackCell match={result.correct.name} variant="image">
-              <Image
-                src={result.guess.image}
-                alt={result.guess.name}
-                fill
-                sizes="(max-width: 576px) 20vw, 115px"
-                className="relative z-10 object-cover"
-              />
-            </FeedbackCell>
-            <FeedbackCell
-              match={result.correct.stage}
-              stageHint={result.stageHint}
-            >
-              <FeedbackText value={result.guess.stage} />
-            </FeedbackCell>
-            <FeedbackCell match={result.correct.attribute}>
-              <FeedbackText value={result.guess.attribute} />
-            </FeedbackCell>
-            <FeedbackCell match={result.correct.type}>
-              <FeedbackText value={result.guess.type} />
-            </FeedbackCell>
-            <FeedbackCell match={result.correct.personality}>
-              <FeedbackText value={result.guess.personality} />
-            </FeedbackCell>
+          <div key={`${result.guess.id}-${index}`} className={`grid ${GUESS_GRID_COLS} gap-1`}>
+              <FeedbackCell match={result.correct.name} variant="image">
+                <Image
+                  src={result.guess.image}
+                  alt={result.guess.name}
+                  fill
+                  sizes="(max-width: 576px) 20vw, 115px"
+                  className="relative z-10 object-cover"
+                />
+              </FeedbackCell>
+              <FeedbackCell
+                match={result.correct.stage}
+                stageHint={result.stageHint}
+              >
+                <FeedbackText value={result.guess.stage} />
+              </FeedbackCell>
+              <FeedbackCell match={result.correct.attribute}>
+                <FeedbackText value={result.guess.attribute} />
+              </FeedbackCell>
+              <FeedbackCell match={result.correct.type}>
+                <FeedbackText value={result.guess.type} />
+              </FeedbackCell>
+              <FeedbackCell match={result.correct.personality}>
+                <FeedbackText value={result.guess.personality} />
+              </FeedbackCell>
+              <FeedbackCell
+                match={result.correct.traitsWithoutType}
+                partial={
+                  !result.correct.traitsWithoutType &&
+                  hasPartialTraitsMatch(result.guess, answer)
+                }
+              >
+                <TraitsFeedbackText digimon={result.guess} />
+              </FeedbackCell>
           </div>
         ))}
       </div>

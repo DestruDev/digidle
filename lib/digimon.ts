@@ -19,12 +19,53 @@ export type Digimon = {
   personality: string;
   image: string;
   traits?: string[];
+  traitsWithoutType?: string[];
   description?: string;
+  nameRedactedDescription?: string;
   evolvesFrom?: string[];
   evolvesTo?: string[];
   specialSkills?: DigimonSkill[];
   attachmentSkills?: DigimonSkill[];
 };
+
+export function computeTraitsWithoutType(
+  traits: string[] | undefined,
+  type: string,
+): string[] {
+  return (traits ?? []).filter((trait) => trait !== type);
+}
+
+export function getTraitsWithoutType(digimon: Digimon): string[] {
+  return (
+    digimon.traitsWithoutType ??
+    computeTraitsWithoutType(digimon.traits, digimon.type)
+  );
+}
+
+export function formatTraitsWithoutType(digimon: Digimon): string {
+  const traits = getTraitsWithoutType(digimon);
+  return traits.length > 0 ? traits.join("\n") : "—";
+}
+
+export function traitsWithoutTypeMatch(
+  guess: Digimon,
+  answer: Digimon,
+): boolean {
+  const guessTraits = [...getTraitsWithoutType(guess)].sort();
+  const answerTraits = [...getTraitsWithoutType(answer)].sort();
+  if (guessTraits.length !== answerTraits.length) return false;
+  return guessTraits.every((trait, index) => trait === answerTraits[index]);
+}
+
+export function hasPartialTraitsMatch(
+  guess: Digimon,
+  answer: Digimon,
+): boolean {
+  if (traitsWithoutTypeMatch(guess, answer)) return false;
+
+  const guessTraits = new Set(getTraitsWithoutType(guess));
+  return getTraitsWithoutType(answer).some((trait) => guessTraits.has(trait));
+}
 
 export const digimonList = digimonData as Digimon[];
 

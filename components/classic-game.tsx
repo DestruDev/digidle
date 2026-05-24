@@ -2,8 +2,10 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { ClassicCluePanel } from "@/components/classic-clue-panel";
 import { notifyStatsUpdated } from "@/components/daily-stats-bar";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
+import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import {
   useGameSession,
   useGameSettings,
@@ -13,6 +15,7 @@ import {
   findDigimonByName,
   getDailyAnswer,
   getRandomAnswer,
+  isIdenticalElementsGuess,
 } from "@/lib/classic-game";
 import { resetClassicStats, syncClassicStats } from "@/lib/classic-stats-client";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
@@ -32,6 +35,8 @@ export function ClassicGame() {
   const [error, setError] = useState<string | null>(null);
 
   const won = guesses.some((g) => g.correct.name);
+  const showIdenticalElementsMessage =
+    !won && guesses.length > 0 && isIdenticalElementsGuess(guesses[0]);
   const isDailyPuzzle = answer.id === getDailyAnswer().id;
   const guessedIds = useMemo(
     () => new Set(guesses.map((g) => g.guess.id)),
@@ -158,6 +163,8 @@ export function ClassicGame() {
 
   return (
     <div className="flex w-full flex-col items-center">
+      <ClassicCluePanel answer={answer} guessCount={guesses.length} />
+
       <div ref={containerRef} className="relative w-full max-w-sm">
         <form
           className="flex items-stretch gap-2"
@@ -209,6 +216,12 @@ export function ClassicGame() {
         {error ? (
           <p className="mt-2 text-center text-xs text-[#b83a3a]" role="alert">
             {error}
+          </p>
+        ) : null}
+
+        {showIdenticalElementsMessage ? (
+          <p className="mt-2 text-center text-xs font-semibold text-[#ffcb05]">
+            You found a Digimon with identical elements
           </p>
         ) : null}
 
@@ -268,17 +281,22 @@ export function ClassicGame() {
         </p>
       ) : null}
 
-      {settings.showRandomButton ? (
-        <button
-          type="button"
-          onClick={newRandomPuzzle}
-          className="mt-4 rounded border border-foreground/25 px-4 py-2 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-        >
-          New random Digimon
-        </button>
+      {settings.showRandomButton || settings.showSetTargetButton ? (
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          {settings.showRandomButton ? (
+            <button
+              type="button"
+              onClick={newRandomPuzzle}
+              className="rounded border border-foreground/25 px-4 py-2 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              New random Digimon
+            </button>
+          ) : null}
+          <DevSetTargetButton />
+        </div>
       ) : null}
 
-      <ClassicGuessResults guesses={guesses} />
+      <ClassicGuessResults guesses={guesses} answer={answer} />
     </div>
   );
 }

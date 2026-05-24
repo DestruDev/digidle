@@ -230,6 +230,17 @@ export function DigidleTitleBar() {
               }
             />
           </label>
+          <label className="flex items-center justify-between gap-4">
+            <span>Show set target button</span>
+            <input
+              type="checkbox"
+              className="h-4 w-4 accent-[#6fb04a]"
+              checked={settings.showSetTargetButton}
+              onChange={(e) =>
+                setSetting("showSetTargetButton", e.target.checked)
+              }
+            />
+          </label>
           <p className="text-white/70">
             Dev options for testing Classic mode. Saved in this browser.
           </p>

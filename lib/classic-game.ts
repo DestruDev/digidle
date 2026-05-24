@@ -1,4 +1,8 @@
-import { digimonList, type Digimon } from "@/lib/digimon";
+import {
+  digimonList,
+  traitsWithoutTypeMatch,
+  type Digimon,
+} from "@/lib/digimon";
 
 /** Evolution order for generation higher/lower hints. */
 export const STAGE_ORDER = [
@@ -23,7 +27,10 @@ export type GuessResult = {
     attribute: boolean;
     type: boolean;
     personality: boolean;
+    traitsWithoutType: boolean;
   };
+  /** Wrong Digimon, but every compared field matches the answer. */
+  identicalElements?: boolean;
   /** Set when generation is wrong: target is above or below the guess. */
   stageHint: StageHint | null;
 };
@@ -133,6 +140,31 @@ export function findDigimonByName(name: string): Digimon | undefined {
   return digimonList.find((d) => d.name.toLowerCase() === normalized);
 }
 
+export function hasIdenticalElements(guess: Digimon, answer: Digimon): boolean {
+  if (guess.id === answer.id) return false;
+
+  return (
+    guess.stage === answer.stage &&
+    guess.attribute === answer.attribute &&
+    guess.type === answer.type &&
+    guess.personality === answer.personality &&
+    traitsWithoutTypeMatch(guess, answer)
+  );
+}
+
+export function isIdenticalElementsGuess(result: GuessResult): boolean {
+  if (result.identicalElements) return true;
+
+  return (
+    !result.correct.name &&
+    result.correct.stage &&
+    result.correct.attribute &&
+    result.correct.type &&
+    result.correct.personality &&
+    result.correct.traitsWithoutType
+  );
+}
+
 export function evaluateGuess(guess: Digimon, answer: Digimon): GuessResult {
   const stageCorrect = guess.stage === answer.stage;
   return {
@@ -143,7 +175,9 @@ export function evaluateGuess(guess: Digimon, answer: Digimon): GuessResult {
       attribute: guess.attribute === answer.attribute,
       type: guess.type === answer.type,
       personality: guess.personality === answer.personality,
+      traitsWithoutType: traitsWithoutTypeMatch(guess, answer),
     },
+    identicalElements: hasIdenticalElements(guess, answer),
     stageHint: stageCorrect
       ? null
       : getStageHint(guess.stage, answer.stage),
