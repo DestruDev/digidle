@@ -12,8 +12,8 @@ export function HowToPlayContent() {
       <p>
         Pick <span className="font-bold text-white">Classic</span> for
         clue-based play, or{" "}
-        <span className="font-bold text-white">Silhouette</span> to guess from a
-        shadow image.
+        <span className="font-bold text-white">Digivolution Path</span> to trace the
+        evolution line.
       </p>
     </div>
   );

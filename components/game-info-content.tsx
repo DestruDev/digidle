@@ -15,11 +15,7 @@ export function GameInfoContent() {
         Type, and Base Personality match the answer.
       </p>
       <p>
-        <span className="font-bold text-white">Silhouette</span> — Identify the
-        Digimon from its shadow.
-      </p>
-      <p>
-        <span className="font-bold text-white">Digievopath</span> — Follow the
+        <span className="font-bold text-white">Digivolution Path</span> — Follow the
         evolution line and guess which Digimon fits the path.
       </p>
       <p className="text-white/70">

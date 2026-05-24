@@ -1,6 +1,6 @@
-export type GameModeId = "classic" | "silhouette" | "digievopath";
+export type GameModeId = "classic" | "digivolutionpath";
 
-export const GAME_MODE_PATHS = ["/classic", "/silhouette", "/digievopath"] as const;
+export const GAME_MODE_PATHS = ["/classic", "/digivolutionpath"] as const;
 
 export type GameModePath = (typeof GAME_MODE_PATHS)[number];
 
@@ -14,6 +14,9 @@ export const GAME_MODES: {
   label: string;
 }[] = [
   { id: "classic", href: "/classic", label: "Classic" },
-  { id: "silhouette", href: "/silhouette", label: "Silhouette" },
-  { id: "digievopath", href: "/digievopath", label: "Digievopath" },
+  {
+    id: "digivolutionpath",
+    href: "/digivolutionpath",
+    label: "Digivolution Path",
+  },
 ];

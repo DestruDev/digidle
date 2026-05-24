@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { notifyStatsUpdated } from "@/components/daily-stats-bar";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import {
   useGameSession,
@@ -10,48 +11,17 @@ import {
 import {
   evaluateGuess,
   findDigimonByName,
-  formatCountdown,
-  getMsUntilNextDailyDay,
+  getDailyAnswer,
   getRandomAnswer,
 } from "@/lib/classic-game";
+import { resetClassicStats, syncClassicStats } from "@/lib/classic-stats-client";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
 const MAX_SUGGESTIONS = 8;
 
-function NextDigimonCountdown() {
-  const [remainingMs, setRemainingMs] = useState(() => getMsUntilNextDailyDay());
-
-  useEffect(() => {
-    const tick = () => setRemainingMs(getMsUntilNextDailyDay());
-    tick();
-    const id = window.setInterval(tick, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  return (
-    <>
-      <p className="mt-1 text-center text-xs text-foreground/70">
-        Time until next Digimon: {formatCountdown(remainingMs)}
-      </p>
-      <p className="mt-0.5 flex items-center justify-center gap-1.5 text-xs text-foreground/70">
-        <span>Time zone:</span>
-        <Image
-          src="/images/other/united-states-flag-icon.png"
-          alt=""
-          width={16}
-          height={16}
-          aria-hidden
-          className="h-4 w-4 shrink-0 rounded-sm object-cover"
-        />
-        <span>MDT (UTC-6)</span>
-      </p>
-    </>
-  );
-}
-
 export function ClassicGame() {
   const { settings, updateSession } = useGameSettings();
-  const { guesses } = useGameSession("classic");
+  const { answer, guesses } = useGameSession("classic");
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -62,6 +32,7 @@ export function ClassicGame() {
   const [error, setError] = useState<string | null>(null);
 
   const won = guesses.some((g) => g.correct.name);
+  const isDailyPuzzle = answer.id === getDailyAnswer().id;
   const guessedIds = useMemo(
     () => new Set(guesses.map((g) => g.guess.id)),
     [guesses],
@@ -72,6 +43,14 @@ export function ClassicGame() {
   );
 
   const showDropdown = open && query.trim().length > 0 && !won;
+
+  useEffect(() => {
+    if (!isDailyPuzzle || guesses.length === 0) return;
+
+    void syncClassicStats(guesses.length, won).then(() => {
+      notifyStatsUpdated();
+    });
+  }, [guesses.length, won, isDailyPuzzle]);
 
   const submitGuess = useCallback(
     (name?: string) => {
@@ -117,6 +96,9 @@ export function ClassicGame() {
     setOpen(false);
     setHighlightIndex(-1);
     inputRef.current?.focus();
+    void resetClassicStats().then(() => {
+      notifyStatsUpdated();
+    });
   }, [updateSession]);
 
   useEffect(() => {
@@ -281,12 +263,9 @@ export function ClassicGame() {
       </div>
 
       {won ? (
-        <div className="mt-4 text-center">
-          <p className="text-sm font-bold text-[#3d9c46]">
-            Correct! Come back tomorrow for a new Digimon.
-          </p>
-          <NextDigimonCountdown />
-        </div>
+        <p className="mt-4 text-center text-sm font-bold text-[#3d9c46]">
+          Correct! Come back tomorrow for a new Digimon.
+        </p>
       ) : null}
 
       {settings.showRandomButton ? (

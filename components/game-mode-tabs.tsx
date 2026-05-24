@@ -12,19 +12,7 @@ function ClassicTabIcon() {
   );
 }
 
-function SilhouetteTabIcon() {
-  return (
-    <span
-      className="relative flex h-6 w-6 items-center justify-center"
-      aria-hidden
-    >
-      <span className="absolute h-4 w-3 rounded-[40%] bg-current" />
-      <span className="absolute -bottom-0.5 h-2 w-5 rounded-t-full bg-current" />
-    </span>
-  );
-}
-
-function DigievopathTabIcon() {
+function DigivolutionPathTabIcon() {
   return (
     <span
       className="flex flex-col items-center justify-center gap-0.5"
@@ -39,8 +27,7 @@ function DigievopathTabIcon() {
 
 const TAB_ICONS = {
   classic: ClassicTabIcon,
-  silhouette: SilhouetteTabIcon,
-  digievopath: DigievopathTabIcon,
+  digivolutionpath: DigivolutionPathTabIcon,
 } as const;
 
 export function GameModeTabs() {
