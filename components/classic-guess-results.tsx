@@ -6,7 +6,12 @@ import {
   hasPartialTraitsMatch,
   type Digimon,
 } from "@/lib/digimon";
-import { guessCellTextClass, guessHeaderTextClass, guessTraitsCellTextClass } from "@/lib/guess-text-size";
+import {
+  guessCellTextClass,
+  guessHeaderTextClass,
+  guessTraitsCellTextClass,
+  guessTraitsLineClass,
+} from "@/lib/guess-text-size";
 
 const GUESS_GRID_COLS = "grid-cols-6";
 
@@ -24,22 +29,52 @@ function FeedbackText({ value }: { value: string }) {
   return <span className={guessCellTextClass(value)}>{value}</span>;
 }
 
+const SEVEN_GREAT_DEMON_LORDS_TRAIT = "Seven Great Demon Lords";
+
+function TraitLine({
+  trait,
+  showTrailingComma,
+}: {
+  trait: string;
+  showTrailingComma: boolean;
+}) {
+  const lineClass = guessTraitsLineClass();
+  const comma = showTrailingComma ? "," : "";
+
+  if (trait === SEVEN_GREAT_DEMON_LORDS_TRAIT) {
+    return (
+      <span className="flex flex-col items-center leading-[1.15]">
+        <span className={lineClass}>Seven Great-</span>
+        <span className={lineClass}>
+          Demon Lords{comma}
+        </span>
+      </span>
+    );
+  }
+
+  return (
+    <span className={lineClass}>
+      {trait}
+      {comma}
+    </span>
+  );
+}
+
 function TraitsFeedbackText({ digimon }: { digimon: Digimon }) {
   const traits = getTraitsWithoutType(digimon);
 
   if (traits.length === 0) {
-    return <span className={guessTraitsCellTextClass("—")}>—</span>;
+    return <span className={guessTraitsCellTextClass()}>—</span>;
   }
 
   return (
     <span className="flex w-full min-w-0 flex-col items-center px-1 leading-[1.15]">
-      {traits.map((trait) => (
-        <span
+      {traits.map((trait, index) => (
+        <TraitLine
           key={trait}
-          className={`${guessTraitsCellTextClass(trait)} w-auto px-0`}
-        >
-          {trait}
-        </span>
+          trait={trait}
+          showTrailingComma={index < traits.length - 1}
+        />
       ))}
     </span>
   );
