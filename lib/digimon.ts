@@ -71,7 +71,6 @@ export const digimonList = digimonData as Digimon[];
 
 export function filterDigimonByPrefix(
   query: string,
-  limit = 8,
   excludeIds: ReadonlySet<number> = new Set(),
 ): Digimon[] {
   const q = query.trim().toLowerCase();
@@ -82,6 +81,5 @@ export function filterDigimonByPrefix(
       (d) =>
         !excludeIds.has(d.id) && d.name.toLowerCase().startsWith(q),
     )
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .slice(0, limit);
+    .sort((a, b) => a.name.localeCompare(b.name));
 }

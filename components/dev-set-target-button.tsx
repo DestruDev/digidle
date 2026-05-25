@@ -9,8 +9,6 @@ import { findDigimonByName } from "@/lib/classic-game";
 import { resetClassicStats } from "@/lib/classic-stats-client";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
-const MAX_SUGGESTIONS = 8;
-
 const devButtonClass =
   "rounded border border-foreground/25 px-4 py-2 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
@@ -26,7 +24,7 @@ export function DevSetTargetButton() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const suggestions = useMemo(
-    () => filterDigimonByPrefix(query, MAX_SUGGESTIONS),
+    () => filterDigimonByPrefix(query),
     [query],
   );
   const showDropdown = open && listOpen && query.trim().length > 0;

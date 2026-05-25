@@ -20,8 +20,6 @@ import {
 import { resetClassicStats, syncClassicStats } from "@/lib/classic-stats-client";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
-const MAX_SUGGESTIONS = 8;
-
 export function ClassicGame() {
   const { settings, updateSession } = useGameSettings();
   const { answer, guesses } = useGameSession("classic");
@@ -43,7 +41,7 @@ export function ClassicGame() {
     [guesses],
   );
   const suggestions = useMemo(
-    () => filterDigimonByPrefix(query, MAX_SUGGESTIONS, guessedIds),
+    () => filterDigimonByPrefix(query, guessedIds),
     [query, guessedIds],
   );
 
