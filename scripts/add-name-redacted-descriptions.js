@@ -36,10 +36,32 @@ function redactNameInDescription(description, name) {
   const escaped = escapeRegExp(name);
   let result = description.replace(
     new RegExp(`${escaped}'s`, "gi"),
-    "[REDACTED]'s",
+    "this Digimon's",
   );
-  result = result.replace(new RegExp(escaped, "gi"), "[REDACTED]");
+  result = result.replace(new RegExp(escaped, "gi"), "this Digimon");
   return result;
+}
+
+/** Capitalize the word "digimon" (e.g. this Digimon, Machine Digimon). */
+function capitalizeDigimonWord(text) {
+  if (!text) return "";
+  return text.replace(/\bdigimon('s)?\b/gi, (_, possessive) =>
+    `Digimon${possessive ?? ""}`,
+  );
+}
+
+/** Capitalize "this Digimon" only at the start of a sentence. */
+function capitalizeThisDigimonAtSentenceStarts(text) {
+  if (!text) return "";
+
+  return text
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) =>
+      sentence.replace(/^this Digimon('s)?/i, (_, possessive) =>
+        `This Digimon${possessive ?? ""}`,
+      ),
+    )
+    .join(" ");
 }
 
 function buildNameRedactedDescription(entry) {
@@ -47,7 +69,9 @@ function buildNameRedactedDescription(entry) {
     entry.description ?? "",
     entry.specialSkills,
   );
-  return redactNameInDescription(withoutMoves, entry.name);
+  return capitalizeThisDigimonAtSentenceStarts(
+    capitalizeDigimonWord(redactNameInDescription(withoutMoves, entry.name)),
+  );
 }
 
 async function main() {
