@@ -9,6 +9,8 @@ import {
   useState,
 } from "react";
 import { getDailyAnswer, getDailyDayKey } from "@/lib/classic-game";
+import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
+import type { GameMode } from "@/lib/game-session";
 import {
   defaultGameSettings,
   loadGameSettings,
@@ -17,7 +19,6 @@ import {
 } from "@/lib/game-settings";
 import {
   emptyGameSessions,
-  type GameMode,
   type GameSession,
   type GameSessions,
 } from "@/lib/game-session";
@@ -40,8 +41,17 @@ const GameSettingsContext = createContext<GameSettingsContextValue | null>(
   null,
 );
 
-function createSession(): GameSession {
-  return { dayKey: getDailyDayKey(), answer: getDailyAnswer(), guesses: [] };
+function createSession(mode: GameMode): GameSession {
+  const answer = getDailyAnswer();
+  const { evolvesFrom, evolvesTo } = createDigivolutionPathSessionFields(answer);
+  return {
+    dayKey: getDailyDayKey(),
+    answer,
+    guesses: [],
+    evolvesFrom: mode === "digivolutionpath" ? evolvesFrom : [],
+    evolvesTo: mode === "digivolutionpath" ? evolvesTo : [],
+    digivolutionGuesses: [],
+  };
 }
 
 function isSessionCurrent(session: GameSession): boolean {
@@ -78,7 +88,7 @@ export function GameSettingsProvider({
     setSessions((prev) => {
       const existing = prev[mode];
       if (existing && isSessionCurrent(existing)) return prev;
-      return { ...prev, [mode]: createSession() };
+      return { ...prev, [mode]: createSession(mode) };
     });
   }, []);
 
@@ -88,7 +98,7 @@ export function GameSettingsProvider({
         const current =
           prev[mode] && isSessionCurrent(prev[mode]!)
             ? prev[mode]!
-            : createSession();
+            : createSession(mode);
         return { ...prev, [mode]: updater(current) };
       });
     },
@@ -117,7 +127,7 @@ export function useGameSettings() {
 
 export function useGameSession(mode: GameMode): GameSession {
   const { sessions, ensureSession } = useGameSettings();
-  const placeholder = useMemo(() => createSession(), []);
+  const placeholder = useMemo(() => createSession(mode), [mode]);
   const session = sessions[mode];
 
   useEffect(() => {

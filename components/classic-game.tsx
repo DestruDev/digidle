@@ -290,7 +290,7 @@ export function ClassicGame() {
               New random Digimon
             </button>
           ) : null}
-          <DevSetTargetButton />
+          <DevSetTargetButton mode="classic" />
         </div>
       ) : null}
 

@@ -6,13 +6,15 @@ import { notifyStatsUpdated } from "@/components/daily-stats-bar";
 import { GameModal } from "@/components/game-modal";
 import { useGameSettings } from "@/components/game-settings-provider";
 import { findDigimonByName } from "@/lib/classic-game";
+import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
 import { resetClassicStats } from "@/lib/classic-stats-client";
+import type { GameMode } from "@/lib/game-session";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
 const devButtonClass =
   "rounded border border-foreground/25 px-4 py-2 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
-export function DevSetTargetButton() {
+export function DevSetTargetButton({ mode }: { mode: GameMode }) {
   const { settings, updateSession } = useGameSettings();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -39,17 +41,29 @@ export function DevSetTargetButton() {
 
   const applyTarget = useCallback(
     (digimon: Digimon) => {
-      updateSession("classic", (session) => ({
-        ...session,
-        answer: digimon,
-        guesses: [],
-      }));
-      void resetClassicStats().then(() => {
-        notifyStatsUpdated();
-      });
+      if (mode === "classic") {
+        updateSession("classic", (session) => ({
+          ...session,
+          answer: digimon,
+          guesses: [],
+        }));
+        void resetClassicStats().then(() => {
+          notifyStatsUpdated();
+        });
+      } else {
+        const { evolvesFrom, evolvesTo } =
+          createDigivolutionPathSessionFields(digimon);
+        updateSession("digivolutionpath", (session) => ({
+          ...session,
+          answer: digimon,
+          evolvesFrom,
+          evolvesTo,
+          digivolutionGuesses: [],
+        }));
+      }
       closeModal();
     },
-    [updateSession, closeModal],
+    [mode, updateSession, closeModal],
   );
 
   const submitTarget = useCallback(
@@ -142,8 +156,9 @@ export function DevSetTargetButton() {
         title="Set guess target"
       >
         <p className="text-white/70">
-          Choose which Digimon is the answer for this Classic puzzle. Guesses
-          reset.
+          {mode === "classic"
+            ? "Choose which Digimon is the answer for this Classic puzzle. Guesses reset."
+            : "Choose which Digimon is the center of this digivolution tree. Guesses reset."}
         </p>
 
         <div ref={containerRef} className="relative mt-4">
@@ -154,12 +169,12 @@ export function DevSetTargetButton() {
               submitTarget();
             }}
           >
-            <label htmlFor="set-target-digimon" className="sr-only">
+            <label htmlFor={`set-target-digimon-${mode}`} className="sr-only">
               Digimon name
             </label>
             <input
               ref={inputRef}
-              id="set-target-digimon"
+              id={`set-target-digimon-${mode}`}
               type="text"
               value={query}
               onChange={(e) => {
