@@ -14,7 +14,11 @@ function formatAverage(average: number | null): string {
   return Number.isInteger(average) ? String(average) : average.toFixed(1);
 }
 
-export function DailyStatsBar() {
+type DailyStatsBarProps = {
+  variant?: "inline" | "fixed";
+};
+
+export function DailyStatsBar({ variant = "fixed" }: DailyStatsBarProps) {
   const [stats, setStats] = useState<PublicClassicStats | null>(null);
   const [remainingMs, setRemainingMs] = useState(() => getMsUntilNextDailyDay());
 
@@ -47,10 +51,18 @@ export function DailyStatsBar() {
 
   return (
     <div
-      className="fixed bottom-3 right-3 z-30 max-w-[min(100vw-1.5rem,28rem)] rounded border border-[#c9a86a]/80 bg-[#2b2b2b]/95 px-3 py-2 text-right text-[10px] text-white shadow-lg backdrop-blur-sm sm:bottom-4 sm:right-4 sm:text-xs"
+      className={
+        variant === "inline"
+          ? "mb-4 w-full rounded border border-[#c9a86a]/80 bg-[#232323] px-3 py-2 text-center text-[10px] text-white sm:text-xs"
+          : "fixed bottom-3 right-3 z-30 max-w-[min(100vw-1.5rem,28rem)] rounded border border-[#c9a86a]/80 bg-[#2b2b2b]/95 px-3 py-2 text-right text-[10px] text-white shadow-lg backdrop-blur-sm sm:bottom-4 sm:right-4 sm:text-xs"
+      }
       aria-live="polite"
     >
-      <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+      <div
+        className={`flex flex-wrap items-center gap-x-3 gap-y-1 ${
+          variant === "inline" ? "justify-center" : "justify-end"
+        }`}
+      >
         <span>
           <span className="text-white/60">Players </span>
           <span className="font-bold text-[#ffcb05]">

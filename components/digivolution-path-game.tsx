@@ -103,6 +103,11 @@ export function DigivolutionPathGame() {
     inputRef.current?.focus();
   }, [updateSession]);
 
+  const showDevTopRight =
+    settings.showGuessTarget ||
+    settings.showRandomButton ||
+    settings.showSetTargetButton;
+
   useEffect(() => {
     setHighlightIndex(-1);
   }, [query]);
@@ -160,6 +165,37 @@ export function DigivolutionPathGame() {
 
   return (
     <div className="flex w-full flex-col items-center">
+      {showDevTopRight ? (
+        <div className="fixed top-3 right-3 z-30 flex max-w-[60vw] flex-col items-end gap-2 sm:top-4 sm:right-4 sm:max-w-none">
+          {settings.showGuessTarget ? (
+            <div
+              className="rounded border border-[#c9a86a]/80 bg-[#2b2b2b]/95 px-3 py-1.5 text-right text-[10px] font-bold text-[#ffcb05] shadow-lg backdrop-blur-sm sm:text-xs"
+              title="Current guess target (dev)"
+            >
+              <span className="block text-[9px] font-normal uppercase tracking-wide text-white/60">
+                Target
+              </span>
+              {answer.name}
+            </div>
+          ) : null}
+
+          {settings.showRandomButton || settings.showSetTargetButton ? (
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              {settings.showRandomButton ? (
+                <button
+                  type="button"
+                  onClick={newRandomPuzzle}
+                  className="rounded border border-foreground/25 bg-[#2b2b2b]/95 px-3 py-1.5 text-[10px] font-bold text-white shadow-lg backdrop-blur-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-xs"
+                >
+                  New random
+                </button>
+              ) : null}
+              <DevSetTargetButton mode="digivolutionpath" />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       <DigivolutionPathPanel
         evolvesFrom={evolvesFrom}
         evolvesTo={evolvesTo}
@@ -275,21 +311,6 @@ export function DigivolutionPathGame() {
         <p className="mt-4 text-center text-sm font-bold text-[#3d9c46]">
           Correct! Come back tomorrow for a new Digimon.
         </p>
-      ) : null}
-
-      {settings.showRandomButton || settings.showSetTargetButton ? (
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-          {settings.showRandomButton ? (
-            <button
-              type="button"
-              onClick={newRandomPuzzle}
-              className="rounded border border-foreground/25 px-4 py-2 text-xs hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            >
-              New random Digimon
-            </button>
-          ) : null}
-          <DevSetTargetButton mode="digivolutionpath" />
-        </div>
       ) : null}
 
       {digivolutionGuesses.length > 0 ? (

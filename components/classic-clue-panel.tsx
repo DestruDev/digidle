@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DailyStatsBar } from "@/components/daily-stats-bar";
 import {
   CLASSIC_CLUES,
   getClassicClueContent,
@@ -37,6 +38,7 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
       className="mb-5 w-full rounded border border-[#c9a86a]/80 bg-[#2b2b2b] px-4 py-4 shadow-lg"
       aria-label="Bonus clues"
     >
+      <DailyStatsBar variant="inline" />
       <ul className="grid grid-cols-3 gap-2 sm:gap-3">
         {CLASSIC_CLUES.map((clue) => {
           const unlocked = isClassicClueUnlocked(guessCount, clue.unlockAt);

@@ -11,6 +11,7 @@ import {
 } from "react";
 import { findDigimonByName } from "@/lib/classic-game";
 import { getDigivolutionPathDisplayNeighbors } from "@/lib/digivolution-path-game";
+import { DailyStatsBar } from "@/components/daily-stats-bar";
 import type { Digimon } from "@/lib/digimon";
 
 type DigivolutionPathPanelProps = {
@@ -256,7 +257,8 @@ export function DigivolutionPathPanel({
       className="mb-6 w-full rounded border border-[#c9a86a]/80 bg-[#2b2b2b] px-4 py-5 shadow-lg"
       aria-label="Evolution path for today's answer"
     >
-      <p className="text-center text-[11px] leading-relaxed text-white/70 sm:text-xs">
+      <DailyStatsBar variant="inline" />
+      <p className="mt-4 text-center text-[11px] leading-relaxed text-white/70 sm:text-xs">
         Guess which Digimon is in this digivolution tree!
       </p>
 
