@@ -1,7 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo } from "react";
+import {
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { findDigimonByName } from "@/lib/classic-game";
 import type { Digimon } from "@/lib/digimon";
 
@@ -27,11 +34,36 @@ function resolvePathNodes(names: string[]): PathNode[] {
 const NODE_SIZE =
   "relative h-[3.75rem] w-[3.75rem] shrink-0 overflow-hidden rounded-md border-2 sm:h-[4.25rem] sm:w-[4.25rem]";
 
-function PathDigimonNode({ node }: { node: PathNode }) {
+const CONNECTOR_STROKE = "#FFD700";
+const CONNECTOR_STROKE_WIDTH = 2;
+const NODE_IMAGE_LAYER = "relative z-10";
+const NODE_NAME_BUBBLE =
+  "relative z-20 max-w-[5.5rem] rounded-full border border-white/15 bg-[#232323] px-2 py-0.5 text-center text-[8px] font-bold leading-tight text-white/90 shadow-[0_1px_0_rgba(0,0,0,0.35)] sm:max-w-[6rem] sm:text-[9px]";
+const MYSTERY_NAME_BUBBLE =
+  "relative z-20 max-w-[6.5rem] rounded-full border border-[#3d9c46]/50 bg-[#232323] px-2.5 py-0.5 text-center text-[9px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-[10px]";
+function gridColsClass(count: number): string {
+  if (count <= 1) return "grid-cols-1";
+  if (count === 2) return "grid-cols-2";
+  if (count === 3) return "grid-cols-3";
+  if (count === 4) return "grid-cols-4";
+  return "grid-cols-[repeat(var(--path-cols),minmax(0,1fr))]";
+}
+
+type ConnectorPath = { d: string };
+
+function PathDigimonNode({
+  node,
+  tier,
+}: {
+  node: PathNode;
+  tier: "to" | "from";
+}) {
   return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="relative isolate flex flex-col items-center gap-1">
       <div
-        className={`${NODE_SIZE} border-[#2c72b6]/70 bg-[#1a1a1a] shadow-[0_2px_0_rgba(0,0,0,0.35)]`}
+        data-path-image
+        data-path-tier={tier}
+        className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} border-[#2c72b6]/70 bg-[#1a1a1a] shadow-[0_2px_0_rgba(0,0,0,0.35)]`}
       >
         {node.digimon ? (
           <Image
@@ -39,7 +71,7 @@ function PathDigimonNode({ node }: { node: PathNode }) {
             alt=""
             fill
             sizes="68px"
-            className="object-cover"
+            className="object-cover object-center"
           />
         ) : (
           <span
@@ -50,41 +82,24 @@ function PathDigimonNode({ node }: { node: PathNode }) {
           </span>
         )}
       </div>
-      <span className="max-w-[4.75rem] text-center text-[8px] font-bold leading-tight text-white/90 sm:max-w-[5.25rem] sm:text-[9px]">
-        {node.name}
-      </span>
+      <span className={NODE_NAME_BUBBLE}>{node.name}</span>
     </div>
   );
 }
 
-function BranchConnector({ childCount }: { childCount: number }) {
-  if (childCount === 0) return null;
-
-  if (childCount === 1) {
-    return <div className="h-5 w-0.5 bg-[#c9a86a]/60" aria-hidden />;
-  }
-
+function MysteryNode({
+  answer,
+  won,
+}: {
+  answer: Digimon;
+  won: boolean;
+}) {
   return (
-    <div
-      className="relative mx-auto h-5 w-full max-w-[min(100%,14rem)]"
-      aria-hidden
-    >
-      <div className="absolute left-1/2 top-0 h-2.5 w-0.5 -translate-x-1/2 bg-[#c9a86a]/60" />
-      <div className="absolute top-2.5 left-[12%] right-[12%] h-0.5 bg-[#c9a86a]/60" />
-      <div className="absolute top-2.5 left-[12%] h-2.5 w-0.5 bg-[#c9a86a]/60" />
-      <div className="absolute top-2.5 right-[12%] h-2.5 w-0.5 bg-[#c9a86a]/60" />
-      {childCount > 2 ? (
-        <div className="absolute top-2.5 left-1/2 h-2.5 w-0.5 -translate-x-1/2 bg-[#c9a86a]/60" />
-      ) : null}
-    </div>
-  );
-}
-
-function MysteryNode({ answer, won }: { answer: Digimon; won: boolean }) {
-  return (
-    <div className="flex flex-col items-center gap-1">
+    <div className="relative isolate flex flex-col items-center gap-1">
       <div
-        className={`${NODE_SIZE} ${
+        data-path-image
+        data-path-tier="mystery"
+        className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} ${
           won
             ? "border-[#3d9c46] bg-[#1a1a1a]"
             : "border-[#ffcb05]/80 bg-[#2b2b2b]"
@@ -96,7 +111,7 @@ function MysteryNode({ answer, won }: { answer: Digimon; won: boolean }) {
             alt={answer.name}
             fill
             sizes="68px"
-            className="object-cover"
+            className="object-cover object-center"
           />
         ) : (
           <span
@@ -108,38 +123,49 @@ function MysteryNode({ answer, won }: { answer: Digimon; won: boolean }) {
         )}
       </div>
       {won ? (
-        <span className="max-w-[6rem] text-center text-[10px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-xs">
-          {answer.name}
-        </span>
+        <span className={MYSTERY_NAME_BUBBLE}>{answer.name}</span>
       ) : null}
     </div>
   );
 }
 
-function PathTier({
-  label,
-  nodes,
-  connectorBelow,
-}: {
-  label: string;
-  nodes: PathNode[];
-  connectorBelow: boolean;
-}) {
-  if (nodes.length === 0) return null;
+function imageAnchor(
+  el: Element,
+  treeRect: DOMRect,
+  edge: "top" | "bottom",
+): { x: number; y: number } {
+  const rect = el.getBoundingClientRect();
+  return {
+    x: rect.left + rect.width / 2 - treeRect.left,
+    y: (edge === "top" ? rect.top : rect.bottom) - treeRect.top,
+  };
+}
 
-  return (
-    <div className="flex w-full flex-col items-center">
-      <p className="mb-2 text-[9px] font-bold uppercase tracking-wide text-white/50 sm:text-[10px]">
-        {label}
-      </p>
-      <div className="flex flex-wrap items-end justify-center gap-2.5 sm:gap-3">
-        {nodes.map((node) => (
-          <PathDigimonNode key={node.name} node={node} />
-        ))}
-      </div>
-      {connectorBelow ? <BranchConnector childCount={nodes.length} /> : null}
-    </div>
-  );
+function branchConnectorPaths(
+  parent: { x: number; y: number },
+  children: Array<{ x: number; y: number }>,
+): ConnectorPath[] {
+  if (children.length === 0) return [];
+  if (children.length === 1) {
+    const child = children[0];
+    if (Math.abs(parent.x - child.x) < 1) {
+      return [{ d: `M ${parent.x} ${parent.y} L ${parent.x} ${child.y}` }];
+    }
+    return [{ d: `M ${parent.x} ${parent.y} L ${child.x} ${child.y}` }];
+  }
+
+  const xs = children.map((c) => c.x);
+  const minX = Math.min(...xs, parent.x);
+  const maxX = Math.max(...xs, parent.x);
+  const avgChildY =
+    children.reduce((sum, c) => sum + c.y, 0) / children.length;
+  const barY = parent.y + (avgChildY - parent.y) * 0.5;
+
+  return [
+    { d: `M ${parent.x} ${parent.y} L ${parent.x} ${barY}` },
+    { d: `M ${minX} ${barY} L ${maxX} ${barY}` },
+    ...children.map((c) => ({ d: `M ${c.x} ${barY} L ${c.x} ${c.y}` })),
+  ];
 }
 
 export function DigivolutionPathPanel({
@@ -154,8 +180,67 @@ export function DigivolutionPathPanel({
   );
   const toNodes = useMemo(() => resolvePathNodes(evolvesTo), [evolvesTo]);
 
-  const hasFrom = fromNodes.length > 0;
-  const hasTo = toNodes.length > 0;
+  const treeRef = useRef<HTMLDivElement>(null);
+  const [paths, setPaths] = useState<ConnectorPath[]>([]);
+  const [svgSize, setSvgSize] = useState({ width: 0, height: 0 });
+
+  const recomputePaths = useCallback(() => {
+    const tree = treeRef.current;
+    if (!tree) {
+      setPaths([]);
+      setSvgSize({ width: 0, height: 0 });
+      return;
+    }
+
+    const treeRect = tree.getBoundingClientRect();
+    if (treeRect.width === 0 || treeRect.height === 0) {
+      return;
+    }
+
+    const mysteryEl = tree.querySelector('[data-path-tier="mystery"]');
+    if (!mysteryEl) {
+      setPaths([]);
+      setSvgSize({ width: treeRect.width, height: treeRect.height });
+      return;
+    }
+
+    const mysteryTop = imageAnchor(mysteryEl, treeRect, "top");
+    const mysteryBottom = imageAnchor(mysteryEl, treeRect, "bottom");
+
+    const toChildren = Array.from(
+      tree.querySelectorAll('[data-path-tier="to"]'),
+    ).map((el) => imageAnchor(el, treeRect, "bottom"));
+
+    const fromChildren = Array.from(
+      tree.querySelectorAll('[data-path-tier="from"]'),
+    ).map((el) => imageAnchor(el, treeRect, "top"));
+
+    setSvgSize({ width: treeRect.width, height: treeRect.height });
+    setPaths([
+      ...branchConnectorPaths(mysteryTop, toChildren),
+      ...branchConnectorPaths(mysteryBottom, fromChildren),
+    ]);
+  }, []);
+
+  useLayoutEffect(() => {
+    const raf = window.requestAnimationFrame(recomputePaths);
+    const tree = treeRef.current;
+    if (!tree) {
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    const observer = new ResizeObserver(recomputePaths);
+    observer.observe(tree);
+    for (const el of tree.querySelectorAll("[data-path-image]")) {
+      observer.observe(el);
+    }
+    window.addEventListener("resize", recomputePaths);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      window.removeEventListener("resize", recomputePaths);
+    };
+  }, [recomputePaths, toNodes, fromNodes, won]);
 
   return (
     <section
@@ -166,22 +251,64 @@ export function DigivolutionPathPanel({
         Guess which Digimon is in this digivolution tree!
       </p>
 
-      <div className="mx-auto mt-5 flex w-full max-w-md flex-col items-center">
-        <PathTier
-          label="Evolves into"
-          nodes={toNodes}
-          connectorBelow={hasTo}
-        />
+      <div
+        ref={treeRef}
+        className="relative mx-auto mt-5 flex w-full max-w-md flex-col items-center gap-5 sm:gap-6"
+      >
+        <svg
+          className="pointer-events-none absolute inset-0 z-0"
+          width={svgSize.width}
+          height={svgSize.height}
+          viewBox={`0 0 ${svgSize.width} ${svgSize.height}`}
+          aria-hidden
+        >
+          {paths.map((p, idx) => (
+            <path
+              // eslint-disable-next-line react/no-array-index-key
+              key={idx}
+              d={p.d}
+              stroke={CONNECTOR_STROKE}
+              strokeWidth={CONNECTOR_STROKE_WIDTH}
+              fill="none"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+          ))}
+        </svg>
 
-        <div className="flex flex-col items-center">
-          {!hasTo && hasFrom ? <div className="h-2" aria-hidden /> : null}
-          <MysteryNode answer={answer} won={won} />
-          {hasFrom ? (
-            <div className="h-5 w-0.5 bg-[#c9a86a]/60" aria-hidden />
-          ) : null}
+        <div
+          style={
+            toNodes.length > 4
+              ? ({ ["--path-cols" as string]: toNodes.length } as CSSProperties)
+              : undefined
+          }
+          className={`relative z-10 grid w-full ${gridColsClass(toNodes.length)} items-start justify-items-center gap-2.5 sm:gap-3`}
+        >
+          {toNodes.map((node) => (
+            <div key={node.name} className="flex flex-col items-center">
+              <PathDigimonNode node={node} tier="to" />
+            </div>
+          ))}
         </div>
 
-        <PathTier label="Evolves from" nodes={fromNodes} connectorBelow={false} />
+        <div className="relative z-10">
+          <MysteryNode answer={answer} won={won} />
+        </div>
+
+        <div
+          style={
+            fromNodes.length > 4
+              ? ({ ["--path-cols" as string]: fromNodes.length } as CSSProperties)
+              : undefined
+          }
+          className={`relative z-10 grid w-full ${gridColsClass(fromNodes.length)} items-start justify-items-center gap-2.5 sm:gap-3`}
+        >
+          {fromNodes.map((node) => (
+            <div key={node.name} className="flex flex-col items-center">
+              <PathDigimonNode node={node} tier="from" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
