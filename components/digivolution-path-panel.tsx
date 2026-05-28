@@ -10,6 +10,7 @@ import {
   type CSSProperties,
 } from "react";
 import { findDigimonByName } from "@/lib/classic-game";
+import { getDigivolutionPathDisplayNeighbors } from "@/lib/digivolution-path-game";
 import type { Digimon } from "@/lib/digimon";
 
 type DigivolutionPathPanelProps = {
@@ -174,11 +175,19 @@ export function DigivolutionPathPanel({
   answer,
   won,
 }: DigivolutionPathPanelProps) {
+  const { evolvesFrom: displayEvolvesFrom, evolvesTo: displayEvolvesTo } =
+    useMemo(
+      () => getDigivolutionPathDisplayNeighbors(evolvesFrom, evolvesTo),
+      [evolvesFrom, evolvesTo],
+    );
   const fromNodes = useMemo(
-    () => resolvePathNodes(evolvesFrom),
-    [evolvesFrom],
+    () => resolvePathNodes(displayEvolvesFrom),
+    [displayEvolvesFrom],
   );
-  const toNodes = useMemo(() => resolvePathNodes(evolvesTo), [evolvesTo]);
+  const toNodes = useMemo(
+    () => resolvePathNodes(displayEvolvesTo),
+    [displayEvolvesTo],
+  );
 
   const treeRef = useRef<HTMLDivElement>(null);
   const [paths, setPaths] = useState<ConnectorPath[]>([]);

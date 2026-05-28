@@ -21,6 +21,45 @@ export function getEvolutionNeighbors(digimon: Digimon): DigivolutionPathSession
   };
 }
 
+/** Split revert-form neighbors between top/bottom tree tiers for display. */
+export function getDigivolutionPathDisplayNeighbors(
+  evolvesFrom: string[],
+  evolvesTo: string[],
+): DigivolutionPathSessionData {
+  const toSet = new Set(evolvesTo.map((name) => name.toLowerCase()));
+  const sharedSet = new Set(
+    evolvesFrom
+      .filter((name) => toSet.has(name.toLowerCase()))
+      .map((name) => name.toLowerCase()),
+  );
+
+  if (sharedSet.size === 0) {
+    return { evolvesFrom, evolvesTo };
+  }
+
+  const fromOnlyShared =
+    evolvesFrom.length > 0 &&
+    evolvesFrom.every((name) => sharedSet.has(name.toLowerCase()));
+
+  if (fromOnlyShared) {
+    // e.g. Jesmon (X Antibody): only toggles with Jesmon — show it below, not above.
+    return {
+      evolvesFrom,
+      evolvesTo: evolvesTo.filter(
+        (name) => !sharedSet.has(name.toLowerCase()),
+      ),
+    };
+  }
+
+  // e.g. Bacchusmon: DM is the forward form above; omit it from the bottom row.
+  return {
+    evolvesFrom: evolvesFrom.filter(
+      (name) => !sharedSet.has(name.toLowerCase()),
+    ),
+    evolvesTo,
+  };
+}
+
 export function createDigivolutionPathSessionFields(
   answer: Digimon,
 ): DigivolutionPathSessionData {
