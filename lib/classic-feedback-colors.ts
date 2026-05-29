@@ -1,0 +1,49 @@
+export type ClassicFeedbackTone = "match" | "partial" | "miss";
+
+export type ClassicFeedbackColors = Record<ClassicFeedbackTone, string>;
+
+const defaultColors: ClassicFeedbackColors = {
+  match: "#3d9c46",
+  partial: "#e07b39",
+  miss: "#b83a3a",
+};
+
+const colorBlindColors: ClassicFeedbackColors = {
+  match: "#4a9fd4",
+  partial: "#c9a227",
+  miss: "#e07b39",
+};
+
+export function getClassicFeedbackColors(
+  colorBlindMode: boolean,
+): ClassicFeedbackColors {
+  return colorBlindMode ? colorBlindColors : defaultColors;
+}
+
+function withAlpha(hex: string, alpha: number): string {
+  const normalized = hex.replace("#", "");
+  const r = Number.parseInt(normalized.slice(0, 2), 16);
+  const g = Number.parseInt(normalized.slice(2, 4), 16);
+  const b = Number.parseInt(normalized.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+export function getFeedbackRowStyles(
+  tone: ClassicFeedbackTone,
+  colorBlindMode: boolean,
+): { borderColor: string; backgroundColor: string } {
+  const hex = getClassicFeedbackColors(colorBlindMode)[tone];
+  return {
+    borderColor: withAlpha(hex, 0.6),
+    backgroundColor: withAlpha(hex, 0.2),
+  };
+}
+
+export function pathRelationToFeedbackTone(
+  relation: "correct" | "evolves-from" | "evolves-to" | "off-path",
+  correct: boolean,
+): ClassicFeedbackTone {
+  if (correct) return "match";
+  if (relation === "off-path") return "miss";
+  return "partial";
+}

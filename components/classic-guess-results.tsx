@@ -1,6 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { useGameSettings } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
+import {
+  getClassicFeedbackColors,
+  type ClassicFeedbackTone,
+} from "@/lib/classic-feedback-colors";
 import {
   getTraitsWithoutType,
   hasPartialTraitsMatch,
@@ -95,34 +102,34 @@ function StageDirectionArrow({ direction }: { direction: StageHint }) {
   );
 }
 
+function feedbackTone(match: boolean, partial: boolean): ClassicFeedbackTone {
+  if (match) return "match";
+  if (partial) return "partial";
+  return "miss";
+}
+
 function FeedbackCell({
-  match,
-  partial = false,
+  backgroundColor,
   children,
   variant = "text",
   stageHint = null,
 }: {
-  match: boolean;
-  partial?: boolean;
+  backgroundColor: string;
   children: ReactNode;
   variant?: "image" | "text";
   stageHint?: StageHint | null;
 }) {
   const isImage = variant === "image";
-  const backgroundClass = match
-    ? "bg-[#3d9c46]"
-    : partial
-      ? "bg-[#c9a227]"
-      : "bg-[#b83a3a]";
   return (
     <div
-      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white ${backgroundClass} ${
+      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white ${
         isImage
           ? ""
           : "flex min-w-0 items-center justify-center p-0.5 text-center"
       }`}
+      style={{ backgroundColor }}
     >
-      {!match && stageHint ? <StageDirectionArrow direction={stageHint} /> : null}
+      {stageHint ? <StageDirectionArrow direction={stageHint} /> : null}
       {isImage ? (
         children
       ) : (
@@ -139,6 +146,12 @@ export function ClassicGuessResults({
   guesses: GuessResult[];
   answer: Digimon;
 }) {
+  const { settings } = useGameSettings();
+  const colors = getClassicFeedbackColors(settings.colorBlindMode);
+
+  const cellColor = (match: boolean, partial = false) =>
+    colors[feedbackTone(match, partial)];
+
   if (guesses.length === 0) return null;
 
   return (
@@ -156,7 +169,10 @@ export function ClassicGuessResults({
       <div className="flex flex-col gap-1">
         {guesses.map((result, index) => (
           <div key={`${result.guess.id}-${index}`} className={`grid ${GUESS_GRID_COLS} gap-1`}>
-              <FeedbackCell match={result.correct.name} variant="image">
+              <FeedbackCell
+                backgroundColor={cellColor(result.correct.name)}
+                variant="image"
+              >
                 <Image
                   src={result.guess.image}
                   alt={result.guess.name}
@@ -166,26 +182,28 @@ export function ClassicGuessResults({
                 />
               </FeedbackCell>
               <FeedbackCell
-                match={result.correct.stage}
-                stageHint={result.stageHint}
+                backgroundColor={cellColor(result.correct.stage)}
+                stageHint={result.correct.stage ? null : result.stageHint}
               >
                 <FeedbackText value={result.guess.stage} />
               </FeedbackCell>
-              <FeedbackCell match={result.correct.attribute}>
+              <FeedbackCell backgroundColor={cellColor(result.correct.attribute)}>
                 <FeedbackText value={result.guess.attribute} />
               </FeedbackCell>
-              <FeedbackCell match={result.correct.type}>
+              <FeedbackCell backgroundColor={cellColor(result.correct.type)}>
                 <FeedbackText value={result.guess.type} />
               </FeedbackCell>
-              <FeedbackCell match={result.correct.personality}>
+              <FeedbackCell
+                backgroundColor={cellColor(result.correct.personality)}
+              >
                 <FeedbackText value={result.guess.personality} />
               </FeedbackCell>
               <FeedbackCell
-                match={result.correct.traitsWithoutType}
-                partial={
+                backgroundColor={cellColor(
+                  result.correct.traitsWithoutType,
                   !result.correct.traitsWithoutType &&
-                  hasPartialTraitsMatch(result.guess, answer)
-                }
+                    hasPartialTraitsMatch(result.guess, answer),
+                )}
               >
                 <TraitsFeedbackText digimon={result.guess} />
               </FeedbackCell>

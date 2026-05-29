@@ -2,12 +2,14 @@ export type GameSettings = {
   showGuessTarget: boolean;
   showRandomButton: boolean;
   showSetTargetButton: boolean;
+  colorBlindMode: boolean;
 };
 
 export const defaultGameSettings: GameSettings = {
   showGuessTarget: false,
   showRandomButton: false,
   showSetTargetButton: false,
+  colorBlindMode: false,
 };
 
 const STORAGE_KEY = "digidle-settings";
@@ -23,6 +25,7 @@ export function loadGameSettings(): GameSettings {
       showGuessTarget: Boolean(parsed.showGuessTarget),
       showRandomButton: Boolean(parsed.showRandomButton),
       showSetTargetButton: Boolean(parsed.showSetTargetButton),
+      colorBlindMode: Boolean(parsed.colorBlindMode),
     };
   } catch {
     return defaultGameSettings;

@@ -15,6 +15,11 @@ import {
   getPathRelationLabel,
   getRandomAnswer,
 } from "@/lib/digivolution-path-game";
+import {
+  getClassicFeedbackColors,
+  getFeedbackRowStyles,
+  pathRelationToFeedbackTone,
+} from "@/lib/classic-feedback-colors";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
 export function DigivolutionPathGame() {
@@ -31,6 +36,7 @@ export function DigivolutionPathGame() {
   const [error, setError] = useState<string | null>(null);
 
   const won = digivolutionGuesses.some((g) => g.correct);
+  const feedbackColors = getClassicFeedbackColors(settings.colorBlindMode);
   const guessedIds = useMemo(
     () => new Set(digivolutionGuesses.map((g) => g.guess.id)),
     [digivolutionGuesses],
@@ -308,23 +314,26 @@ export function DigivolutionPathGame() {
       </div>
 
       {won ? (
-        <p className="mt-4 text-center text-sm font-bold text-[#3d9c46]">
+        <p
+          className="mt-4 text-center text-sm font-bold"
+          style={{ color: feedbackColors.match }}
+        >
           Correct! Come back tomorrow for a new Digimon.
         </p>
       ) : null}
 
       {digivolutionGuesses.length > 0 ? (
         <ul className="mt-8 w-full min-w-0 space-y-2 self-stretch">
-          {digivolutionGuesses.map((result, index) => (
+          {digivolutionGuesses.map((result, index) => {
+            const rowStyles = getFeedbackRowStyles(
+              pathRelationToFeedbackTone(result.relation, result.correct),
+              settings.colorBlindMode,
+            );
+            return (
             <li
               key={`${result.guess.id}-${index}`}
-              className={`flex items-center gap-3 rounded border px-3 py-2 ${
-                result.correct
-                  ? "border-[#3d9c46]/60 bg-[#3d9c46]/20"
-                  : result.relation === "off-path"
-                    ? "border-[#b83a3a]/60 bg-[#b83a3a]/20"
-                    : "border-[#c9a227]/60 bg-[#c9a227]/20"
-              }`}
+              className="flex items-center gap-3 rounded border px-3 py-2"
+              style={rowStyles}
             >
               <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-md bg-black/20">
                 <Image
@@ -346,7 +355,8 @@ export function DigivolutionPathGame() {
                 ) : null}
               </div>
             </li>
-          ))}
+            );
+          })}
         </ul>
       ) : null}
     </div>

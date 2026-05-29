@@ -241,6 +241,17 @@ export function DigidleTitleBar() {
               }
             />
           </label>
+          <label className="flex items-center justify-between gap-4">
+            <span>Color blind mode (Classic)</span>
+            <input
+              type="checkbox"
+              className="h-4 w-4 accent-[#6fb04a]"
+              checked={settings.colorBlindMode}
+              onChange={(e) =>
+                setSetting("colorBlindMode", e.target.checked)
+              }
+            />
+          </label>
           <p className="text-white/70">
             Dev options for testing Classic mode. Saved in this browser.
           </p>
