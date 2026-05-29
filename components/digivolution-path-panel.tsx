@@ -3,6 +3,7 @@
 import Image from "next/image";
 import {
   useCallback,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -11,7 +12,10 @@ import {
 } from "react";
 import { findDigimonByName } from "@/lib/classic-game";
 import { getDigivolutionPathDisplayNeighbors } from "@/lib/digivolution-path-game";
+import { isDigivolutionPathSilhouetteUnlocked } from "@/lib/digivolution-path-clues";
+import { getDigimonSilhouetteImage } from "@/lib/digimon-silhouette";
 import { DailyStatsBar } from "@/components/daily-stats-bar";
+import { DigivolutionPathSilhouetteClue } from "@/components/digivolution-path-silhouette-clue";
 import type { Digimon } from "@/lib/digimon";
 
 type DigivolutionPathPanelProps = {
@@ -19,6 +23,7 @@ type DigivolutionPathPanelProps = {
   evolvesTo: string[];
   answer: Digimon;
   won: boolean;
+  guessCount: number;
 };
 
 type PathNode = {
@@ -92,9 +97,11 @@ function PathDigimonNode({
 function MysteryNode({
   answer,
   won,
+  showSilhouette,
 }: {
   answer: Digimon;
   won: boolean;
+  showSilhouette: boolean;
 }) {
   return (
     <div className="relative isolate flex flex-col items-center gap-1">
@@ -104,7 +111,9 @@ function MysteryNode({
         className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} ${
           won
             ? "border-[#3d9c46] bg-[#1a1a1a]"
-            : "border-[#ffcb05]/80 bg-[#2b2b2b]"
+            : showSilhouette
+              ? "border-[#ffcb05]/80 bg-[#1a1a1a]"
+              : "border-[#ffcb05]/80 bg-[#2b2b2b]"
         } shadow-[0_3px_0_rgba(0,0,0,0.4)]`}
       >
         {won ? (
@@ -114,6 +123,14 @@ function MysteryNode({
             fill
             sizes="68px"
             className="object-cover object-center"
+          />
+        ) : showSilhouette ? (
+          <Image
+            src={getDigimonSilhouetteImage(answer.image)}
+            alt=""
+            fill
+            sizes="68px"
+            className="object-contain object-center p-1"
           />
         ) : (
           <span
@@ -175,7 +192,16 @@ export function DigivolutionPathPanel({
   evolvesTo,
   answer,
   won,
+  guessCount,
 }: DigivolutionPathPanelProps) {
+  const [silhouetteActive, setSilhouetteActive] = useState(false);
+  const silhouetteUnlocked = isDigivolutionPathSilhouetteUnlocked(guessCount);
+  const showSilhouetteOnTree = !won && silhouetteUnlocked && silhouetteActive;
+
+  useEffect(() => {
+    setSilhouetteActive(false);
+  }, [answer.id]);
+
   const { evolvesFrom: displayEvolvesFrom, evolvesTo: displayEvolvesTo } =
     useMemo(
       () => getDigivolutionPathDisplayNeighbors(evolvesFrom, evolvesTo),
@@ -250,7 +276,7 @@ export function DigivolutionPathPanel({
       observer.disconnect();
       window.removeEventListener("resize", recomputePaths);
     };
-  }, [recomputePaths, toNodes, fromNodes, won]);
+  }, [recomputePaths, toNodes, fromNodes, won, showSilhouetteOnTree]);
 
   return (
     <section
@@ -258,6 +284,12 @@ export function DigivolutionPathPanel({
       aria-label="Evolution path for today's answer"
     >
       <DailyStatsBar variant="inline" />
+      <DigivolutionPathSilhouetteClue
+        guessCount={guessCount}
+        unlocked={silhouetteUnlocked}
+        active={silhouetteActive}
+        onToggle={() => setSilhouetteActive((current) => !current)}
+      />
       <p className="mt-4 text-center text-[11px] leading-relaxed text-white/70 sm:text-xs">
         Guess which Digimon is in this digivolution tree!
       </p>
@@ -303,7 +335,11 @@ export function DigivolutionPathPanel({
         </div>
 
         <div className="relative z-10">
-          <MysteryNode answer={answer} won={won} />
+          <MysteryNode
+            answer={answer}
+            won={won}
+            showSilhouette={showSilhouetteOnTree}
+          />
         </div>
 
         <div

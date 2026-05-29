@@ -87,17 +87,4 @@ export function evaluateDigivolutionGuess(
   return { guess, correct: false, relation: "off-path" };
 }
 
-export function getPathRelationLabel(relation: PathRelation): string {
-  switch (relation) {
-    case "correct":
-      return "Correct!";
-    case "evolves-from":
-      return "Evolves into the answer";
-    case "evolves-to":
-      return "The answer evolves into this one";
-    case "off-path":
-      return "";
-  }
-}
-
 export { getRandomAnswer };

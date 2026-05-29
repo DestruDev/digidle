@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "download-images": "node scripts/download-images.js",
-    "scrape-digimon": "node scripts/scrape-digimon-details.js"
+    "scrape-digimon": "node scripts/scrape-digimon-details.js",
+    "silhouette": "python scripts/silhouette.py"
   },
   "dependencies": {
     "next": "16.2.6",

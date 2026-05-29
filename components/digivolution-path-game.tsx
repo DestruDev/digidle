@@ -12,7 +12,6 @@ import { findDigimonByName } from "@/lib/classic-game";
 import {
   createDigivolutionPathSessionFields,
   evaluateDigivolutionGuess,
-  getPathRelationLabel,
   getRandomAnswer,
 } from "@/lib/digivolution-path-game";
 import {
@@ -207,6 +206,7 @@ export function DigivolutionPathGame() {
         evolvesTo={evolvesTo}
         answer={answer}
         won={won}
+        guessCount={digivolutionGuesses.length}
       />
 
       <div ref={containerRef} className="relative w-full max-w-sm">
@@ -344,16 +344,9 @@ export function DigivolutionPathGame() {
                   className="object-cover"
                 />
               </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-bold text-white">
-                  {result.guess.name}
-                </p>
-                {result.relation !== "off-path" ? (
-                  <p className="text-xs text-white/80">
-                    {getPathRelationLabel(result.relation)}
-                  </p>
-                ) : null}
-              </div>
+              <p className="min-w-0 flex-1 text-sm font-bold text-white">
+                {result.guess.name}
+              </p>
             </li>
             );
           })}
