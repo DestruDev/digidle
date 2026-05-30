@@ -4,24 +4,45 @@ import {
   recordClassicWin,
   resetClassicStatsForToday,
 } from "@/lib/daily-classic-stats";
+import type { GameMode } from "@/lib/game-session";
 
-export async function GET() {
-  const stats = await getClassicStatsForToday();
+function parseMode(value: string | null | undefined): GameMode | null {
+  if (value === "classic" || value === "digivolutionpath") return value;
+  return null;
+}
+
+export async function GET(request: Request) {
+  const mode = parseMode(new URL(request.url).searchParams.get("mode"));
+  if (!mode) {
+    return Response.json({ error: "Invalid mode" }, { status: 400 });
+  }
+
+  const stats = await getClassicStatsForToday(mode);
   return Response.json(stats);
 }
 
 export async function POST(request: Request) {
-  let body: { playerId?: string; event?: string; attempts?: number };
+  let body: {
+    mode?: string;
+    playerId?: string;
+    event?: string;
+    attempts?: number;
+  };
   try {
     body = await request.json();
   } catch {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
+  const mode = parseMode(body.mode);
+  if (!mode) {
+    return Response.json({ error: "Invalid mode" }, { status: 400 });
+  }
+
   const { playerId, event, attempts } = body;
 
   if (event === "reset") {
-    const stats = await resetClassicStatsForToday();
+    const stats = await resetClassicStatsForToday(mode);
     return Response.json(stats);
   }
 
@@ -31,8 +52,8 @@ export async function POST(request: Request) {
 
   const stats =
     event === "guess"
-      ? await recordClassicGuess(playerId)
-      : await recordClassicWin(playerId, attempts ?? 0);
+      ? await recordClassicGuess(mode, playerId)
+      : await recordClassicWin(mode, playerId, attempts ?? 0);
 
   return Response.json(stats);
 }

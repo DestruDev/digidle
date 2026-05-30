@@ -6,6 +6,7 @@ import { ClassicCluePanel } from "@/components/classic-clue-panel";
 import { notifyStatsUpdated } from "@/components/daily-stats-bar";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
+import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
 import {
   useGameSession,
   useGameSettings,
@@ -13,11 +14,10 @@ import {
 import {
   evaluateGuess,
   findDigimonByName,
-  getDailyAnswer,
   getRandomAnswer,
   isIdenticalElementsGuess,
 } from "@/lib/classic-game";
-import { resetClassicStats, syncClassicStats } from "@/lib/classic-stats-client";
+import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
 export function ClassicGame() {
@@ -35,7 +35,7 @@ export function ClassicGame() {
   const won = guesses.some((g) => g.correct.name);
   const showIdenticalElementsMessage =
     !won && guesses.length > 0 && isIdenticalElementsGuess(guesses[0]);
-  const isDailyPuzzle = answer.id === getDailyAnswer().id;
+  const trackStats = shouldTrackDailyStats(answer.id, settings);
   const guessedIds = useMemo(
     () => new Set(guesses.map((g) => g.guess.id)),
     [guesses],
@@ -47,13 +47,7 @@ export function ClassicGame() {
 
   const showDropdown = open && query.trim().length > 0 && !won;
 
-  useEffect(() => {
-    if (!isDailyPuzzle || guesses.length === 0) return;
-
-    void syncClassicStats(guesses.length, won).then(() => {
-      notifyStatsUpdated();
-    });
-  }, [guesses.length, won, isDailyPuzzle]);
+  useDailyStatsSync("classic", guesses.length, won, trackStats);
 
   const submitGuess = useCallback(
     (name?: string) => {
@@ -99,7 +93,7 @@ export function ClassicGame() {
     setOpen(false);
     setHighlightIndex(-1);
     inputRef.current?.focus();
-    void resetClassicStats().then(() => {
+    void resetClassicStats("classic").then(() => {
       notifyStatsUpdated();
     });
   }, [updateSession]);

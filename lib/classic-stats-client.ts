@@ -1,4 +1,6 @@
-import { getDailyDayKey } from "@/lib/classic-game";
+import { getDailyAnswer, getDailyDayKey } from "@/lib/classic-game";
+import type { GameSettings } from "@/lib/game-settings";
+import type { GameMode } from "@/lib/game-session";
 import { getPlayerId } from "@/lib/player-id";
 
 export type PublicClassicStats = {
@@ -8,7 +10,16 @@ export type PublicClassicStats = {
   averageAttempts: number | null;
 };
 
-const SYNC_KEY = "digidle-classic-stats-sync";
+export function shouldTrackDailyStats(
+  answerId: number,
+  settings: Pick<GameSettings, "showRandomButton" | "showSetTargetButton">,
+): boolean {
+  return (
+    answerId === getDailyAnswer().id ||
+    settings.showRandomButton ||
+    settings.showSetTargetButton
+  );
+}
 
 type SyncState = {
   dayKey: string;
@@ -16,14 +27,18 @@ type SyncState = {
   reportedWin: boolean;
 };
 
-function readSyncState(): SyncState {
+function syncStorageKey(mode: GameMode): string {
+  return `digidle-stats-sync-${mode}`;
+}
+
+function readSyncState(mode: GameMode): SyncState {
   const dayKey = getDailyDayKey();
   if (typeof window === "undefined") {
     return { dayKey, reportedGuesses: 0, reportedWin: false };
   }
 
   try {
-    const raw = localStorage.getItem(SYNC_KEY);
+    const raw = localStorage.getItem(syncStorageKey(mode));
     if (!raw) return { dayKey, reportedGuesses: 0, reportedWin: false };
     const parsed = JSON.parse(raw) as SyncState;
     if (parsed.dayKey !== dayKey) {
@@ -35,11 +50,12 @@ function readSyncState(): SyncState {
   }
 }
 
-function writeSyncState(state: SyncState): void {
-  localStorage.setItem(SYNC_KEY, JSON.stringify(state));
+function writeSyncState(mode: GameMode, state: SyncState): void {
+  localStorage.setItem(syncStorageKey(mode), JSON.stringify(state));
 }
 
 async function postStatsEvent(
+  mode: GameMode,
   event: "guess" | "win",
   attempts?: number,
 ): Promise<PublicClassicStats | null> {
@@ -49,59 +65,67 @@ async function postStatsEvent(
   const response = await fetch("/api/stats/classic", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ playerId, event, attempts }),
+    body: JSON.stringify({ mode, playerId, event, attempts }),
   });
 
   if (!response.ok) return null;
   return (await response.json()) as PublicClassicStats;
 }
 
-export async function fetchClassicStats(): Promise<PublicClassicStats | null> {
-  const response = await fetch("/api/stats/classic", { cache: "no-store" });
+export async function fetchClassicStats(
+  mode: GameMode,
+): Promise<PublicClassicStats | null> {
+  const response = await fetch(
+    `/api/stats/classic?mode=${encodeURIComponent(mode)}`,
+    { cache: "no-store" },
+  );
   if (!response.ok) return null;
   return (await response.json()) as PublicClassicStats;
 }
 
 export async function syncClassicStats(
+  mode: GameMode,
   guessCount: number,
   won: boolean,
 ): Promise<PublicClassicStats | null> {
-  const state = readSyncState();
+  const state = readSyncState(mode);
   let latest: PublicClassicStats | null = null;
 
   while (state.reportedGuesses < guessCount) {
-    latest = await postStatsEvent("guess");
+    latest = await postStatsEvent(mode, "guess");
     if (!latest) break;
     state.reportedGuesses += 1;
   }
 
   if (won && !state.reportedWin && guessCount > 0) {
-    latest = await postStatsEvent("win", guessCount);
+    latest = await postStatsEvent(mode, "win", guessCount);
     if (latest) {
       state.reportedWin = true;
     }
   }
 
-  writeSyncState(state);
+  writeSyncState(mode, state);
   return latest;
 }
 
-export function resetClassicStatsSync(): void {
-  writeSyncState({
+export function resetClassicStatsSync(mode: GameMode): void {
+  writeSyncState(mode, {
     dayKey: getDailyDayKey(),
     reportedGuesses: 0,
     reportedWin: false,
   });
 }
 
-export async function resetClassicStats(): Promise<PublicClassicStats | null> {
+export async function resetClassicStats(
+  mode: GameMode,
+): Promise<PublicClassicStats | null> {
   const response = await fetch("/api/stats/classic", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ event: "reset" }),
+    body: JSON.stringify({ mode, event: "reset" }),
   });
 
-  resetClassicStatsSync();
+  resetClassicStatsSync(mode);
 
   if (!response.ok) return null;
   return (await response.json()) as PublicClassicStats;

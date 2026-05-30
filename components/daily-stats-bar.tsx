@@ -6,6 +6,7 @@ import {
   type PublicClassicStats,
 } from "@/lib/classic-stats-client";
 import { formatCountdown, getMsUntilNextDailyDay } from "@/lib/classic-game";
+import type { GameMode } from "@/lib/game-session";
 
 const POLL_MS = 15_000;
 
@@ -15,17 +16,18 @@ function formatAverage(average: number | null): string {
 }
 
 type DailyStatsBarProps = {
+  mode: GameMode;
   variant?: "inline" | "fixed";
 };
 
-export function DailyStatsBar({ variant = "fixed" }: DailyStatsBarProps) {
+export function DailyStatsBar({ mode, variant = "fixed" }: DailyStatsBarProps) {
   const [stats, setStats] = useState<PublicClassicStats | null>(null);
   const [remainingMs, setRemainingMs] = useState(() => getMsUntilNextDailyDay());
 
   const loadStats = useCallback(async () => {
-    const next = await fetchClassicStats();
+    const next = await fetchClassicStats(mode);
     if (next) setStats(next);
-  }, []);
+  }, [mode]);
 
   useEffect(() => {
     loadStats();

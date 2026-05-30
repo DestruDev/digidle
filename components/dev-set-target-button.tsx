@@ -47,7 +47,7 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
           answer: digimon,
           guesses: [],
         }));
-        void resetClassicStats().then(() => {
+        void resetClassicStats("classic").then(() => {
           notifyStatsUpdated();
         });
       } else {
@@ -60,6 +60,9 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
           evolvesTo,
           digivolutionGuesses: [],
         }));
+        void resetClassicStats("digivolutionpath").then(() => {
+          notifyStatsUpdated();
+        });
       }
       closeModal();
     },

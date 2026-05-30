@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
+import { notifyStatsUpdated } from "@/components/daily-stats-bar";
 import { DigivolutionPathPanel } from "@/components/digivolution-path-panel";
+import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
 import {
   useGameSession,
   useGameSettings,
@@ -20,6 +22,7 @@ import {
   pathRelationToFeedbackTone,
 } from "@/lib/classic-feedback-colors";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
+import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
 
 export function DigivolutionPathGame() {
   const { settings, updateSession } = useGameSettings();
@@ -35,6 +38,7 @@ export function DigivolutionPathGame() {
   const [error, setError] = useState<string | null>(null);
 
   const won = digivolutionGuesses.some((g) => g.correct);
+  const trackStats = shouldTrackDailyStats(answer.id, settings);
   const feedbackColors = getClassicFeedbackColors(settings.colorBlindMode);
   const guessedIds = useMemo(
     () => new Set(digivolutionGuesses.map((g) => g.guess.id)),
@@ -46,6 +50,8 @@ export function DigivolutionPathGame() {
   );
 
   const showDropdown = open && query.trim().length > 0 && !won;
+
+  useDailyStatsSync("digivolutionpath", digivolutionGuesses.length, won, trackStats);
 
   const submitGuess = useCallback(
     (name?: string) => {
@@ -106,6 +112,9 @@ export function DigivolutionPathGame() {
     setOpen(false);
     setHighlightIndex(-1);
     inputRef.current?.focus();
+    void resetClassicStats("digivolutionpath").then(() => {
+      notifyStatsUpdated();
+    });
   }, [updateSession]);
 
   const showDevTopRight =
