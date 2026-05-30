@@ -130,7 +130,7 @@ function MysteryNode({
             alt=""
             fill
             sizes="68px"
-            className="object-contain object-center p-1"
+            className="object-cover object-center"
           />
         ) : (
           <span
