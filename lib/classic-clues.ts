@@ -34,7 +34,7 @@ export const CLASSIC_CLUES = [
 
     label: "First Letter",
 
-    unlockAt: 14,
+    unlockAt: 15,
 
     icon: "A",
 

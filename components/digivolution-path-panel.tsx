@@ -15,7 +15,7 @@ import { getDigivolutionPathDisplayNeighbors } from "@/lib/digivolution-path-gam
 import { isDigivolutionPathSilhouetteUnlocked } from "@/lib/digivolution-path-clues";
 import { getDigimonSilhouetteImage } from "@/lib/digimon-silhouette";
 import { DailyStatsBar } from "@/components/daily-stats-bar";
-import { DigivolutionPathSilhouetteClue } from "@/components/digivolution-path-silhouette-clue";
+import { DigivolutionPathCluePanel } from "@/components/digivolution-path-clue-panel";
 import type { Digimon } from "@/lib/digimon";
 
 type DigivolutionPathPanelProps = {
@@ -195,11 +195,13 @@ export function DigivolutionPathPanel({
   guessCount,
 }: DigivolutionPathPanelProps) {
   const [silhouetteActive, setSilhouetteActive] = useState(false);
+  const [firstLetterActive, setFirstLetterActive] = useState(false);
   const silhouetteUnlocked = isDigivolutionPathSilhouetteUnlocked(guessCount);
   const showSilhouetteOnTree = !won && silhouetteUnlocked && silhouetteActive;
 
   useEffect(() => {
     setSilhouetteActive(false);
+    setFirstLetterActive(false);
   }, [answer.id]);
 
   const { evolvesFrom: displayEvolvesFrom, evolvesTo: displayEvolvesTo } =
@@ -284,11 +286,13 @@ export function DigivolutionPathPanel({
       aria-label="Evolution path for today's answer"
     >
       <DailyStatsBar mode="digivolutionpath" variant="inline" />
-      <DigivolutionPathSilhouetteClue
+      <DigivolutionPathCluePanel
+        answer={answer}
         guessCount={guessCount}
-        unlocked={silhouetteUnlocked}
-        active={silhouetteActive}
-        onToggle={() => setSilhouetteActive((current) => !current)}
+        silhouetteActive={silhouetteActive}
+        onSilhouetteToggle={() => setSilhouetteActive((current) => !current)}
+        firstLetterActive={firstLetterActive}
+        onFirstLetterToggle={() => setFirstLetterActive((current) => !current)}
       />
       <p className="mt-4 text-center text-[11px] leading-relaxed text-white/70 sm:text-xs">
         Guess which Digimon is in this digivolution tree!

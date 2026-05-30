@@ -1,11 +1,50 @@
 export const DIGIVOLUTION_PATH_SILHOUETTE_UNLOCK_AT = 8;
+export const DIGIVOLUTION_PATH_FIRST_LETTER_UNLOCK_AT = 15;
+
+export const DIGIVOLUTION_PATH_CLUES = [
+  {
+    id: "silhouette",
+    label: "Silhouette",
+    unlockAt: DIGIVOLUTION_PATH_SILHOUETTE_UNLOCK_AT,
+    icon: "\u25D0",
+  },
+  {
+    id: "first-letter",
+    label: "First Letter",
+    unlockAt: DIGIVOLUTION_PATH_FIRST_LETTER_UNLOCK_AT,
+    icon: "A",
+  },
+] as const;
+
+export type DigivolutionPathClueId =
+  (typeof DIGIVOLUTION_PATH_CLUES)[number]["id"];
+
+export function isDigivolutionPathClueUnlocked(
+  guessCount: number,
+  unlockAt: number,
+): boolean {
+  return guessCount >= unlockAt;
+}
+
+export function triesUntilDigivolutionPathClueUnlock(
+  guessCount: number,
+  unlockAt: number,
+): number {
+  return Math.max(0, unlockAt - guessCount);
+}
 
 export function isDigivolutionPathSilhouetteUnlocked(
   guessCount: number,
 ): boolean {
-  return guessCount >= DIGIVOLUTION_PATH_SILHOUETTE_UNLOCK_AT;
+  return isDigivolutionPathClueUnlocked(
+    guessCount,
+    DIGIVOLUTION_PATH_SILHOUETTE_UNLOCK_AT,
+  );
 }
 
-export function triesUntilSilhouetteUnlock(guessCount: number): number {
-  return Math.max(0, DIGIVOLUTION_PATH_SILHOUETTE_UNLOCK_AT - guessCount);
+export function getDigivolutionPathFirstLetter(answer: {
+  name: string;
+}): string {
+  const letter = answer.name.trim().charAt(0);
+  return letter ? letter.toUpperCase() : "?";
 }
