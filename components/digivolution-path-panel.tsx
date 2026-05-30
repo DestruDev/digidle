@@ -47,7 +47,7 @@ const NODE_IMAGE_LAYER = "relative z-10";
 const NODE_NAME_BUBBLE =
   "relative z-20 max-w-[5.5rem] rounded-full border border-white/15 bg-[#232323] px-2 py-0.5 text-center text-[8px] font-bold leading-tight text-white/90 shadow-[0_1px_0_rgba(0,0,0,0.35)] sm:max-w-[6rem] sm:text-[9px]";
 const MYSTERY_NAME_BUBBLE =
-  "relative z-20 max-w-[6.5rem] rounded-full border border-[#3d9c46]/50 bg-[#232323] px-2.5 py-0.5 text-center text-[9px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-[10px]";
+  "relative z-20 max-w-[6.5rem] rounded-full border border-[#3d9c46]/50 bg-[#232323] px-2.5 py-0.5 text-center text-[9px] font-bold leading-tight text-[#ffcb05] sm:text-[10px]";
 function gridColsClass(count: number): string {
   if (count <= 1) return "grid-cols-1";
   if (count === 2) return "grid-cols-2";
