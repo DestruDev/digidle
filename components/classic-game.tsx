@@ -35,7 +35,7 @@ export function ClassicGame() {
   const won = guesses.some((g) => g.correct.name);
   const showIdenticalElementsMessage =
     !won && guesses.length > 0 && isIdenticalElementsGuess(guesses[0]);
-  const trackStats = shouldTrackDailyStats(answer.id, settings);
+  const trackStats = shouldTrackDailyStats("classic", answer.id, settings);
   const guessedIds = useMemo(
     () => new Set(guesses.map((g) => g.guess.id)),
     [guesses],

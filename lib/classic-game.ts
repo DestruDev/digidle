@@ -60,8 +60,8 @@ export function getStageHint(
   return answerRank > guessRank ? "higher" : "lower";
 }
 
-function dateSeed(date: Date): number {
-  const key = getDailyDayKey(date);
+function dateSeed(date: Date, salt = ""): number {
+  const key = `${getDailyDayKey(date)}:${salt}`;
   let hash = 0;
   for (let i = 0; i < key.length; i++) {
     hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
@@ -112,10 +112,20 @@ export function formatCountdown(ms: number): string {
   return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
-/** Same daily answer for everyone on a given Mountain day (swap logic later if needed). */
-export function getDailyAnswer(date = new Date()): Digimon {
-  const index = dateSeed(date) % digimonList.length;
+export type DailyPuzzleMode = "classic" | "digivolutionpath";
+
+/** Deterministic daily target for a game mode (same for everyone that day). */
+export function getDailyAnswerForMode(
+  mode: DailyPuzzleMode,
+  date = new Date(),
+): Digimon {
+  const index = dateSeed(date, mode) % digimonList.length;
   return digimonList[index];
+}
+
+/** Classic daily puzzle (alias for mode-specific picker). */
+export function getDailyAnswer(date = new Date()): Digimon {
+  return getDailyAnswerForMode("classic", date);
 }
 
 /** Random target (optionally avoid repeating the current one). */

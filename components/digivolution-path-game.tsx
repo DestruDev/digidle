@@ -38,7 +38,7 @@ export function DigivolutionPathGame() {
   const [error, setError] = useState<string | null>(null);
 
   const won = digivolutionGuesses.some((g) => g.correct);
-  const trackStats = shouldTrackDailyStats(answer.id, settings);
+  const trackStats = shouldTrackDailyStats("digivolutionpath", answer.id, settings);
   const feedbackColors = getClassicFeedbackColors(settings.colorBlindMode);
   const guessedIds = useMemo(
     () => new Set(digivolutionGuesses.map((g) => g.guess.id)),

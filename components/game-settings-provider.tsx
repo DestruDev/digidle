@@ -8,7 +8,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { getDailyAnswer, getDailyDayKey } from "@/lib/classic-game";
+import { getDailyAnswerForMode, getDailyDayKey } from "@/lib/classic-game";
 import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
 import type { GameMode } from "@/lib/game-session";
 import {
@@ -42,7 +42,7 @@ const GameSettingsContext = createContext<GameSettingsContextValue | null>(
 );
 
 function createSession(mode: GameMode): GameSession {
-  const answer = getDailyAnswer();
+  const answer = getDailyAnswerForMode(mode);
   const { evolvesFrom, evolvesTo } = createDigivolutionPathSessionFields(answer);
   return {
     dayKey: getDailyDayKey(),
@@ -127,7 +127,8 @@ export function useGameSettings() {
 
 export function useGameSession(mode: GameMode): GameSession {
   const { sessions, ensureSession } = useGameSettings();
-  const placeholder = useMemo(() => createSession(mode), [mode]);
+  const dayKey = getDailyDayKey();
+  const placeholder = useMemo(() => createSession(mode), [mode, dayKey]);
   const session = sessions[mode];
 
   useEffect(() => {

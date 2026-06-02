@@ -9,7 +9,7 @@ export default function GameLayout({
 }>) {
   return (
     <GameSettingsProvider>
-      <div className="relative min-h-screen overflow-x-hidden bg-background font-[family-name:var(--font-geist-sans)] text-foreground">
+      <div className="relative min-h-screen overflow-x-hidden font-[family-name:var(--font-geist-sans)] text-foreground">
         <main className="relative z-0 mx-auto flex min-h-screen w-full max-w-xl flex-col items-center px-4 pb-48 pt-12 sm:pb-56 sm:pt-16">
           <DigidleTitleBar />
           <GameModeTabs />
