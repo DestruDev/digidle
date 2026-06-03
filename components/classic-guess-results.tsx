@@ -25,7 +25,7 @@ const GUESS_GRID_COLS = "grid-cols-6";
 function ColumnHeader({ children }: { children: ReactNode }) {
   return (
     <div
-      className={`flex min-h-[1.75rem] min-w-0 items-center justify-center overflow-hidden px-0.5 text-center font-bold uppercase leading-[1.1] tracking-normal text-foreground [overflow-wrap:anywhere] sm:min-h-[2rem] ${guessHeaderTextClass()}`}
+      className={`flex min-h-[1.75rem] min-w-0 items-center justify-center overflow-hidden px-0.5 text-center font-bold uppercase leading-[1.1] tracking-normal text-white [overflow-wrap:anywhere] sm:min-h-[2rem] ${guessHeaderTextClass()}`}
     >
       {children}
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { notifyStatsUpdated } from "@/components/daily-stats-bar";
+import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { syncClassicStats } from "@/lib/classic-stats-client";
 import type { GameMode } from "@/lib/game-session";
 

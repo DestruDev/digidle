@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { GameInfoContent } from "@/components/game-info-content";
-import { HowToPlayContent } from "@/components/how-to-play-content";
 import { GameModal } from "@/components/game-modal";
 import { useGameSettings } from "@/components/game-settings-provider";
 
@@ -120,7 +119,6 @@ export function DigidleTitleBar() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
-  const [howToPlayOpen, setHowToPlayOpen] = useState(false);
 
   return (
     <>
@@ -164,50 +162,38 @@ export function DigidleTitleBar() {
       </div>
 
       <div className="flex w-full justify-center">
-        <div className="relative">
-          <button
-            type="button"
-            onClick={() => setHowToPlayOpen(true)}
-            className={`${iconButtonClass} absolute top-1/2 right-full mr-1.5 -translate-y-1/2 sm:mr-2`}
-            aria-haspopup="dialog"
-            aria-expanded={howToPlayOpen}
-            aria-label="How to play"
+        <h1 className="m-0 shrink-0">
+          <Link
+            href="/"
+            aria-label="Digiguesser — back to home"
+            title="Back to home"
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }}
+            className="relative inline-block cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
           >
-            ?
-          </button>
-          <h1 className="m-0 shrink-0">
-            <Link
-              href="/"
-              aria-label="Digiguesser — back to home"
-              title="Back to home"
-              onClick={(e) => {
-                if (pathname === "/") {
-                  e.preventDefault();
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }
+            <span
+              aria-hidden
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[130%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
+              style={{
+                background:
+                  "radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.28) 42%, transparent 72%)",
               }}
-              className="relative inline-block cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
-            >
-              <span
-                aria-hidden
-                className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[130%] w-[115%] -translate-x-1/2 -translate-y-1/2 rounded-[50%]"
-                style={{
-                  background:
-                    "radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.28) 42%, transparent 72%)",
-                }}
-              />
-              <Image
-                src={HOME_LOGO_SRC}
-                alt="Digiguesser"
-                width={665}
-                height={310}
-                priority
-                className="relative h-auto w-[min(100vw-4rem,18rem)] sm:w-[22rem] md:w-[26rem]"
-                style={{ filter: HOME_LOGO_FILTER }}
-              />
-            </Link>
-          </h1>
-        </div>
+            />
+            <Image
+              src={HOME_LOGO_SRC}
+              alt="Digiguesser"
+              width={665}
+              height={310}
+              priority
+              className="relative h-auto w-[min(100vw-4rem,18rem)] sm:w-[22rem] md:w-[26rem]"
+              style={{ filter: HOME_LOGO_FILTER }}
+            />
+          </Link>
+        </h1>
       </div>
 
       <GameModal
@@ -282,15 +268,6 @@ export function DigidleTitleBar() {
       <GameModal open={infoOpen} onClose={() => setInfoOpen(false)} title="About Digidle">
         <GameInfoContent />
       </GameModal>
-
-      <GameModal
-        open={howToPlayOpen}
-        onClose={() => setHowToPlayOpen(false)}
-        title="How to play"
-      >
-        <HowToPlayContent />
-      </GameModal>
     </>
   );
 }
-

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { notifyStatsUpdated } from "@/components/daily-stats-bar";
+import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { GameModal } from "@/components/game-modal";
 import { useGameSettings } from "@/components/game-settings-provider";
 import { findDigimonByName } from "@/lib/classic-game";

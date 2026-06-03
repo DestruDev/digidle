@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
-import { notifyStatsUpdated } from "@/components/daily-stats-bar";
+import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { DigivolutionPathPanel } from "@/components/digivolution-path-panel";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
 import {

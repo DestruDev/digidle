@@ -14,8 +14,8 @@ import { findDigimonByName } from "@/lib/classic-game";
 import { getDigivolutionPathDisplayNeighbors } from "@/lib/digivolution-path-game";
 import { isDigivolutionPathSilhouetteUnlocked } from "@/lib/digivolution-path-clues";
 import { getDigimonSilhouetteImage } from "@/lib/digimon-silhouette";
-import { DailyStatsBar } from "@/components/daily-stats-bar";
 import { DigivolutionPathCluePanel } from "@/components/digivolution-path-clue-panel";
+import { GamePanelActions } from "@/components/game-panel-actions";
 import type { Digimon } from "@/lib/digimon";
 
 type DigivolutionPathPanelProps = {
@@ -285,7 +285,7 @@ export function DigivolutionPathPanel({
       className="mb-6 w-full rounded border border-[#c9a86a]/80 bg-[#2b2b2b] px-4 py-5 shadow-lg"
       aria-label="Evolution path for today's answer"
     >
-      <DailyStatsBar mode="digivolutionpath" variant="inline" />
+      <GamePanelActions mode="digivolutionpath" />
       <DigivolutionPathCluePanel
         answer={answer}
         guessCount={guessCount}

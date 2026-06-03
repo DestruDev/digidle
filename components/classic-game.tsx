@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ClassicCluePanel } from "@/components/classic-clue-panel";
-import { notifyStatsUpdated } from "@/components/daily-stats-bar";
+import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
