@@ -272,13 +272,20 @@ export function DigivolutionPathGame() {
         </form>
 
         {error ? (
-          <p className="mt-2 text-center text-xs text-[#b83a3a]" role="alert">
+          <p
+            className="mt-2 text-center text-xs"
+            style={{ color: feedbackColors.miss }}
+            role="alert"
+          >
             {error}
           </p>
         ) : null}
 
         {showIdenticalParametersMessage ? (
-          <p className="mt-2 text-center text-xs font-semibold text-[#ffcb05]">
+          <p
+            className="mt-2 text-center text-xs font-semibold"
+            style={{ color: feedbackColors.duplicate }}
+          >
             You guessed a Digimon with the exact parameters!
           </p>
         ) : null}
@@ -343,31 +350,31 @@ export function DigivolutionPathGame() {
       ) : null}
 
       {digivolutionGuesses.length > 0 ? (
-        <ul className="mt-8 w-full min-w-0 space-y-2 self-stretch">
+        <ul className="mt-8 flex w-full max-w-sm flex-col items-center gap-2.5">
           {digivolutionGuesses.map((result, index) => {
             const rowStyles = getFeedbackRowStyles(
               digivolutionGuessToFeedbackTone(result),
               settings.colorBlindMode,
             );
             return (
-            <li
-              key={`${result.guess.id}-${index}`}
-              className="flex items-center gap-3 rounded border px-3 py-2"
-              style={rowStyles}
-            >
-              <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-md bg-black/20">
-                <Image
-                  src={result.guess.image}
-                  alt=""
-                  fill
-                  sizes="40px"
-                  className="object-cover"
-                />
-              </span>
-              <p className="min-w-0 flex-1 text-sm font-bold text-white">
-                {result.guess.name}
-              </p>
-            </li>
+              <li
+                key={`${result.guess.id}-${index}`}
+                className="flex w-full flex-col items-center justify-center gap-2 rounded border px-3 py-3.5"
+                style={rowStyles}
+              >
+                <span className="relative flex h-14 w-14 shrink-0 overflow-hidden rounded-md bg-black/20 sm:h-[3.75rem] sm:w-[3.75rem]">
+                  <Image
+                    src={result.guess.image}
+                    alt=""
+                    fill
+                    sizes="60px"
+                    className="object-cover"
+                  />
+                </span>
+                <p className="w-full text-center text-[11px] font-bold leading-tight text-white [overflow-wrap:anywhere] sm:text-xs">
+                  {result.guess.name}
+                </p>
+              </li>
             );
           })}
         </ul>

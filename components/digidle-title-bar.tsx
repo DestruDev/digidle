@@ -241,7 +241,7 @@ export function DigidleTitleBar() {
             />
           </label>
           <label className="flex items-center justify-between gap-4">
-            <span>Color blind mode (Classic)</span>
+            <span>Color blind mode</span>
             <input
               type="checkbox"
               className="h-4 w-4 accent-[#6fb04a]"

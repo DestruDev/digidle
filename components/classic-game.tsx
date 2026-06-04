@@ -17,6 +17,7 @@ import {
   getRandomAnswer,
   isIdenticalElementsGuess,
 } from "@/lib/classic-game";
+import { getClassicFeedbackColors } from "@/lib/classic-feedback-colors";
 import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
@@ -36,6 +37,7 @@ export function ClassicGame() {
   const showIdenticalElementsMessage =
     !won && guesses.length > 0 && isIdenticalElementsGuess(guesses[0]);
   const trackStats = shouldTrackDailyStats("classic", answer.id, settings);
+  const feedbackColors = getClassicFeedbackColors(settings.colorBlindMode);
   const guessedIds = useMemo(
     () => new Set(guesses.map((g) => g.guess.id)),
     [guesses],
@@ -242,13 +244,20 @@ export function ClassicGame() {
         </form>
 
         {error ? (
-          <p className="mt-2 text-center text-xs text-[#b83a3a]" role="alert">
+          <p
+            className="mt-2 text-center text-xs"
+            style={{ color: feedbackColors.miss }}
+            role="alert"
+          >
             {error}
           </p>
         ) : null}
 
         {showIdenticalElementsMessage ? (
-          <p className="mt-2 text-center text-xs font-semibold text-[#ffcb05]">
+          <p
+            className="mt-2 text-center text-xs font-semibold"
+            style={{ color: feedbackColors.duplicate }}
+          >
             You found a Digimon with identical elements
           </p>
         ) : null}
@@ -304,7 +313,10 @@ export function ClassicGame() {
       </div>
 
       {won ? (
-        <p className="mt-4 text-center text-sm font-bold text-[#3d9c46]">
+        <p
+          className="mt-4 text-center text-sm font-bold"
+          style={{ color: feedbackColors.match }}
+        >
           Correct! Come back tomorrow for a new Digimon.
         </p>
       ) : null}

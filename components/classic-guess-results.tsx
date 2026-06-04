@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { useGameSettings } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
 import {
-  getClassicFeedbackColors,
+  getFeedbackBackgroundColor,
   type ClassicFeedbackTone,
 } from "@/lib/classic-feedback-colors";
 import {
@@ -147,10 +147,12 @@ export function ClassicGuessResults({
   answer: Digimon;
 }) {
   const { settings } = useGameSettings();
-  const colors = getClassicFeedbackColors(settings.colorBlindMode);
 
   const cellColor = (match: boolean, partial = false) =>
-    colors[feedbackTone(match, partial)];
+    getFeedbackBackgroundColor(
+      feedbackTone(match, partial),
+      settings.colorBlindMode,
+    );
 
   if (guesses.length === 0) return null;
 

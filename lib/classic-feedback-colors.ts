@@ -26,6 +26,14 @@ export function getClassicFeedbackColors(
   return colorBlindMode ? colorBlindColors : defaultColors;
 }
 
+/** Solid cell/row background — same mapping Classic guess cells use. */
+export function getFeedbackBackgroundColor(
+  tone: ClassicFeedbackTone,
+  colorBlindMode: boolean,
+): string {
+  return getClassicFeedbackColors(colorBlindMode)[tone];
+}
+
 function withAlpha(hex: string, alpha: number): string {
   const normalized = hex.replace("#", "");
   const r = Number.parseInt(normalized.slice(0, 2), 16);
@@ -38,10 +46,10 @@ export function getFeedbackRowStyles(
   tone: ClassicFeedbackTone,
   colorBlindMode: boolean,
 ): { borderColor: string; backgroundColor: string } {
-  const hex = getClassicFeedbackColors(colorBlindMode)[tone];
+  const hex = getFeedbackBackgroundColor(tone, colorBlindMode);
   return {
-    borderColor: withAlpha(hex, 0.6),
-    backgroundColor: withAlpha(hex, 0.2),
+    borderColor: withAlpha(hex, 0.75),
+    backgroundColor: hex,
   };
 }
 
