@@ -22,7 +22,9 @@
 
 body {
   background-color: #1a1410;
-  background-image: url("/images/other/background.png");
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("/images/other/background.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
