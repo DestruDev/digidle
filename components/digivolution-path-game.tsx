@@ -15,11 +15,12 @@ import {
   createDigivolutionPathSessionFields,
   evaluateDigivolutionGuess,
   getRandomAnswer,
+  isIdenticalEvolutionParametersGuess,
 } from "@/lib/digivolution-path-game";
 import {
   getClassicFeedbackColors,
   getFeedbackRowStyles,
-  pathRelationToFeedbackTone,
+  digivolutionGuessToFeedbackTone,
 } from "@/lib/classic-feedback-colors";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
@@ -38,6 +39,10 @@ export function DigivolutionPathGame() {
   const [error, setError] = useState<string | null>(null);
 
   const won = digivolutionGuesses.some((g) => g.correct);
+  const showIdenticalParametersMessage =
+    !won &&
+    digivolutionGuesses.length > 0 &&
+    isIdenticalEvolutionParametersGuess(digivolutionGuesses[0]);
   const trackStats = shouldTrackDailyStats("digivolutionpath", answer.id, settings);
   const feedbackColors = getClassicFeedbackColors(settings.colorBlindMode);
   const guessedIds = useMemo(
@@ -272,6 +277,12 @@ export function DigivolutionPathGame() {
           </p>
         ) : null}
 
+        {showIdenticalParametersMessage ? (
+          <p className="mt-2 text-center text-xs font-semibold text-[#ffcb05]">
+            You guessed a Digimon with the exact parameters!
+          </p>
+        ) : null}
+
         {showDropdown ? (
           <ul
             id={listboxId}
@@ -335,7 +346,7 @@ export function DigivolutionPathGame() {
         <ul className="mt-8 w-full min-w-0 space-y-2 self-stretch">
           {digivolutionGuesses.map((result, index) => {
             const rowStyles = getFeedbackRowStyles(
-              pathRelationToFeedbackTone(result.relation, result.correct),
+              digivolutionGuessToFeedbackTone(result),
               settings.colorBlindMode,
             );
             return (

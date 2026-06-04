@@ -7,6 +7,8 @@ export type DigivolutionPathGuess = {
   guess: Digimon;
   correct: boolean;
   relation: PathRelation;
+  /** Wrong guess, but same evolvesFrom / evolvesTo as the answer. */
+  identicalEvolutionParameters?: boolean;
 };
 
 export type DigivolutionPathSessionData = {
@@ -66,6 +68,43 @@ export function createDigivolutionPathSessionFields(
   return getEvolutionNeighbors(answer);
 }
 
+function normalizeEvolutionNames(names: string[]): string[] {
+  return names.map((name) => name.trim().toLowerCase()).sort();
+}
+
+function evolutionListsMatch(a: string[], b: string[]): boolean {
+  const left = normalizeEvolutionNames(a);
+  const right = normalizeEvolutionNames(b);
+  if (left.length !== right.length) return false;
+  return left.every((name, index) => name === right[index]);
+}
+
+export function hasIdenticalEvolutionParameters(
+  guess: Digimon,
+  answer: Digimon,
+): boolean {
+  if (guess.id === answer.id) return false;
+
+  const guessNeighbors = getEvolutionNeighbors(guess);
+  const answerNeighbors = getEvolutionNeighbors(answer);
+
+  return (
+    evolutionListsMatch(
+      guessNeighbors.evolvesFrom,
+      answerNeighbors.evolvesFrom,
+    ) &&
+    evolutionListsMatch(guessNeighbors.evolvesTo, answerNeighbors.evolvesTo)
+  );
+}
+
+export function isIdenticalEvolutionParametersGuess(
+  result: DigivolutionPathGuess,
+): boolean {
+  if (result.correct) return false;
+  if (result.identicalEvolutionParameters) return true;
+  return false;
+}
+
 export function evaluateDigivolutionGuess(
   guess: Digimon,
   answer: Digimon,
@@ -76,15 +115,35 @@ export function evaluateDigivolutionGuess(
     return { guess, correct: true, relation: "correct" };
   }
 
+  const identicalEvolutionParameters = hasIdenticalEvolutionParameters(
+    guess,
+    answer,
+  );
+
   const guessName = guess.name.toLowerCase();
   if (evolvesFrom.some((name) => name.toLowerCase() === guessName)) {
-    return { guess, correct: false, relation: "evolves-from" };
+    return {
+      guess,
+      correct: false,
+      relation: "evolves-from",
+      identicalEvolutionParameters,
+    };
   }
   if (evolvesTo.some((name) => name.toLowerCase() === guessName)) {
-    return { guess, correct: false, relation: "evolves-to" };
+    return {
+      guess,
+      correct: false,
+      relation: "evolves-to",
+      identicalEvolutionParameters,
+    };
   }
 
-  return { guess, correct: false, relation: "off-path" };
+  return {
+    guess,
+    correct: false,
+    relation: "off-path",
+    identicalEvolutionParameters,
+  };
 }
 
 export { getRandomAnswer };

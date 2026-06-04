@@ -1,4 +1,8 @@
-export type ClassicFeedbackTone = "match" | "partial" | "miss";
+export type ClassicFeedbackTone =
+  | "match"
+  | "partial"
+  | "miss"
+  | "duplicate";
 
 export type ClassicFeedbackColors = Record<ClassicFeedbackTone, string>;
 
@@ -6,12 +10,14 @@ const defaultColors: ClassicFeedbackColors = {
   match: "#3d9c46",
   partial: "#e07b39",
   miss: "#b83a3a",
+  duplicate: "#e6b800",
 };
 
 const colorBlindColors: ClassicFeedbackColors = {
   match: "#4a9fd4",
   partial: "#c9a227",
   miss: "#e07b39",
+  duplicate: "#ffcb05",
 };
 
 export function getClassicFeedbackColors(
@@ -46,4 +52,16 @@ export function pathRelationToFeedbackTone(
   if (correct) return "match";
   if (relation === "off-path") return "miss";
   return "partial";
+}
+
+export function digivolutionGuessToFeedbackTone(
+  result: {
+    correct: boolean;
+    relation: "correct" | "evolves-from" | "evolves-to" | "off-path";
+    identicalEvolutionParameters?: boolean;
+  },
+): ClassicFeedbackTone {
+  if (result.correct) return "match";
+  if (result.identicalEvolutionParameters) return "duplicate";
+  return pathRelationToFeedbackTone(result.relation, result.correct);
 }

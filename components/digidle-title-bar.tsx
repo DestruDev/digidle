@@ -7,6 +7,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { GameInfoContent } from "@/components/game-info-content";
 import { GameModal } from "@/components/game-modal";
 import { useGameSettings } from "@/components/game-settings-provider";
+import { isGameModePath } from "@/lib/game-modes";
 
 const iconButtonClass =
   "inline-flex h-9 w-9 shrink-0 items-center justify-center self-center rounded-lg border-2 border-[#c9a86a]/80 bg-[#2b2b2b]/95 text-white shadow-lg backdrop-blur-sm outline-none transition hover:bg-[#383838] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
@@ -113,8 +114,14 @@ function LanguageSelect() {
   );
 }
 
+const LOGO_SIZE_HOME =
+  "w-[min(100vw-4rem,18rem)] sm:w-[22rem] md:w-[26rem]";
+const LOGO_SIZE_GAME =
+  "w-[min(100vw-4rem,14rem)] sm:w-[17.5rem] md:w-[21rem]";
+
 export function DigidleTitleBar() {
   const pathname = usePathname();
+  const isGamePage = isGameModePath(pathname);
   const { settings, setSetting } = useGameSettings();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -161,7 +168,7 @@ export function DigidleTitleBar() {
         </button>
       </div>
 
-      <div className="flex w-full justify-center">
+      <div className="-mt-10 flex w-full justify-center sm:-mt-11">
         <h1 className="m-0 shrink-0">
           <Link
             href="/"
@@ -189,7 +196,7 @@ export function DigidleTitleBar() {
               width={665}
               height={310}
               priority
-              className="relative h-auto w-[min(100vw-4rem,18rem)] sm:w-[22rem] md:w-[26rem]"
+              className={`relative h-auto ${isGamePage ? LOGO_SIZE_GAME : LOGO_SIZE_HOME}`}
               style={{ filter: HOME_LOGO_FILTER }}
             />
           </Link>
