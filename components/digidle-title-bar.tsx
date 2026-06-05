@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GameInfoContent } from "@/components/game-info-content";
 import { GameModal } from "@/components/game-modal";
 import { useGameSettings } from "@/components/game-settings-provider";
@@ -11,6 +11,43 @@ import { isGameModePath } from "@/lib/game-modes";
 
 const iconButtonClass =
   "inline-flex h-9 w-9 shrink-0 items-center justify-center self-center rounded-lg border-2 border-[#c9a86a]/80 bg-[#2b2b2b]/95 text-white shadow-lg backdrop-blur-sm outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] hover:bg-[#383838] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
+
+const iconButtonHoverLabelClass =
+  "pointer-events-none absolute left-[calc(100%+0.5rem)] top-1/2 z-20 -translate-y-1/2 whitespace-nowrap rounded border border-[#c9a86a]/60 bg-[#2b2b2b]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 sm:text-xs";
+
+function CornerIconButton({
+  hoverLabel,
+  ariaLabel,
+  onClick,
+  ariaExpanded,
+  className = iconButtonClass,
+  children,
+}: {
+  hoverLabel: string;
+  ariaLabel: string;
+  onClick: () => void;
+  ariaExpanded: boolean;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="group relative">
+      <span aria-hidden className={iconButtonHoverLabelClass}>
+        {hoverLabel}
+      </span>
+      <button
+        type="button"
+        onClick={onClick}
+        className={className}
+        aria-haspopup="dialog"
+        aria-expanded={ariaExpanded}
+        aria-label={ariaLabel}
+      >
+        {children}
+      </button>
+    </div>
+  );
+}
 
 const US_FLAG_SRC = "/images/other/united-states-flag-icon.png";
 const HOME_LOGO_SRC = "/images/other/digiguesser logo.png";
@@ -130,42 +167,38 @@ export function DigidleTitleBar() {
   return (
     <>
       <div className="fixed top-3 left-3 z-30 flex flex-col items-center gap-1.5 sm:top-4 sm:left-4">
-        <button
-          type="button"
+        <CornerIconButton
+          hoverLabel="Settings"
+          ariaLabel="Settings"
           onClick={() => setSettingsOpen(true)}
-          className={iconButtonClass}
-          aria-haspopup="dialog"
-          aria-expanded={settingsOpen}
-          aria-label="Settings"
+          ariaExpanded={settingsOpen}
         >
           ⚙
-        </button>
-        <button
-          type="button"
+        </CornerIconButton>
+        <CornerIconButton
+          hoverLabel="Change Language"
+          ariaLabel="Change language"
           onClick={() => setLanguageOpen(true)}
-          className={iconButtonClass}
-          aria-haspopup="dialog"
-          aria-expanded={languageOpen}
-          aria-label="Language"
+          ariaExpanded={languageOpen}
         >
           <Image
             src={US_FLAG_SRC}
-            alt="United States"
+            alt=""
             width={28}
             height={28}
+            aria-hidden
             className="h-7 w-7 rounded object-cover"
           />
-        </button>
-        <button
-          type="button"
+        </CornerIconButton>
+        <CornerIconButton
+          hoverLabel="About"
+          ariaLabel="About the game"
           onClick={() => setInfoOpen(true)}
+          ariaExpanded={infoOpen}
           className={`${iconButtonClass} font-serif text-lg font-bold italic`}
-          aria-haspopup="dialog"
-          aria-expanded={infoOpen}
-          aria-label="About the game"
         >
           i
-        </button>
+        </CornerIconButton>
       </div>
 
       <div className="-mt-10 flex w-full justify-center sm:-mt-11">
