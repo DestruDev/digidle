@@ -10,7 +10,7 @@ import { useGameSettings } from "@/components/game-settings-provider";
 import { isGameModePath } from "@/lib/game-modes";
 
 const iconButtonClass =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center self-center rounded-lg border-2 border-[#c9a86a]/80 bg-[#2b2b2b]/95 text-white shadow-lg backdrop-blur-sm outline-none transition hover:bg-[#383838] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
+  "inline-flex h-9 w-9 shrink-0 items-center justify-center self-center rounded-lg border-2 border-[#c9a86a]/80 bg-[#2b2b2b]/95 text-white shadow-lg backdrop-blur-sm outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] hover:bg-[#383838] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
 
 const US_FLAG_SRC = "/images/other/united-states-flag-icon.png";
 const HOME_LOGO_SRC = "/images/other/digiguesser logo.png";
@@ -180,7 +180,7 @@ export function DigidleTitleBar() {
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }
             }}
-            className="relative inline-block cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
+            className="relative inline-block cursor-pointer outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
           >
             <span
               aria-hidden

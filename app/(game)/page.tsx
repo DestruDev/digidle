@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GuessDigimonHelp } from "@/components/guess-digimon-help";
 
 const modeCardClass =
-  "group mx-auto flex w-[70%] max-w-[17.5rem] items-center gap-2.5 rounded-lg border-[3px] border-[#2d5016] bg-[#f7f2dc] p-1.5 text-[#1a1a1a] shadow-[0_4px_0_#1a3d0a,0_6px_12px_rgba(0,0,0,0.12)] outline-none ring-offset-2 ring-offset-background transition hover:brightness-[0.98] focus-visible:ring-2 focus-visible:ring-[#2c72b6]";
+  "group relative mx-auto flex w-[70%] max-w-[17.5rem] items-center gap-2.5 rounded-lg border-[3px] border-[#2d5016] bg-[#f7f2dc] p-1.5 text-[#1a1a1a] shadow-[0_4px_0_#1a3d0a,0_6px_12px_rgba(0,0,0,0.12)] outline-none ring-offset-2 ring-offset-background transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] hover:shadow-[0_6px_0_#1a3d0a,0_10px_20px_rgba(0,0,0,0.2)] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6]";
 
 const modeRowClass =
   "flex min-h-[2.75rem] w-full items-center gap-2.5 rounded-md border-2 border-[#1a3d0a] bg-gradient-to-b from-[#b8e888] to-[#6fb04a] px-2.5 py-1.5 shadow-[inset_0_2px_0_rgba(255,255,255,0.35)]";

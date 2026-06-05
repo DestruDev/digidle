@@ -11,7 +11,7 @@ const HOW_TO_PLAY_ICON_SRC = "/images/other/book icon.png";
 const STATS_ICON_SRC = "/images/other/stats icon.png";
 
 const panelIconButtonClass =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#c9a86a]/60 bg-[#2b2b2b] outline-none transition hover:bg-[#383838] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
+  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded border border-[#c9a86a]/60 bg-[#2b2b2b] outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] hover:bg-[#383838] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
 
 type GamePanelActionsProps = {
   mode: GameMode;

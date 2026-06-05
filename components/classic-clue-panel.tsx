@@ -55,9 +55,9 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
                     current === clue.id ? null : clue.id,
                   )
                 }
-                className={`flex w-full flex-col items-center text-center outline-none transition ${
+                className={`flex w-full flex-col items-center text-center outline-none transition-transform duration-200 ease-out ${
                   unlocked
-                    ? "cursor-pointer focus-visible:ring-2 focus-visible:ring-[#ffcb05] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b2b2b]"
+                    ? "cursor-pointer hover:z-10 hover:scale-[1.06] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#ffcb05] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b2b2b]"
                     : "cursor-default"
                 }`}
                 aria-expanded={unlocked && isActive}

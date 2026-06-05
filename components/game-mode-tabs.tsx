@@ -30,6 +30,11 @@ const TAB_ICONS = {
   digivolutionpath: DigivolutionPathTabIcon,
 } as const;
 
+const TAB_HOVER_LABELS: Record<(typeof GAME_MODES)[number]["id"], string> = {
+  classic: "Classic",
+  digivolutionpath: "Digi-Path",
+};
+
 export function GameModeTabs() {
   const pathname = usePathname();
 
@@ -48,19 +53,26 @@ export function GameModeTabs() {
           const Icon = TAB_ICONS[mode.id];
 
           return (
-            <Link
-              key={mode.id}
-              href={mode.href}
-              aria-label={mode.label}
-              aria-current={isActive ? "page" : undefined}
-              className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#141414] transition outline-none sm:h-14 sm:w-14 ${
-                isActive
-                  ? "border-[#ffcb05] text-[#ffcb05] shadow-[0_0_14px_rgba(255,203,5,0.55)]"
-                  : "border-white/35 text-white/55 hover:border-white/55 hover:text-white/80 focus-visible:ring-2 focus-visible:ring-cyan-400/80"
-              }`}
-            >
-              <Icon />
-            </Link>
+            <div key={mode.id} className="group relative">
+              <span
+                aria-hidden
+                className="pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded border border-[#c9a86a]/60 bg-[#2b2b2b]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 sm:text-xs"
+              >
+                {TAB_HOVER_LABELS[mode.id]}
+              </span>
+              <Link
+                href={mode.href}
+                aria-label={mode.label}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#141414] outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] active:scale-[1.03] sm:h-14 sm:w-14 ${
+                  isActive
+                    ? "border-[#ffcb05] text-[#ffcb05] shadow-[0_0_14px_rgba(255,203,5,0.55)]"
+                    : "border-white/35 text-white/55 hover:border-white/55 hover:text-white/80 focus-visible:ring-2 focus-visible:ring-cyan-400/80"
+                }`}
+              >
+                <Icon />
+              </Link>
+            </div>
           );
         })}
       </div>
