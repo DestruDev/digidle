@@ -5,7 +5,11 @@ import {
   fetchClassicStats,
   type PublicClassicStats,
 } from "@/lib/classic-stats-client";
-import { formatCountdown, getMsUntilNextDailyDay } from "@/lib/classic-game";
+import {
+  formatCountdown,
+  getMsUntilNextDailyDay,
+  getYesterdayDailyAnswerForMode,
+} from "@/lib/classic-game";
 import type { GameMode } from "@/lib/game-session";
 import { GAME_MODES } from "@/lib/game-modes";
 
@@ -39,6 +43,7 @@ function ModeStatsBlock({
   stats: PublicClassicStats | null;
 }) {
   const label = GAME_MODES.find((m) => m.id === mode)?.label ?? mode;
+  const yesterdayAnswer = getYesterdayDailyAnswerForMode(mode);
 
   return (
     <div className="rounded border border-white/15 bg-[#1a1a1a]/60 px-4 py-1">
@@ -48,6 +53,7 @@ function ModeStatsBlock({
       <StatRow label="Players" value={stats?.players ?? "—"} />
       <StatRow label="Attempts" value={stats?.attempts ?? "—"} />
       <StatRow label="Average guesses" value={formatAverage(stats?.averageAttempts ?? null)} />
+      <StatRow label="Yesterday's Digimon" value={yesterdayAnswer.name} />
     </div>
   );
 }

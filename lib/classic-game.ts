@@ -128,6 +128,26 @@ export function getDailyAnswer(date = new Date()): Digimon {
   return getDailyAnswerForMode("classic", date);
 }
 
+/** Any instant on the previous calendar day in the daily timezone. */
+export function getPreviousDailyDate(from = new Date()): Date {
+  const currentDayKey = getDailyDayKey(from);
+  let t = from.getTime() - 1;
+
+  while (getDailyDayKey(new Date(t)) === currentDayKey) {
+    t -= 60 * 60 * 1000;
+  }
+
+  return new Date(t);
+}
+
+/** Yesterday's daily target for a game mode. */
+export function getYesterdayDailyAnswerForMode(
+  mode: DailyPuzzleMode,
+  from = new Date(),
+): Digimon {
+  return getDailyAnswerForMode(mode, getPreviousDailyDate(from));
+}
+
 /** Random target (optionally avoid repeating the current one). */
 export function getRandomAnswer(excludeId?: number): Digimon {
   if (digimonList.length === 0) {
