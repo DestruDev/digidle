@@ -53,15 +53,6 @@ export function getFeedbackRowStyles(
   };
 }
 
-export function pathRelationToFeedbackTone(
-  relation: "correct" | "evolves-from" | "evolves-to" | "off-path",
-  correct: boolean,
-): ClassicFeedbackTone {
-  if (correct) return "match";
-  if (relation === "off-path") return "miss";
-  return "partial";
-}
-
 export function digivolutionGuessToFeedbackTone(
   result: {
     correct: boolean;
@@ -71,5 +62,5 @@ export function digivolutionGuessToFeedbackTone(
 ): ClassicFeedbackTone {
   if (result.correct) return "match";
   if (result.identicalEvolutionParameters) return "duplicate";
-  return pathRelationToFeedbackTone(result.relation, result.correct);
+  return "miss";
 }

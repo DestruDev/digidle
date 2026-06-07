@@ -305,7 +305,7 @@ export function DigidleTitleBar() {
         </div>
       </GameModal>
 
-      <GameModal open={infoOpen} onClose={() => setInfoOpen(false)} title="About Digidle">
+      <GameModal open={infoOpen} onClose={() => setInfoOpen(false)} title="About Digiguesser">
         <GameInfoContent />
       </GameModal>
     </>

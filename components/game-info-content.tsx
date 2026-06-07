@@ -2,27 +2,39 @@ export function GameInfoContent() {
   return (
     <div className="space-y-4">
       <p>
-        <span className="font-bold text-white">Digidle</span> is a daily Digimon
-        guessing game. Find the right Digimon in as few guesses as you can.
-      </p>
-      <p>
-        A new puzzle appears each day at midnight Mountain Time (MDT). Your
-        progress resets when the day changes.
-      </p>
-      <p>
-        <span className="font-bold text-white">Classic</span> — Type a Digimon
-        name and submit guesses. Each try shows whether Generation, Attribute,
-        Type, and Base Personality match the answer.
-      </p>
-      <p>
-        <span className="font-bold text-white">Digivolution Path</span> — Follow the
-        evolution line and guess which Digimon fits the path.
+        A new Digimon puzzle arrives each day—track down the answer in as few
+        guesses as you can.
       </p>
       <p className="text-white/70">
-        Digimon and related names, characters, and imagery are trademarks and/or
-        copyrights of Bandai, Bandai Namco, Toei Animation, and their respective
-        owners. Digidle is an unofficial fan project and is not affiliated with or
-        endorsed by them.
+        <span className="font-bold text-white">Digiguesser</span> is a fan-made
+        guessing game with no official ties to Bandai, Bandai Namco, or Toei
+        Animation. Digimon names, characters, and artwork are trademarks and/or
+        copyrights of their respective owners. None of those companies endorse
+        or sponsor this site.
+      </p>
+      <p className="text-white/70">
+        Site background:{" "}
+        <a
+          href="https://wall.alphacoders.com/big.php?i=487460"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#ffcb05] underline underline-offset-2 hover:text-white"
+        >
+          Digimon Epic Clash 4K Ultra HD Wallpaper
+        </a>{" "}
+        by jhim.
+      </p>
+      <p className="text-white/70">
+        Game data sourced from the{" "}
+        <a
+          href="https://www.grindosaur.com/en/games/digimon-story-time-stranger"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#ffcb05] underline underline-offset-2 hover:text-white"
+        >
+          Grindosaur — Digimon Story Time Stranger Wiki
+        </a>
+        .
       </p>
     </div>
   );
