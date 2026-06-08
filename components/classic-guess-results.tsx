@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useGameSettings } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
 import {
@@ -21,6 +21,12 @@ import {
 } from "@/lib/guess-text-size";
 
 const GUESS_GRID_COLS = "grid-cols-6";
+const INSTANT_REVEAL_COLUMNS = 2;
+const REVEAL_STEP_MS = 450;
+const TOTAL_COLUMNS = 6;
+
+const HIDDEN_CELL_CLASS =
+  "relative aspect-square min-w-0 overflow-hidden bg-transparent";
 
 function ColumnHeader({ children }: { children: ReactNode }) {
   return (
@@ -108,21 +114,31 @@ function feedbackTone(match: boolean, partial: boolean): ClassicFeedbackTone {
   return "miss";
 }
 
+function HiddenFeedbackCell() {
+  return <div className={HIDDEN_CELL_CLASS} aria-hidden />;
+}
+
 function FeedbackCell({
   backgroundColor,
   children,
   variant = "text",
   stageHint = null,
+  revealed = true,
 }: {
   backgroundColor: string;
   children: ReactNode;
   variant?: "image" | "text";
   stageHint?: StageHint | null;
+  revealed?: boolean;
 }) {
+  if (!revealed) {
+    return <HiddenFeedbackCell />;
+  }
+
   const isImage = variant === "image";
   return (
     <div
-      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white ${
+      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white transition-opacity duration-300 ${
         isImage
           ? ""
           : "flex min-w-0 items-center justify-center p-0.5 text-center"
@@ -139,20 +155,113 @@ function FeedbackCell({
   );
 }
 
-export function ClassicGuessResults({
-  guesses,
+function ClassicGuessRow({
+  result,
   answer,
+  animateReveal,
+  colorBlindMode,
 }: {
-  guesses: GuessResult[];
+  result: GuessResult;
   answer: Digimon;
+  animateReveal: boolean;
+  colorBlindMode: boolean;
 }) {
-  const { settings } = useGameSettings();
+  const [revealedColumns, setRevealedColumns] = useState(
+    animateReveal ? INSTANT_REVEAL_COLUMNS : TOTAL_COLUMNS,
+  );
+
+  useEffect(() => {
+    if (!animateReveal) {
+      setRevealedColumns(TOTAL_COLUMNS);
+      return;
+    }
+
+    setRevealedColumns(INSTANT_REVEAL_COLUMNS);
+  }, [animateReveal, result.guess.id]);
+
+  useEffect(() => {
+    if (!animateReveal || revealedColumns >= TOTAL_COLUMNS) return;
+
+    const timeoutId = window.setTimeout(() => {
+      setRevealedColumns((count) => count + 1);
+    }, REVEAL_STEP_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [animateReveal, revealedColumns]);
 
   const cellColor = (match: boolean, partial = false) =>
     getFeedbackBackgroundColor(
       feedbackTone(match, partial),
-      settings.colorBlindMode,
+      colorBlindMode,
     );
+
+  const isRevealed = (columnIndex: number) =>
+    revealedColumns > columnIndex;
+
+  return (
+    <div className={`grid ${GUESS_GRID_COLS} gap-1`}>
+      <FeedbackCell
+        backgroundColor={cellColor(result.correct.name)}
+        variant="image"
+        revealed={isRevealed(0)}
+      >
+        <Image
+          src={result.guess.image}
+          alt={result.guess.name}
+          fill
+          sizes="(max-width: 576px) 20vw, 115px"
+          className="relative z-10 object-cover"
+        />
+      </FeedbackCell>
+      <FeedbackCell
+        backgroundColor={cellColor(result.correct.stage)}
+        stageHint={result.correct.stage ? null : result.stageHint}
+        revealed={isRevealed(1)}
+      >
+        <FeedbackText value={result.guess.stage} />
+      </FeedbackCell>
+      <FeedbackCell
+        backgroundColor={cellColor(result.correct.attribute)}
+        revealed={isRevealed(2)}
+      >
+        <FeedbackText value={result.guess.attribute} />
+      </FeedbackCell>
+      <FeedbackCell
+        backgroundColor={cellColor(result.correct.type)}
+        revealed={isRevealed(3)}
+      >
+        <FeedbackText value={result.guess.type} />
+      </FeedbackCell>
+      <FeedbackCell
+        backgroundColor={cellColor(result.correct.personality)}
+        revealed={isRevealed(4)}
+      >
+        <FeedbackText value={result.guess.personality} />
+      </FeedbackCell>
+      <FeedbackCell
+        backgroundColor={cellColor(
+          result.correct.traitsWithoutType,
+          !result.correct.traitsWithoutType &&
+            hasPartialTraitsMatch(result.guess, answer),
+        )}
+        revealed={isRevealed(5)}
+      >
+        <TraitsFeedbackText digimon={result.guess} />
+      </FeedbackCell>
+    </div>
+  );
+}
+
+export function ClassicGuessResults({
+  guesses,
+  answer,
+  revealGuessId = null,
+}: {
+  guesses: GuessResult[];
+  answer: Digimon;
+  revealGuessId?: number | null;
+}) {
+  const { settings } = useGameSettings();
 
   if (guesses.length === 0) return null;
 
@@ -170,46 +279,15 @@ export function ClassicGuessResults({
 
       <div className="flex flex-col gap-1">
         {guesses.map((result, index) => (
-          <div key={`${result.guess.id}-${index}`} className={`grid ${GUESS_GRID_COLS} gap-1`}>
-              <FeedbackCell
-                backgroundColor={cellColor(result.correct.name)}
-                variant="image"
-              >
-                <Image
-                  src={result.guess.image}
-                  alt={result.guess.name}
-                  fill
-                  sizes="(max-width: 576px) 20vw, 115px"
-                  className="relative z-10 object-cover"
-                />
-              </FeedbackCell>
-              <FeedbackCell
-                backgroundColor={cellColor(result.correct.stage)}
-                stageHint={result.correct.stage ? null : result.stageHint}
-              >
-                <FeedbackText value={result.guess.stage} />
-              </FeedbackCell>
-              <FeedbackCell backgroundColor={cellColor(result.correct.attribute)}>
-                <FeedbackText value={result.guess.attribute} />
-              </FeedbackCell>
-              <FeedbackCell backgroundColor={cellColor(result.correct.type)}>
-                <FeedbackText value={result.guess.type} />
-              </FeedbackCell>
-              <FeedbackCell
-                backgroundColor={cellColor(result.correct.personality)}
-              >
-                <FeedbackText value={result.guess.personality} />
-              </FeedbackCell>
-              <FeedbackCell
-                backgroundColor={cellColor(
-                  result.correct.traitsWithoutType,
-                  !result.correct.traitsWithoutType &&
-                    hasPartialTraitsMatch(result.guess, answer),
-                )}
-              >
-                <TraitsFeedbackText digimon={result.guess} />
-              </FeedbackCell>
-          </div>
+          <ClassicGuessRow
+            key={`${result.guess.id}-${index}`}
+            result={result}
+            answer={answer}
+            animateReveal={
+              index === 0 && result.guess.id === revealGuessId
+            }
+            colorBlindMode={settings.colorBlindMode}
+          />
         ))}
       </div>
     </div>

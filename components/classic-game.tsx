@@ -32,6 +32,7 @@ export function ClassicGame() {
   const [open, setOpen] = useState(false);
   const [highlightIndex, setHighlightIndex] = useState(-1);
   const [error, setError] = useState<string | null>(null);
+  const [revealGuessId, setRevealGuessId] = useState<number | null>(null);
 
   const won = guesses.some((g) => g.correct.name);
   const showIdenticalElementsMessage =
@@ -65,6 +66,7 @@ export function ClassicGame() {
         return;
       }
       setError(null);
+      setRevealGuessId(digimon.id);
       updateSession("classic", (session) => ({
         ...session,
         guesses: [evaluateGuess(digimon, session.answer), ...session.guesses],
@@ -90,6 +92,7 @@ export function ClassicGame() {
       answer: getRandomAnswer(session.answer.id),
       guesses: [],
     }));
+    setRevealGuessId(null);
     setQuery("");
     setError(null);
     setOpen(false);
@@ -321,7 +324,11 @@ export function ClassicGame() {
         </p>
       ) : null}
 
-      <ClassicGuessResults guesses={guesses} answer={answer} />
+      <ClassicGuessResults
+        guesses={guesses}
+        answer={answer}
+        revealGuessId={revealGuessId}
+      />
     </div>
   );
 }
