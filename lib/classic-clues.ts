@@ -12,7 +12,7 @@ export const CLASSIC_CLUES = [
 
     unlockAt: 6,
 
-    icon: "\u2726",
+    iconSrc: "/images/other/bomb-blast-icon.png",
 
   },
 
@@ -24,7 +24,7 @@ export const CLASSIC_CLUES = [
 
     unlockAt: 8,
 
-    icon: "\u201C\u201D",
+    iconSrc: "/images/other/file-line-icon.png",
 
   },
 

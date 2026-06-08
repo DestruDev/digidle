@@ -6,7 +6,7 @@ export const DIGIVOLUTION_PATH_CLUES = [
     id: "silhouette",
     label: "Silhouette",
     unlockAt: DIGIVOLUTION_PATH_SILHOUETTE_UNLOCK_AT,
-    icon: "\u25D0",
+    iconSrc: "/images/other/male-icon.png",
   },
   {
     id: "first-letter",

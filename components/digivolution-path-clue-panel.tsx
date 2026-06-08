@@ -1,5 +1,6 @@
 "use client";
 
+import { ClueButtonIcon } from "@/components/clue-button-icon";
 import {
   DIGIVOLUTION_PATH_CLUES,
   getDigivolutionPathFirstLetter,
@@ -79,7 +80,11 @@ export function DigivolutionPathCluePanel({
                   }`}
                   aria-hidden
                 >
-                  {clue.icon}
+                  <ClueButtonIcon
+                    icon={"icon" in clue ? clue.icon : undefined}
+                    iconSrc={"iconSrc" in clue ? clue.iconSrc : undefined}
+                    unlocked={unlocked}
+                  />
                 </span>
                 <span
                   className={`mt-2 text-[10px] leading-tight sm:text-[11px] ${

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ClueButtonIcon } from "@/components/clue-button-icon";
 import { GamePanelActions } from "@/components/game-panel-actions";
 import {
   CLASSIC_CLUES,
@@ -72,7 +73,11 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
                   }`}
                   aria-hidden
                 >
-                  {clue.icon}
+                  <ClueButtonIcon
+                    icon={"icon" in clue ? clue.icon : undefined}
+                    iconSrc={"iconSrc" in clue ? clue.iconSrc : undefined}
+                    unlocked={unlocked}
+                  />
                 </span>
                 <span
                   className={`mt-2 text-[10px] leading-tight sm:text-[11px] ${

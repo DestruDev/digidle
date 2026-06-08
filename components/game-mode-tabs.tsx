@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GAME_MODES, isGameModePath } from "@/lib/game-modes";
+
+const DNA_TAB_ICON_SRC = "/images/other/dna-black-icon.png";
 
 function ClassicTabIcon() {
   return (
@@ -12,23 +15,20 @@ function ClassicTabIcon() {
   );
 }
 
-function DigivolutionPathTabIcon() {
+function DigivolutionPathTabIcon({ active }: { active: boolean }) {
   return (
-    <span
-      className="flex flex-col items-center justify-center gap-0.5"
+    <Image
+      src={DNA_TAB_ICON_SRC}
+      alt=""
+      width={28}
+      height={28}
       aria-hidden
-    >
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      <span className="h-2 w-2.5 rounded-sm bg-current" />
-      <span className="h-2.5 w-3.5 rounded-sm bg-current" />
-    </span>
+      className={`h-7 w-7 object-contain brightness-0 invert ${
+        active ? "opacity-100" : "opacity-55"
+      }`}
+    />
   );
 }
-
-const TAB_ICONS = {
-  classic: ClassicTabIcon,
-  digivolutionpath: DigivolutionPathTabIcon,
-} as const;
 
 const TAB_HOVER_LABELS: Record<(typeof GAME_MODES)[number]["id"], string> = {
   classic: "Classic",
@@ -50,7 +50,6 @@ export function GameModeTabs() {
       <div className="mx-auto flex max-w-md items-center justify-center gap-3 px-2 sm:gap-4">
         {GAME_MODES.map((mode) => {
           const isActive = pathname === mode.href;
-          const Icon = TAB_ICONS[mode.id];
 
           return (
             <div key={mode.id} className="group relative">
@@ -70,7 +69,11 @@ export function GameModeTabs() {
                     : "border-white/35 text-white/55 hover:border-white/55 hover:text-white/80 focus-visible:ring-2 focus-visible:ring-cyan-400/80"
                 }`}
               >
-                <Icon />
+                {mode.id === "classic" ? (
+                  <ClassicTabIcon />
+                ) : (
+                  <DigivolutionPathTabIcon active={isActive} />
+                )}
               </Link>
             </div>
           );

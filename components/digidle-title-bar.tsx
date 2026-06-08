@@ -50,6 +50,7 @@ function CornerIconButton({
 }
 
 const US_FLAG_SRC = "/images/other/united-states-flag-icon.png";
+const SETTINGS_ICON_SRC = "/images/other/setting-line-icon.png";
 const HOME_LOGO_SRC = "/images/other/digiguesser logo.png";
 const HOME_LOGO_FILTER =
   "drop-shadow(0 0 8px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(180,140,0,0.9))";
@@ -173,7 +174,14 @@ export function DigidleTitleBar() {
           onClick={() => setSettingsOpen(true)}
           ariaExpanded={settingsOpen}
         >
-          ⚙
+          <Image
+            src={SETTINGS_ICON_SRC}
+            alt=""
+            width={28}
+            height={28}
+            aria-hidden
+            className="h-7 w-7 object-contain brightness-0 invert sm:h-8 sm:w-8"
+          />
         </CornerIconButton>
         <CornerIconButton
           hoverLabel="Change Language"

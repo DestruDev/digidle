@@ -265,9 +265,17 @@ export function DigivolutionPathGame() {
           <button
             type="submit"
             disabled={won}
-            className="shrink-0 rounded bg-[#2c72b6] px-4 py-2.5 text-sm font-bold text-white shadow-[0_3px_0_#1a4a7a] transition hover:brightness-110 active:translate-y-px active:shadow-[0_2px_0_#1a4a7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
+            aria-label="Submit guess"
+            className="inline-flex shrink-0 items-center justify-center rounded border-2 border-[#c9a86a]/80 bg-[#ffcb05] px-3 py-2.5 shadow-[0_3px_0_#b8960a] transition hover:brightness-105 active:translate-y-px active:shadow-[0_2px_0_#b8960a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb05] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
           >
-            GO
+            <Image
+              src="/images/other/angle-circle-right-icon.png"
+              alt=""
+              width={24}
+              height={24}
+              aria-hidden
+              className="h-6 w-6 object-contain brightness-0"
+            />
           </button>
         </form>
 
