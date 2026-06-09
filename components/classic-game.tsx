@@ -56,7 +56,12 @@ export function ClassicGame() {
     (name?: string) => {
       if (won) return;
 
-      const digimon = findDigimonByName(name ?? query);
+      const trimmed = (name ?? query).trim();
+      if (!trimmed) {
+        setError("Pick a Digimon name.");
+        return;
+      }
+      const digimon = findDigimonByName(trimmed);
       if (!digimon) {
         setError("Pick a Digimon from the list.");
         return;

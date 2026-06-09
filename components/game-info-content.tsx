@@ -36,6 +36,9 @@ export function GameInfoContent() {
         </a>
         .
       </p>
+      <p className="text-white/70">
+        Made by <span className="font-bold text-white">Destru</span>.
+      </p>
     </div>
   );
 }
