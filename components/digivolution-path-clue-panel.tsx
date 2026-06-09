@@ -111,7 +111,10 @@ export function DigivolutionPathCluePanel({
       {showFirstLetter ? (
         <div className="mt-4 border-t border-white/15 pt-3">
           <p className="text-center text-[10px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-xs">
-            First Letter
+            {
+              DIGIVOLUTION_PATH_CLUES.find((c) => c.id === "first-letter")!
+                .label
+            }
           </p>
           <p className="mt-2 text-center text-2xl font-bold text-white sm:text-3xl">
             {getDigivolutionPathFirstLetter(answer)}

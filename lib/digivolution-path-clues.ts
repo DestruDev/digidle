@@ -4,13 +4,13 @@ export const DIGIVOLUTION_PATH_FIRST_LETTER_UNLOCK_AT = 15;
 export const DIGIVOLUTION_PATH_CLUES = [
   {
     id: "silhouette",
-    label: "Silhouette",
+    label: "Silhouette Hint",
     unlockAt: DIGIVOLUTION_PATH_SILHOUETTE_UNLOCK_AT,
     iconSrc: "/images/other/male-icon.png",
   },
   {
     id: "first-letter",
-    label: "First Letter",
+    label: "First Letter Hint",
     unlockAt: DIGIVOLUTION_PATH_FIRST_LETTER_UNLOCK_AT,
     icon: "A",
   },

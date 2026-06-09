@@ -8,7 +8,7 @@ export const CLASSIC_CLUES = [
 
     id: "signature-move",
 
-    label: "Signature move",
+    label: "Signature Move Hint",
 
     unlockAt: 6,
 
@@ -20,7 +20,7 @@ export const CLASSIC_CLUES = [
 
     id: "description",
 
-    label: "Description",
+    label: "Description Hint",
 
     unlockAt: 8,
 
@@ -32,7 +32,7 @@ export const CLASSIC_CLUES = [
 
     id: "first-letter",
 
-    label: "First Letter",
+    label: "First Letter Hint",
 
     unlockAt: 15,
 

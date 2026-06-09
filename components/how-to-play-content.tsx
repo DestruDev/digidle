@@ -159,13 +159,13 @@ export function HowToPlayContent({ variant }: HowToPlayContentProps) {
           </p>
           <ul className="list-disc space-y-1 pl-4 text-white/75">
             <li>
-              <span className="font-bold text-white">Signature move</span>
+              <span className="font-bold text-white">Signature Move Hint</span>
             </li>
             <li>
-              <span className="font-bold text-white">Description</span>
+              <span className="font-bold text-white">Description Hint</span>
             </li>
             <li>
-              <span className="font-bold text-white">First letter</span>
+              <span className="font-bold text-white">First Letter Hint</span>
             </li>
           </ul>
         </HowToPlaySection>
@@ -204,10 +204,10 @@ export function HowToPlayContent({ variant }: HowToPlayContentProps) {
           </p>
           <ul className="list-disc space-y-1 pl-4 text-white/75">
             <li>
-              <span className="font-bold text-white">Silhouette</span>
+              <span className="font-bold text-white">Silhouette Hint</span>
             </li>
             <li>
-              <span className="font-bold text-white">First letter</span>
+              <span className="font-bold text-white">First Letter Hint</span>
             </li>
           </ul>
         </HowToPlaySection>
