@@ -1,4 +1,4 @@
-# Digiguesser
+# Digiguessr
 
 A daily Digimon guessing game built with [Next.js](https://nextjs.org). Each day brings a new puzzle in two modes—guess the answer in as few tries as you can.
 
@@ -87,7 +87,7 @@ Stats use a random `localStorage` player ID in the browser—no login required.
 
 ## Attribution
 
-**Digiguesser** is a fan-made project with no official ties to Bandai, Bandai Namco, or Toei Animation. Digimon names, characters, and artwork are trademarks and/or copyrights of their respective owners. None of those companies endorse or sponsor this project.
+**Digiguessr** is a fan-made project with no official ties to Bandai, Bandai Namco, or Toei Animation. Digimon names, characters, and artwork are trademarks and/or copyrights of their respective owners. None of those companies endorse or sponsor this project.
 
 - **Background image:** [Digimon Epic Clash 4K Ultra HD Wallpaper](https://wall.alphacoders.com/big.php?i=487460) by jhim
 - **Game data:** [Grindosaur — Digimon Story Time Stranger Wiki](https://www.grindosaur.com/en/games/digimon-story-time-stranger)

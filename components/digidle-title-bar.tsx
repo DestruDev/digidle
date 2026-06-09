@@ -51,7 +51,7 @@ function CornerIconButton({
 
 const US_FLAG_SRC = "/images/other/united-states-flag-icon.png";
 const SETTINGS_ICON_SRC = "/images/other/setting-line-icon.png";
-const HOME_LOGO_SRC = "/images/other/digiguesser logo.png";
+const HOME_LOGO_SRC = "/images/other/DIGIGUESSER LOGO PRIME 2.png";
 const HOME_LOGO_FILTER =
   "drop-shadow(0 0 8px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(180,140,0,0.9))";
 
@@ -213,7 +213,7 @@ export function DigidleTitleBar() {
         <h1 className="m-0 shrink-0">
           <Link
             href="/"
-            aria-label="Digiguesser — back to home"
+            aria-label="Digiguessr — back to home"
             title="Back to home"
             onClick={(e) => {
               if (pathname === "/") {
@@ -233,9 +233,9 @@ export function DigidleTitleBar() {
             />
             <Image
               src={HOME_LOGO_SRC}
-              alt="Digiguesser"
-              width={665}
-              height={310}
+              alt="Digiguessr"
+              width={610}
+              height={340}
               priority
               className={`relative h-auto ${isGamePage ? LOGO_SIZE_GAME : LOGO_SIZE_HOME}`}
               style={{ filter: HOME_LOGO_FILTER }}
@@ -313,7 +313,7 @@ export function DigidleTitleBar() {
         </div>
       </GameModal>
 
-      <GameModal open={infoOpen} onClose={() => setInfoOpen(false)} title="About Digiguesser">
+      <GameModal open={infoOpen} onClose={() => setInfoOpen(false)} title="About Digiguessr">
         <GameInfoContent />
       </GameModal>
     </>

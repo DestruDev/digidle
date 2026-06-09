@@ -6,7 +6,7 @@ export function GameInfoContent() {
         guesses as you can.
       </p>
       <p className="text-white/70">
-        <span className="font-bold text-white">Digiguesser</span> is a fan-made
+        <span className="font-bold text-white">Digiguessr</span> is a fan-made
         guessing game with no official ties to Bandai, Bandai Namco, or Toei
         Animation. Digimon names, characters, and artwork are trademarks and/or
         copyrights of their respective owners. None of those companies endorse
