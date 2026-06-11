@@ -22,6 +22,11 @@ export const metadata: Metadata = {
   title: "Digiguessr",
   description:
     "A daily Digimon guessing game. Guess the Digimon in Classic or Digivolution Path mode.",
+  icons: {
+    icon: "/images/other/demidevimondot.PNG",
+    shortcut: "/images/other/demidevimondot.PNG",
+    apple: "/images/other/demidevimondot.PNG",
+  },
 };
 
 export default function RootLayout({
