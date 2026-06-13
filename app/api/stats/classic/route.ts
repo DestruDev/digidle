@@ -4,7 +4,10 @@ import {
   recordClassicWin,
   resetClassicStatsForToday,
 } from "@/lib/daily-classic-stats";
+import { StatsStorageError } from "@/lib/stats-store";
 import type { GameMode } from "@/lib/game-session";
+
+export const dynamic = "force-dynamic";
 
 function parseMode(value: string | null | undefined): GameMode | null {
   if (value === "classic" || value === "digivolutionpath") return value;
@@ -18,7 +21,9 @@ export async function GET(request: Request) {
   }
 
   const stats = await getClassicStatsForToday(mode);
-  return Response.json(stats);
+  return Response.json(stats, {
+    headers: { "Cache-Control": "no-store" },
+  });
 }
 
 export async function POST(request: Request) {
@@ -41,19 +46,30 @@ export async function POST(request: Request) {
 
   const { playerId, event, attempts } = body;
 
-  if (event === "reset") {
-    const stats = await resetClassicStatsForToday(mode);
-    return Response.json(stats);
+  try {
+    if (event === "reset") {
+      const stats = await resetClassicStatsForToday(mode);
+      return Response.json(stats, {
+        headers: { "Cache-Control": "no-store" },
+      });
+    }
+
+    if (!playerId || (event !== "guess" && event !== "win")) {
+      return Response.json({ error: "Invalid payload" }, { status: 400 });
+    }
+
+    const stats =
+      event === "guess"
+        ? await recordClassicGuess(mode, playerId)
+        : await recordClassicWin(mode, playerId, attempts ?? 0);
+
+    return Response.json(stats, {
+      headers: { "Cache-Control": "no-store" },
+    });
+  } catch (error) {
+    if (error instanceof StatsStorageError) {
+      return Response.json({ error: error.message }, { status: 503 });
+    }
+    throw error;
   }
-
-  if (!playerId || (event !== "guess" && event !== "win")) {
-    return Response.json({ error: "Invalid payload" }, { status: 400 });
-  }
-
-  const stats =
-    event === "guess"
-      ? await recordClassicGuess(mode, playerId)
-      : await recordClassicWin(mode, playerId, attempts ?? 0);
-
-  return Response.json(stats);
 }

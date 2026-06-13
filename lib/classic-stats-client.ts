@@ -8,6 +8,8 @@ export type PublicClassicStats = {
   players: number;
   attempts: number;
   averageAttempts: number | null;
+  storage?: "redis" | "file" | "unavailable";
+  storageMessage?: string;
 };
 
 export function shouldTrackDailyStats(
@@ -67,6 +69,7 @@ async function postStatsEvent(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ mode, playerId, event, attempts }),
+    cache: "no-store",
   });
 
   if (!response.ok) return null;
@@ -124,6 +127,7 @@ export async function resetClassicStats(
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ mode, event: "reset" }),
+    cache: "no-store",
   });
 
   resetClassicStatsSync(mode);

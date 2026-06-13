@@ -53,6 +53,33 @@ function hasRedisEnv(): boolean {
   return getRedisEnv() !== null;
 }
 
+export type StatsStorageBackend = "redis" | "file" | "unavailable";
+
+export class StatsStorageError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "StatsStorageError";
+  }
+}
+
+function isVercelRuntime(): boolean {
+  return process.env.VERCEL === "1";
+}
+
+export function getStatsStorageBackend(): StatsStorageBackend {
+  if (hasRedisEnv()) return "redis";
+  if (isVercelRuntime()) return "unavailable";
+  return "file";
+}
+
+function assertStatsStorageAvailable(): void {
+  if (getStatsStorageBackend() === "unavailable") {
+    throw new StatsStorageError(
+      "Daily stats require Upstash Redis on Vercel. Add a Redis database in your Vercel project storage settings, then redeploy.",
+    );
+  }
+}
+
 async function readRedisDayStats(
   dayKey: string,
   mode: GameMode,
@@ -147,6 +174,7 @@ export async function getStoredDayStats(
   dayKey: string,
   mode: GameMode,
 ): Promise<DayStatsRecord> {
+  assertStatsStorageAvailable();
   if (hasRedisEnv()) {
     return readRedisDayStats(dayKey, mode);
   }
@@ -158,6 +186,7 @@ export async function recordStoredGuess(
   mode: GameMode,
   playerId: string,
 ): Promise<DayStatsRecord> {
+  assertStatsStorageAvailable();
   if (hasRedisEnv()) {
     const redis = getRedisClient();
     const prefix = statsKeyPrefix(dayKey, mode);
@@ -183,6 +212,7 @@ export async function recordStoredWin(
   playerId: string,
   attempts: number,
 ): Promise<DayStatsRecord> {
+  assertStatsStorageAvailable();
   if (hasRedisEnv()) {
     const redis = getRedisClient();
     const prefix = statsKeyPrefix(dayKey, mode);
@@ -213,6 +243,7 @@ export async function resetStoredDayStats(
   dayKey: string,
   mode: GameMode,
 ): Promise<DayStatsRecord> {
+  assertStatsStorageAvailable();
   if (hasRedisEnv()) {
     const redis = getRedisClient();
     const prefix = statsKeyPrefix(dayKey, mode);

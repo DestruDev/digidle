@@ -10,18 +10,24 @@ import {
 } from "react";
 import { getDailyAnswerForMode, getDailyDayKey } from "@/lib/classic-game";
 import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
-import type { GameMode } from "@/lib/game-session";
+import {
+  emptyGameSessions,
+  type GameMode,
+  type GameSession,
+  type GameSessions,
+} from "@/lib/game-session";
+import {
+  loadGameSessions,
+  saveGameSessions,
+} from "@/lib/game-session-storage";
 import {
   defaultGameSettings,
   loadGameSettings,
   saveGameSettings,
   type GameSettings,
 } from "@/lib/game-settings";
-import {
-  emptyGameSessions,
-  type GameSession,
-  type GameSessions,
-} from "@/lib/game-session";
+
+const GAME_MODES: GameMode[] = ["classic", "digivolutionpath"];
 
 type GameSettingsContextValue = {
   settings: GameSettings;
@@ -30,7 +36,7 @@ type GameSettingsContextValue = {
     value: GameSettings[K],
   ) => void;
   sessions: GameSessions;
-  ensureSession: (mode: GameMode) => void;
+  hydrated: boolean;
   updateSession: (
     mode: GameMode,
     updater: (session: GameSession) => GameSession,
@@ -58,24 +64,63 @@ function isSessionCurrent(session: GameSession): boolean {
   return session.dayKey === getDailyDayKey();
 }
 
+function ensureCurrentSessions(loaded: GameSessions): GameSessions {
+  const next: GameSessions = { ...loaded };
+
+  for (const mode of GAME_MODES) {
+    const existing = next[mode];
+    if (!existing || !isSessionCurrent(existing)) {
+      next[mode] = createSession(mode);
+    }
+  }
+
+  return next;
+}
+
 export function GameSettingsProvider({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const [settings, setSettings] = useState(defaultGameSettings);
-  const [sessions, setSessions] = useState<GameSessions>(emptyGameSessions);
+  const [sessions, setSessions] = useState<GameSessions>(() => emptyGameSessions());
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     setSettings(loadGameSettings());
+    setSessions(ensureCurrentSessions(loadGameSessions()));
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
+
+    const dayKey = getDailyDayKey();
+    setSessions((prev) => {
+      let changed = false;
+      const next: GameSessions = { ...prev };
+
+      for (const mode of GAME_MODES) {
+        const existing = next[mode];
+        if (!existing || existing.dayKey !== dayKey) {
+          next[mode] = createSession(mode);
+          changed = true;
+        }
+      }
+
+      return changed ? next : prev;
+    });
+  }, [hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
     saveGameSettings(settings);
   }, [settings, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    saveGameSessions(sessions);
+  }, [sessions, hydrated]);
 
   const setSetting = useCallback(
     <K extends keyof GameSettings>(key: K, value: GameSettings[K]) => {
@@ -83,14 +128,6 @@ export function GameSettingsProvider({
     },
     [],
   );
-
-  const ensureSession = useCallback((mode: GameMode) => {
-    setSessions((prev) => {
-      const existing = prev[mode];
-      if (existing && isSessionCurrent(existing)) return prev;
-      return { ...prev, [mode]: createSession(mode) };
-    });
-  }, []);
 
   const updateSession = useCallback(
     (mode: GameMode, updater: (session: GameSession) => GameSession) => {
@@ -106,9 +143,13 @@ export function GameSettingsProvider({
   );
 
   const value = useMemo(
-    () => ({ settings, setSetting, sessions, ensureSession, updateSession }),
-    [settings, setSetting, sessions, ensureSession, updateSession],
+    () => ({ settings, setSetting, sessions, hydrated, updateSession }),
+    [settings, setSetting, sessions, hydrated, updateSession],
   );
+
+  if (!hydrated) {
+    return null;
+  }
 
   return (
     <GameSettingsContext.Provider value={value}>
@@ -126,17 +167,6 @@ export function useGameSettings() {
 }
 
 export function useGameSession(mode: GameMode): GameSession {
-  const { sessions, ensureSession } = useGameSettings();
-  const dayKey = getDailyDayKey();
-  const placeholder = useMemo(() => createSession(mode), [mode, dayKey]);
-  const session = sessions[mode];
-
-  useEffect(() => {
-    ensureSession(mode);
-  }, [mode, session?.dayKey, ensureSession]);
-
-  if (!session || !isSessionCurrent(session)) {
-    return placeholder;
-  }
-  return session;
+  const { sessions } = useGameSettings();
+  return sessions[mode] ?? createSession(mode);
 }

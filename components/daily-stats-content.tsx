@@ -68,6 +68,7 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
   const [statsByMode, setStatsByMode] = useState<
     Partial<Record<GameMode, PublicClassicStats>>
   >({});
+  const [storageWarning, setStorageWarning] = useState<string | null>(null);
   const [remainingMs, setRemainingMs] = useState(() => getMsUntilNextDailyDay());
 
   const loadStats = useCallback(async () => {
@@ -84,6 +85,10 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
         ),
       ),
     );
+    const unavailable = entries.find(
+      ([, stats]) => stats?.storage === "unavailable",
+    )?.[1];
+    setStorageWarning(unavailable?.storageMessage ?? null);
   }, [mode]);
 
   useEffect(() => {
@@ -123,6 +128,11 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
       <p className="text-center text-white/50">
         Stats are for today&apos;s daily puzzle in this mode.
       </p>
+      {storageWarning ? (
+        <p className="rounded border border-[#ffcb05]/40 bg-[#ffcb05]/10 px-3 py-2 text-center text-[11px] leading-relaxed text-[#ffcb05] sm:text-xs">
+          {storageWarning}
+        </p>
+      ) : null}
     </div>
   );
 }
