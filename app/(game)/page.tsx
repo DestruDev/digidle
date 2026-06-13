@@ -1,5 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { GuessDigimonHelp } from "@/components/guess-digimon-help";
+
+const DNA_TAB_ICON_SRC = "/images/other/dna-black-icon.png";
 
 const modeCardClass =
   "group relative mx-auto flex w-[70%] max-w-[17.5rem] items-center gap-2.5 rounded-lg border-[3px] border-[#2d5016] bg-[#f7f2dc] p-1.5 text-[#1a1a1a] shadow-[0_4px_0_#1a3d0a,0_6px_12px_rgba(0,0,0,0.12)] outline-none ring-offset-2 ring-offset-background transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] hover:shadow-[0_6px_0_#1a3d0a,0_10px_20px_rgba(0,0,0,0.2)] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6]";
@@ -34,10 +37,15 @@ export default function Home() {
 
         <Link href="/digivolutionpath" className={modeCardClass}>
           <div className={modeRowClass}>
-            <span className="flex h-8 w-8 shrink-0 flex-col items-center justify-center gap-px rounded-full border-2 border-[#c9a227] bg-[#1a1a1a]/90 py-0.5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#ffcb05]" />
-              <span className="h-1.5 w-2 rounded-sm bg-[#ffcb05]" />
-              <span className="h-2 w-2.5 rounded-sm bg-[#ffcb05]" />
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#c9a227] bg-[#1a1a1a]/90 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.15)]">
+              <Image
+                src={DNA_TAB_ICON_SRC}
+                alt=""
+                width={24}
+                height={24}
+                aria-hidden
+                className="h-5 w-5 object-contain brightness-0 invert"
+              />
             </span>
             <div className="min-w-0 flex-1 text-left">
               <p className="text-xs font-bold leading-tight tracking-wide text-black sm:text-[13px]">
