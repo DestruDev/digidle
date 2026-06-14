@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState, type ReactNode } from "react";
+import { DigimonPortrait } from "@/components/digimon-portrait";
 import { useGameSettings } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
 import {
@@ -205,10 +206,9 @@ function ClassicGuessRow({
         variant="image"
         revealed={isRevealed(0)}
       >
-        <Image
+        <DigimonPortrait
           src={result.guess.image}
           alt={result.guess.name}
-          fill
           sizes="(max-width: 576px) 20vw, 115px"
           className="relative z-10 object-cover"
         />

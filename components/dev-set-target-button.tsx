@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { DigimonPortrait } from "@/components/digimon-portrait";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { GameModal } from "@/components/game-modal";
@@ -241,12 +241,9 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
                       }`}
                     >
                       <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
-                        <Image
+                        <DigimonPortrait
                           src={digimon.image}
-                          alt=""
-                          fill
                           sizes="36px"
-                          className="object-cover"
                         />
                       </span>
                       <span>{digimon.name}</span>

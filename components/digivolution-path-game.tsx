@@ -1,5 +1,6 @@
 "use client";
 
+import { DigimonPortrait } from "@/components/digimon-portrait";
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
@@ -329,12 +330,9 @@ export function DigivolutionPathGame() {
                     }`}
                   >
                     <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
-                      <Image
+                      <DigimonPortrait
                         src={digimon.image}
-                        alt=""
-                        fill
                         sizes="36px"
-                        className="object-cover"
                       />
                     </span>
                     <span>{digimon.name}</span>
@@ -376,12 +374,9 @@ export function DigivolutionPathGame() {
                 style={rowStyles}
               >
                 <span className="relative flex h-14 w-14 shrink-0 overflow-hidden rounded-md bg-black/20 sm:h-[3.75rem] sm:w-[3.75rem]">
-                  <Image
+                  <DigimonPortrait
                     src={result.guess.image}
-                    alt=""
-                    fill
                     sizes="60px"
-                    className="object-cover"
                   />
                 </span>
                 <p className="w-full text-center text-[11px] font-bold leading-tight text-white [overflow-wrap:anywhere] sm:text-xs">

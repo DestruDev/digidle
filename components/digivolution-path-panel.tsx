@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { DigimonPortrait } from "@/components/digimon-portrait";
 import {
   useCallback,
   useEffect,
@@ -73,10 +73,8 @@ function PathDigimonNode({
         className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} border-[#2c72b6]/70 bg-[#1a1a1a] shadow-[0_2px_0_rgba(0,0,0,0.35)]`}
       >
         {node.digimon ? (
-          <Image
+          <DigimonPortrait
             src={node.digimon.image}
-            alt=""
-            fill
             sizes="68px"
             className="object-cover object-center"
           />
@@ -117,18 +115,15 @@ function MysteryNode({
         } shadow-[0_3px_0_rgba(0,0,0,0.4)]`}
       >
         {won ? (
-          <Image
+          <DigimonPortrait
             src={answer.image}
             alt={answer.name}
-            fill
             sizes="68px"
             className="object-cover object-center"
           />
         ) : showSilhouette ? (
-          <Image
+          <DigimonPortrait
             src={getDigimonSilhouetteImage(answer.image)}
-            alt=""
-            fill
             sizes="68px"
             className="object-cover object-center"
           />
