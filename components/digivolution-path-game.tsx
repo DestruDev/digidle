@@ -266,7 +266,7 @@ export function DigivolutionPathGame() {
                 ? `${listboxId}-option-${highlightIndex}`
                 : undefined
             }
-            className="min-w-0 flex-1 border-2 border-foreground/25 bg-background px-3 py-2.5 text-sm text-foreground outline-none placeholder:text-foreground/50 focus-visible:border-[#2c72b6] focus-visible:ring-2 focus-visible:ring-[#2c72b6]/30 disabled:opacity-60"
+            className="min-w-0 flex-1 border-2 border-[#c9a86a]/60 bg-[#141414] px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/50 focus:outline-none focus-visible:outline-none focus-visible:ring-0 disabled:opacity-60"
           />
           <button
             type="submit"

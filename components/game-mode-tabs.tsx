@@ -7,9 +7,14 @@ import { GAME_MODES, isGameModePath } from "@/lib/game-modes";
 
 const DNA_TAB_ICON_SRC = "/images/other/dna-black-icon.png";
 
-function ClassicTabIcon() {
+function ClassicTabIcon({ active }: { active: boolean }) {
   return (
-    <span className="text-xl font-bold leading-none" aria-hidden>
+    <span
+      className={`text-xl font-bold leading-none ${
+        active ? "text-white" : "text-white/55"
+      }`}
+      aria-hidden
+    >
       ?
     </span>
   );
@@ -70,7 +75,7 @@ export function GameModeTabs() {
                 }`}
               >
                 {mode.id === "classic" ? (
-                  <ClassicTabIcon />
+                  <ClassicTabIcon active={isActive} />
                 ) : (
                   <DigivolutionPathTabIcon active={isActive} />
                 )}
