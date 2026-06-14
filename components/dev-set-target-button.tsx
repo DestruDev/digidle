@@ -2,6 +2,7 @@
 
 import { DigimonPortrait } from "@/components/digimon-portrait";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { GameModal } from "@/components/game-modal";
 import { useGameSettings } from "@/components/game-settings-provider";
@@ -23,7 +24,13 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
   const [error, setError] = useState<string | null>(null);
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLUListElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const [dropdownRect, setDropdownRect] = useState<{
+    top: number;
+    left: number;
+    width: number;
+  } | null>(null);
 
   const suggestions = useMemo(
     () => filterDigimonByPrefix(query),
@@ -92,17 +99,49 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
     setHighlightIndex(-1);
   }, [query]);
 
+  const updateDropdownRect = useCallback(() => {
+    const anchor = containerRef.current;
+    if (!anchor) return;
+
+    const rect = anchor.getBoundingClientRect();
+    setDropdownRect({
+      top: rect.bottom + 4,
+      left: rect.left,
+      width: rect.width,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!showDropdown) {
+      setDropdownRect(null);
+      return;
+    }
+
+    updateDropdownRect();
+
+    window.addEventListener("resize", updateDropdownRect);
+    window.addEventListener("scroll", updateDropdownRect, true);
+
+    return () => {
+      window.removeEventListener("resize", updateDropdownRect);
+      window.removeEventListener("scroll", updateDropdownRect, true);
+    };
+  }, [showDropdown, updateDropdownRect, query, error]);
+
   useEffect(() => {
     if (!showDropdown) return;
 
     const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
       if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
+        containerRef.current?.contains(target) ||
+        dropdownRef.current?.contains(target)
       ) {
-        setListOpen(false);
-        setHighlightIndex(-1);
+        return;
       }
+
+      setListOpen(false);
+      setHighlightIndex(-1);
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -214,53 +253,63 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
               {error}
             </p>
           ) : null}
-
-          {showDropdown ? (
-            <ul
-              id={listboxId}
-              role="listbox"
-              className="absolute top-full z-20 mt-1 max-h-48 w-full overflow-y-auto border-2 border-[#2c72b6]/60 bg-[#1e1e1e] py-1 shadow-lg"
-            >
-              {suggestions.length > 0 ? (
-                suggestions.map((digimon, index) => (
-                  <li
-                    key={digimon.id}
-                    id={`${listboxId}-option-${index}`}
-                    role="option"
-                    aria-selected={highlightIndex === index}
-                  >
-                    <button
-                      type="button"
-                      onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => applyTarget(digimon)}
-                      onMouseEnter={() => setHighlightIndex(index)}
-                      className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-white transition ${
-                        highlightIndex === index
-                          ? "bg-[#2c72b6]/40"
-                          : "hover:bg-[#2c72b6]/25"
-                      }`}
-                    >
-                      <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
-                        <DigimonPortrait
-                          src={digimon.image}
-                          sizes="36px"
-                        />
-                      </span>
-                      <span>{digimon.name}</span>
-                    </button>
-                  </li>
-                ))
-              ) : (
-                <li
-                  className="px-3 py-2 text-sm text-white/60"
-                  role="presentation"
-                >
-                  No matches
-                </li>
-              )}
-            </ul>
-          ) : null}
         </div>
+
+        {showDropdown && dropdownRect
+          ? createPortal(
+              <ul
+                ref={dropdownRef}
+                id={listboxId}
+                role="listbox"
+                style={{
+                  position: "fixed",
+                  top: dropdownRect.top,
+                  left: dropdownRect.left,
+                  width: dropdownRect.width,
+                }}
+                className="z-[60] max-h-48 overflow-y-auto border-2 border-[#2c72b6]/60 bg-[#1e1e1e] py-1 shadow-lg"
+              >
+                {suggestions.length > 0 ? (
+                  suggestions.map((digimon, index) => (
+                    <li
+                      key={digimon.id}
+                      id={`${listboxId}-option-${index}`}
+                      role="option"
+                      aria-selected={highlightIndex === index}
+                    >
+                      <button
+                        type="button"
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => applyTarget(digimon)}
+                        onMouseEnter={() => setHighlightIndex(index)}
+                        className={`flex w-full items-center gap-3 px-3 py-2 text-left text-sm text-white transition ${
+                          highlightIndex === index
+                            ? "bg-[#2c72b6]/40"
+                            : "hover:bg-[#2c72b6]/25"
+                        }`}
+                      >
+                        <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md bg-black/20">
+                          <DigimonPortrait
+                            src={digimon.image}
+                            sizes="36px"
+                          />
+                        </span>
+                        <span>{digimon.name}</span>
+                      </button>
+                    </li>
+                  ))
+                ) : (
+                  <li
+                    className="px-3 py-2 text-sm text-white/60"
+                    role="presentation"
+                  >
+                    No matches
+                  </li>
+                )}
+              </ul>,
+              document.body,
+            )
+          : null}
       </GameModal>
     </>
   );
