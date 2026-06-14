@@ -74,15 +74,15 @@ npm run silhouette        # generate silhouette images
 
 ## Deployment notes
 
-Daily stats need durable storage on serverless hosts like Vercel. Locally, stats are saved to `data/daily-classic-stats.json`. In production, stats use **Upstash Redis** when these env vars are set:
+Daily stats need durable storage on serverless hosts like Vercel. Locally, stats are saved to `data/daily-classic-stats.json`. In production, stats use a connected Redis database when one of these is set:
 
-- `UPSTASH_REDIS_REST_URL`
-- `UPSTASH_REDIS_REST_TOKEN`
+- `REDIS_URL` (Official Redis on Vercel)
+- `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (Upstash)
 
 ### Vercel setup
 
-1. Open your Vercel project → **Storage** → **Create Database** → choose **Upstash Redis** (or add it from the [Vercel Marketplace](https://vercel.com/marketplace?category=storage&search=redis)).
-2. Connect the database to your project. Vercel injects the `UPSTASH_REDIS_REST_*` variables automatically.
+1. Open your Vercel project → **Storage** → add **Redis** or **Upstash**, and connect it to the project.
+2. Confirm env vars appear under **Settings → Environment Variables** (`REDIS_URL` or `UPSTASH_REDIS_REST_*`).
 3. Redeploy.
 
 Without Redis configured on Vercel, the stats API runs but counts reset on every request because the server filesystem is ephemeral.

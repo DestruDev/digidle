@@ -1,6 +1,7 @@
 import { promises as fs } from "fs";
 import path from "path";
-import { Redis } from "@upstash/redis";
+import { Redis as UpstashRedis } from "@upstash/redis";
+import { createClient, type RedisClientType } from "redis";
 import type { GameMode } from "@/lib/game-session";
 
 export type DayStatsRecord = {
@@ -9,6 +10,15 @@ export type DayStatsRecord = {
   totalAttempts: number;
   winAttemptSum: number;
 };
+
+export type StatsStorageBackend = "redis" | "file" | "unavailable";
+
+export class StatsStorageError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "StatsStorageError";
+  }
+}
 
 export function emptyDayRecord(): DayStatsRecord {
   return {
@@ -19,11 +29,13 @@ export function emptyDayRecord(): DayStatsRecord {
   };
 }
 
+type RemoteStatsBackend = "upstash" | "redis-url";
+
 function statsKeyPrefix(dayKey: string, mode: GameMode): string {
   return `digidle:stats:${dayKey}:${mode}`;
 }
 
-function getRedisEnv(): { url: string; token: string } | null {
+function getUpstashEnv(): { url: string; token: string } | null {
   const url =
     process.env.UPSTASH_REDIS_REST_URL?.trim() ??
     process.env.KV_REST_API_URL?.trim();
@@ -35,31 +47,14 @@ function getRedisEnv(): { url: string; token: string } | null {
   return { url, token };
 }
 
-let redisClient: Redis | null = null;
-
-function getRedisClient(): Redis {
-  if (redisClient) return redisClient;
-
-  const env = getRedisEnv();
-  if (!env) {
-    throw new Error("Redis is not configured");
-  }
-
-  redisClient = new Redis({ url: env.url, token: env.token });
-  return redisClient;
+function getRedisUrl(): string | null {
+  return process.env.REDIS_URL?.trim() ?? null;
 }
 
-function hasRedisEnv(): boolean {
-  return getRedisEnv() !== null;
-}
-
-export type StatsStorageBackend = "redis" | "file" | "unavailable";
-
-export class StatsStorageError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = "StatsStorageError";
-  }
+function getRemoteStatsBackend(): RemoteStatsBackend | null {
+  if (getUpstashEnv()) return "upstash";
+  if (getRedisUrl()) return "redis-url";
+  return null;
 }
 
 function isVercelRuntime(): boolean {
@@ -67,7 +62,7 @@ function isVercelRuntime(): boolean {
 }
 
 export function getStatsStorageBackend(): StatsStorageBackend {
-  if (hasRedisEnv()) return "redis";
+  if (getRemoteStatsBackend()) return "redis";
   if (isVercelRuntime()) return "unavailable";
   return "file";
 }
@@ -75,31 +70,159 @@ export function getStatsStorageBackend(): StatsStorageBackend {
 function assertStatsStorageAvailable(): void {
   if (getStatsStorageBackend() === "unavailable") {
     throw new StatsStorageError(
-      "Daily stats require Upstash Redis on Vercel. Add a Redis database in your Vercel project storage settings, then redeploy.",
+      "Daily stats require a connected Redis database on Vercel. Link Redis or Upstash in project storage, then redeploy.",
     );
   }
 }
 
-async function readRedisDayStats(
+let upstashClient: UpstashRedis | null = null;
+let redisUrlClient: RedisClientType | null = null;
+let redisUrlConnectPromise: Promise<RedisClientType> | null = null;
+
+function getUpstashClient(): UpstashRedis {
+  if (upstashClient) return upstashClient;
+
+  const env = getUpstashEnv();
+  if (!env) {
+    throw new Error("Upstash Redis is not configured");
+  }
+
+  upstashClient = new UpstashRedis({ url: env.url, token: env.token });
+  return upstashClient;
+}
+
+async function getRedisUrlClient(): Promise<RedisClientType> {
+  if (redisUrlClient?.isOpen) return redisUrlClient;
+
+  if (!redisUrlConnectPromise) {
+    const url = getRedisUrl();
+    if (!url) {
+      throw new Error("REDIS_URL is not configured");
+    }
+
+    redisUrlConnectPromise = (async () => {
+      const client = createClient({ url });
+      client.on("error", () => {});
+      await client.connect();
+      redisUrlClient = client as RedisClientType;
+      return redisUrlClient;
+    })();
+  }
+
+  return redisUrlConnectPromise;
+}
+
+async function readRemoteDayStats(
   dayKey: string,
   mode: GameMode,
 ): Promise<DayStatsRecord> {
-  const redis = getRedisClient();
   const prefix = statsKeyPrefix(dayKey, mode);
+  const backend = getRemoteStatsBackend();
 
-  const [players, wonPlayers, totalAttempts, winAttemptSum] = await Promise.all([
-    redis.smembers(`${prefix}:players`),
-    redis.smembers(`${prefix}:wonPlayers`),
-    redis.get<number>(`${prefix}:totalAttempts`),
-    redis.get<number>(`${prefix}:winAttemptSum`),
-  ]);
+  if (backend === "upstash") {
+    const redis = getUpstashClient();
+    const [players, wonPlayers, totalAttempts, winAttemptSum] =
+      await Promise.all([
+        redis.smembers(`${prefix}:players`),
+        redis.smembers(`${prefix}:wonPlayers`),
+        redis.get<number>(`${prefix}:totalAttempts`),
+        redis.get<number>(`${prefix}:winAttemptSum`),
+      ]);
+
+    return {
+      players: (players as string[] | null) ?? [],
+      wonPlayers: (wonPlayers as string[] | null) ?? [],
+      totalAttempts: totalAttempts ?? 0,
+      winAttemptSum: winAttemptSum ?? 0,
+    };
+  }
+
+  const redis = await getRedisUrlClient();
+  const [players, wonPlayers, totalAttemptsRaw, winAttemptSumRaw] =
+    await Promise.all([
+      redis.sMembers(`${prefix}:players`),
+      redis.sMembers(`${prefix}:wonPlayers`),
+      redis.get(`${prefix}:totalAttempts`),
+      redis.get(`${prefix}:winAttemptSum`),
+    ]);
 
   return {
-    players: (players as string[] | null) ?? [],
-    wonPlayers: (wonPlayers as string[] | null) ?? [],
-    totalAttempts: totalAttempts ?? 0,
-    winAttemptSum: winAttemptSum ?? 0,
+    players: players ?? [],
+    wonPlayers: wonPlayers ?? [],
+    totalAttempts: totalAttemptsRaw ? Number(totalAttemptsRaw) : 0,
+    winAttemptSum: winAttemptSumRaw ? Number(winAttemptSumRaw) : 0,
   };
+}
+
+async function recordRemoteGuess(
+  dayKey: string,
+  mode: GameMode,
+  playerId: string,
+): Promise<void> {
+  const prefix = statsKeyPrefix(dayKey, mode);
+  const backend = getRemoteStatsBackend();
+
+  if (backend === "upstash") {
+    const redis = getUpstashClient();
+    await redis.sadd(`${prefix}:players`, playerId);
+    await redis.incr(`${prefix}:totalAttempts`);
+    return;
+  }
+
+  const redis = await getRedisUrlClient();
+  await redis.sAdd(`${prefix}:players`, playerId);
+  await redis.incr(`${prefix}:totalAttempts`);
+}
+
+async function recordRemoteWin(
+  dayKey: string,
+  mode: GameMode,
+  playerId: string,
+  attempts: number,
+): Promise<void> {
+  const prefix = statsKeyPrefix(dayKey, mode);
+  const wonKey = `${prefix}:wonPlayers`;
+  const backend = getRemoteStatsBackend();
+
+  if (backend === "upstash") {
+    const redis = getUpstashClient();
+    await redis.sadd(`${prefix}:players`, playerId);
+    const added = await redis.sadd(wonKey, playerId);
+    if (added > 0) {
+      await redis.incrby(`${prefix}:winAttemptSum`, Math.max(1, attempts));
+    }
+    return;
+  }
+
+  const redis = await getRedisUrlClient();
+  await redis.sAdd(`${prefix}:players`, playerId);
+  const added = await redis.sAdd(wonKey, playerId);
+  if (added > 0) {
+    await redis.incrBy(`${prefix}:winAttemptSum`, Math.max(1, attempts));
+  }
+}
+
+async function resetRemoteDayStats(
+  dayKey: string,
+  mode: GameMode,
+): Promise<void> {
+  const prefix = statsKeyPrefix(dayKey, mode);
+  const keys = [
+    `${prefix}:players`,
+    `${prefix}:wonPlayers`,
+    `${prefix}:totalAttempts`,
+    `${prefix}:winAttemptSum`,
+  ];
+  const backend = getRemoteStatsBackend();
+
+  if (backend === "upstash") {
+    const redis = getUpstashClient();
+    await redis.del(...keys);
+    return;
+  }
+
+  const redis = await getRedisUrlClient();
+  await redis.del(keys);
 }
 
 const STATS_FILE = path.join(process.cwd(), "data", "daily-classic-stats.json");
@@ -175,8 +298,8 @@ export async function getStoredDayStats(
   mode: GameMode,
 ): Promise<DayStatsRecord> {
   assertStatsStorageAvailable();
-  if (hasRedisEnv()) {
-    return readRedisDayStats(dayKey, mode);
+  if (getRemoteStatsBackend()) {
+    return readRemoteDayStats(dayKey, mode);
   }
   return readFileDayStats(dayKey, mode);
 }
@@ -187,14 +310,9 @@ export async function recordStoredGuess(
   playerId: string,
 ): Promise<DayStatsRecord> {
   assertStatsStorageAvailable();
-  if (hasRedisEnv()) {
-    const redis = getRedisClient();
-    const prefix = statsKeyPrefix(dayKey, mode);
-
-    await redis.sadd(`${prefix}:players`, playerId);
-    await redis.incr(`${prefix}:totalAttempts`);
-
-    return readRedisDayStats(dayKey, mode);
+  if (getRemoteStatsBackend()) {
+    await recordRemoteGuess(dayKey, mode, playerId);
+    return readRemoteDayStats(dayKey, mode);
   }
 
   const day = await readFileDayStats(dayKey, mode);
@@ -213,18 +331,9 @@ export async function recordStoredWin(
   attempts: number,
 ): Promise<DayStatsRecord> {
   assertStatsStorageAvailable();
-  if (hasRedisEnv()) {
-    const redis = getRedisClient();
-    const prefix = statsKeyPrefix(dayKey, mode);
-    const wonKey = `${prefix}:wonPlayers`;
-
-    await redis.sadd(`${prefix}:players`, playerId);
-    const added = await redis.sadd(wonKey, playerId);
-    if (added > 0) {
-      await redis.incrby(`${prefix}:winAttemptSum`, Math.max(1, attempts));
-    }
-
-    return readRedisDayStats(dayKey, mode);
+  if (getRemoteStatsBackend()) {
+    await recordRemoteWin(dayKey, mode, playerId, attempts);
+    return readRemoteDayStats(dayKey, mode);
   }
 
   const day = await readFileDayStats(dayKey, mode);
@@ -244,15 +353,8 @@ export async function resetStoredDayStats(
   mode: GameMode,
 ): Promise<DayStatsRecord> {
   assertStatsStorageAvailable();
-  if (hasRedisEnv()) {
-    const redis = getRedisClient();
-    const prefix = statsKeyPrefix(dayKey, mode);
-    await redis.del(
-      `${prefix}:players`,
-      `${prefix}:wonPlayers`,
-      `${prefix}:totalAttempts`,
-      `${prefix}:winAttemptSum`,
-    );
+  if (getRemoteStatsBackend()) {
+    await resetRemoteDayStats(dayKey, mode);
     return emptyDayRecord();
   }
 
