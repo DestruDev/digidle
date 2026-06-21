@@ -16,7 +16,7 @@ export default function Home() {
         <HomeModeCard
           href="/classic"
           title="Classic"
-          subtitle="Get clues on every try"
+          subtitle="Narrow it down with trait hints"
           icon={
             <span className="text-6xl font-bold leading-none text-white sm:text-7xl">
               ?
@@ -27,7 +27,7 @@ export default function Home() {
         <HomeModeCard
           href="/digivolutionpath"
           title="Digivolution Path"
-          subtitle="Trace the evolution line"
+          subtitle="Find the hidden Digimon in the tree"
           icon={
             <Image
               src={DNA_TAB_ICON_SRC}
