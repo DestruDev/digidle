@@ -8,6 +8,7 @@ import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
+import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
   useGameSettings,
@@ -21,9 +22,11 @@ import {
 import { getClassicFeedbackColors } from "@/lib/classic-feedback-colors";
 import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
+import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
 
 export function ClassicGame() {
   const { settings, updateSession } = useGameSettings();
+  const { triggerSpriteRain } = useSpriteRain();
   const { answer, guesses } = useGameSession("classic");
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,16 +76,20 @@ export function ClassicGame() {
       }
       setError(null);
       setRevealGuessId(digimon.id);
+      const result = evaluateGuess(digimon, answer);
+      if (result.correct.name) {
+        triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
+      }
       updateSession("classic", (session) => ({
         ...session,
-        guesses: [evaluateGuess(digimon, session.answer), ...session.guesses],
+        guesses: [result, ...session.guesses],
       }));
       setQuery("");
       setOpen(false);
       setHighlightIndex(-1);
       inputRef.current?.focus();
     },
-    [query, won, guessedIds, updateSession],
+    [query, won, guessedIds, updateSession, answer, triggerSpriteRain],
   );
 
   const submitFromDropdown = useCallback(

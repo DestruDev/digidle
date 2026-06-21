@@ -7,6 +7,7 @@ import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { DigivolutionPathPanel } from "@/components/digivolution-path-panel";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
+import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
   useGameSettings,
@@ -25,9 +26,11 @@ import {
 } from "@/lib/classic-feedback-colors";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
+import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
 
 export function DigivolutionPathGame() {
   const { settings, updateSession } = useGameSettings();
+  const { triggerSpriteRain } = useSpriteRain();
   const { answer, evolvesFrom, evolvesTo, digivolutionGuesses } =
     useGameSession("digivolutionpath");
   const listboxId = useId();
@@ -78,24 +81,25 @@ export function DigivolutionPathGame() {
         return;
       }
       setError(null);
+      const result = evaluateDigivolutionGuess(
+        digimon,
+        answer,
+        evolvesFrom,
+        evolvesTo,
+      );
+      if (result.correct) {
+        triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
+      }
       updateSession("digivolutionpath", (session) => ({
         ...session,
-        digivolutionGuesses: [
-          evaluateDigivolutionGuess(
-            digimon,
-            session.answer,
-            session.evolvesFrom,
-            session.evolvesTo,
-          ),
-          ...session.digivolutionGuesses,
-        ],
+        digivolutionGuesses: [result, ...session.digivolutionGuesses],
       }));
       setQuery("");
       setOpen(false);
       setHighlightIndex(-1);
       inputRef.current?.focus();
     },
-    [query, won, guessedIds, updateSession],
+    [query, won, guessedIds, updateSession, answer, evolvesFrom, evolvesTo, triggerSpriteRain],
   );
 
   const submitFromDropdown = useCallback(
