@@ -368,8 +368,8 @@ export function DigivolutionPathGame() {
             return (
               <li
                 key={`${result.guess.id}-${index}`}
-                className="flex w-full flex-col items-center justify-center gap-2 rounded border px-3 py-3.5"
-                style={rowStyles}
+                className="flex w-full flex-col items-center justify-center gap-2 rounded px-3 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_4px_0_rgba(0,0,0,0.55),0_8px_16px_rgba(0,0,0,0.28)]"
+                style={{ backgroundColor: rowStyles.backgroundColor }}
               >
                 <span className="relative flex h-14 w-14 shrink-0 overflow-hidden rounded-md sm:h-[3.75rem] sm:w-[3.75rem]">
                   <DigimonPortrait
