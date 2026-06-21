@@ -377,7 +377,7 @@ export function DigivolutionPathGame() {
                 className="flex w-full flex-col items-center justify-center gap-2 rounded border px-3 py-3.5"
                 style={rowStyles}
               >
-                <span className="relative flex h-14 w-14 shrink-0 overflow-hidden rounded-md bg-black/20 sm:h-[3.75rem] sm:w-[3.75rem]">
+                <span className="relative flex h-14 w-14 shrink-0 overflow-hidden rounded-md sm:h-[3.75rem] sm:w-[3.75rem]">
                   <DigimonPortrait
                     src={result.guess.image}
                     sizes="60px"

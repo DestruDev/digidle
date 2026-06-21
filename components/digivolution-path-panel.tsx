@@ -39,11 +39,13 @@ function resolvePathNodes(names: string[]): PathNode[] {
 }
 
 const NODE_SIZE =
-  "relative h-[3.75rem] w-[3.75rem] shrink-0 overflow-hidden rounded-md border-2 sm:h-[4.25rem] sm:w-[4.25rem]";
+  "relative h-[3.75rem] w-[3.75rem] shrink-0 overflow-hidden rounded-md sm:h-[4.25rem] sm:w-[4.25rem]";
 
 const CONNECTOR_STROKE = "#FFD700";
 const CONNECTOR_STROKE_WIDTH = 2;
 const NODE_IMAGE_LAYER = "relative z-10";
+const NODE_IMAGE_DROP_SHADOW =
+  "[filter:drop-shadow(0_2px_8px_rgba(255,200,0,0.4))]";
 const NODE_NAME_BUBBLE =
   "relative z-20 max-w-[5.5rem] rounded-full border border-white/15 bg-[#232323] px-2 py-0.5 text-center text-[8px] font-bold leading-tight text-white/90 shadow-[0_1px_0_rgba(0,0,0,0.35)] sm:max-w-[6rem] sm:text-[9px]";
 const MYSTERY_NAME_BUBBLE =
@@ -70,13 +72,13 @@ function PathDigimonNode({
       <div
         data-path-image
         data-path-tier={tier}
-        className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} border-[#2c72b6]/70 bg-[#1a1a1a] shadow-[0_2px_0_rgba(0,0,0,0.35)]`}
+        className={`${NODE_SIZE} ${NODE_IMAGE_LAYER}`}
       >
         {node.digimon ? (
           <DigimonPortrait
             src={node.digimon.image}
             sizes="68px"
-            className="object-cover object-center"
+            className={`object-cover object-center ${NODE_IMAGE_DROP_SHADOW}`}
           />
         ) : (
           <span
@@ -106,7 +108,7 @@ function MysteryNode({
       <div
         data-path-image
         data-path-tier="mystery"
-        className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} ${
+        className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} border-2 ${
           won
             ? "border-[#3d9c46] bg-[#1a1a1a]"
             : showSilhouette
