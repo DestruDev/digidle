@@ -98,7 +98,7 @@ export function HomeModeCard({
           </div>
 
           <span
-            className="shrink-0 -translate-x-1 pr-0.5 text-4xl font-bold leading-none text-[#ffcb05] transition-colors duration-200 group-hover:text-[#ffb347] sm:text-5xl"
+            className="shrink-0 -translate-x-1 pr-0.5 text-4xl font-bold leading-none text-[#ffcb05] transition-[transform,color] duration-200 group-hover:scale-125 group-hover:text-[#ffb347] sm:text-5xl"
             aria-hidden
           >
             ›

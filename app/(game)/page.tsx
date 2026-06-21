@@ -18,7 +18,7 @@ export default function Home() {
           title="Classic"
           subtitle="Get clues on every try"
           icon={
-            <span className="text-3xl font-bold text-white sm:text-4xl">
+            <span className="text-6xl font-bold leading-none text-white sm:text-7xl">
               ?
             </span>
           }
@@ -32,10 +32,10 @@ export default function Home() {
             <Image
               src={DNA_TAB_ICON_SRC}
               alt=""
-              width={48}
-              height={48}
+              width={68}
+              height={68}
               aria-hidden
-              className="h-10 w-10 object-contain brightness-0 invert sm:h-11 sm:w-11"
+              className="h-16 w-16 object-contain brightness-0 invert sm:h-[4.25rem] sm:w-[4.25rem]"
             />
           }
         />
