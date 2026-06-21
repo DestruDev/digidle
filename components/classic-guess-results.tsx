@@ -139,7 +139,7 @@ function FeedbackCell({
   const isImage = variant === "image";
   return (
     <div
-      className={`relative aspect-square min-w-0 overflow-hidden font-bold text-white transition-opacity duration-300 ${
+      className={`relative aspect-square min-w-0 overflow-hidden border border-white font-bold text-white transition-opacity duration-300 ${
         isImage
           ? ""
           : "flex min-w-0 items-center justify-center p-0.5 text-center"

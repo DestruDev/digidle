@@ -211,6 +211,7 @@ export function ClassicGame() {
 
       <ClassicCluePanel answer={answer} guessCount={guesses.length} />
 
+      {!won ? (
       <div ref={containerRef} className="relative w-full max-w-sm">
         <form
           className="flex items-stretch gap-2"
@@ -228,15 +229,14 @@ export function ClassicGame() {
             name="guess"
             type="text"
             value={query}
-            disabled={won}
             onChange={(e) => {
               setQuery(e.target.value);
               setOpen(true);
               setError(null);
             }}
-            onFocus={() => !won && setOpen(true)}
+            onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            placeholder={won ? "You got it!" : "Guess a Digimon..."}
+            placeholder="Guess a Digimon..."
             autoComplete="off"
             spellCheck={false}
             role="combobox"
@@ -252,7 +252,6 @@ export function ClassicGame() {
           />
           <button
             type="submit"
-            disabled={won}
             aria-label="Submit guess"
             className="inline-flex shrink-0 items-center justify-center rounded border-2 border-[#c9a86a]/80 bg-[#ffcb05] px-3 py-2.5 shadow-[0_3px_0_#b8960a] transition hover:brightness-105 active:translate-y-px active:shadow-[0_2px_0_#b8960a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb05] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
           >
@@ -269,7 +268,7 @@ export function ClassicGame() {
 
         {error ? (
           <p
-            className="mt-2 text-center text-xs"
+            className="mt-2 text-center text-base font-semibold"
             style={{ color: feedbackColors.miss }}
             role="alert"
           >
@@ -278,11 +277,8 @@ export function ClassicGame() {
         ) : null}
 
         {showIdenticalElementsMessage ? (
-          <p
-            className="mt-2 text-center text-xs font-semibold"
-            style={{ color: feedbackColors.duplicate }}
-          >
-            You found a Digimon with identical elements
+          <p className="mt-2 text-center text-sm font-semibold text-[#ffcb05]">
+            You found a Digimon with identical elements!
           </p>
         ) : null}
 
@@ -332,13 +328,11 @@ export function ClassicGame() {
           </ul>
         ) : null}
       </div>
+      ) : null}
 
       {won ? (
-        <p
-          className="mt-4 text-center text-sm font-bold"
-          style={{ color: feedbackColors.match }}
-        >
-          Correct! Come back tomorrow for a new Digimon.
+        <p className="mt-4 text-center text-base font-bold text-[#ffcb05]">
+          Correct! Come back tomorrow for a new Digimon!
         </p>
       ) : null}
 
