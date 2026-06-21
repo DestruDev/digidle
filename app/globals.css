@@ -22,12 +22,12 @@
 
 @keyframes sprite-rain-fall {
   from {
-    transform: translate3d(0, -40px, 0) rotate(0deg);
+    transform: translate3d(0, -18vh, 0) rotate(0deg);
     opacity: 1;
   }
 
   to {
-    transform: translate3d(var(--sprite-drift, 0px), calc(100vh + 40px), 0)
+    transform: translate3d(var(--sprite-drift, 0px), 118vh, 0)
       rotate(var(--sprite-spin, 360deg));
     opacity: 0.85;
   }

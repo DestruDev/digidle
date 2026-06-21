@@ -13,7 +13,7 @@ export const SPRITE_RAIN_IMAGES = [
   "/images/16x16 sprites/patamon 4.PNG",
 ] as const;
 
-export const CORRECT_GUESS_SPRITE_COUNT = 48;
+export const CORRECT_GUESS_SPRITE_COUNT = 64;
 
 export type FallingSprite = {
   id: string;
@@ -37,8 +37,8 @@ export function createFallingSprites(count: number): FallingSprite[] {
         Math.floor(Math.random() * SPRITE_RAIN_IMAGES.length)
       ],
       left: Math.random() * 100,
-      duration: 2.2 + Math.random() * 2.3,
-      delay: Math.random() * 0.7,
+      duration: 2 + Math.random() * 3,
+      delay: Math.random() * 0.4,
       drift: (Math.random() - 0.5) * 140,
       size: 18 + Math.random() * 14,
       spin: (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360),
