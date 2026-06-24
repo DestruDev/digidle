@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DigimonPortrait } from "@/components/digimon-portrait";
 import { useGameSettings } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
@@ -161,15 +161,22 @@ function ClassicGuessRow({
   answer,
   animateReveal,
   colorBlindMode,
+  onRevealComplete,
 }: {
   result: GuessResult;
   answer: Digimon;
   animateReveal: boolean;
   colorBlindMode: boolean;
+  onRevealComplete?: () => void;
 }) {
   const [revealedColumns, setRevealedColumns] = useState(
     animateReveal ? INSTANT_REVEAL_COLUMNS : TOTAL_COLUMNS,
   );
+  const revealCompleteFiredRef = useRef(false);
+
+  useEffect(() => {
+    revealCompleteFiredRef.current = false;
+  }, [result.guess.id]);
 
   useEffect(() => {
     if (!animateReveal) {
@@ -189,6 +196,19 @@ function ClassicGuessRow({
 
     return () => window.clearTimeout(timeoutId);
   }, [animateReveal, revealedColumns]);
+
+  useEffect(() => {
+    if (
+      !animateReveal ||
+      revealedColumns < TOTAL_COLUMNS ||
+      revealCompleteFiredRef.current
+    ) {
+      return;
+    }
+
+    revealCompleteFiredRef.current = true;
+    onRevealComplete?.();
+  }, [animateReveal, revealedColumns, onRevealComplete]);
 
   const cellColor = (match: boolean, partial = false) =>
     getFeedbackBackgroundColor(
@@ -256,10 +276,12 @@ export function ClassicGuessResults({
   guesses,
   answer,
   revealGuessId = null,
+  onWinRevealComplete,
 }: {
   guesses: GuessResult[];
   answer: Digimon;
   revealGuessId?: number | null;
+  onWinRevealComplete?: () => void;
 }) {
   const { settings } = useGameSettings();
 
@@ -287,6 +309,13 @@ export function ClassicGuessResults({
               index === 0 && result.guess.id === revealGuessId
             }
             colorBlindMode={settings.colorBlindMode}
+            onRevealComplete={
+              index === 0 &&
+              result.guess.id === revealGuessId &&
+              result.correct.name
+                ? onWinRevealComplete
+                : undefined
+            }
           />
         ))}
       </div>

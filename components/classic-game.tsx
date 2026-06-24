@@ -77,9 +77,6 @@ export function ClassicGame() {
       setError(null);
       setRevealGuessId(digimon.id);
       const result = evaluateGuess(digimon, answer);
-      if (result.correct.name) {
-        triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
-      }
       updateSession("classic", (session) => ({
         ...session,
         guesses: [result, ...session.guesses],
@@ -89,8 +86,12 @@ export function ClassicGame() {
       setHighlightIndex(-1);
       inputRef.current?.focus();
     },
-    [query, won, guessedIds, updateSession, answer, triggerSpriteRain],
+    [query, won, guessedIds, updateSession, answer],
   );
+
+  const handleWinRevealComplete = useCallback(() => {
+    triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
+  }, [triggerSpriteRain]);
 
   const submitFromDropdown = useCallback(
     (digimon: Digimon) => {
@@ -340,6 +341,7 @@ export function ClassicGame() {
         guesses={guesses}
         answer={answer}
         revealGuessId={revealGuessId}
+        onWinRevealComplete={handleWinRevealComplete}
       />
     </div>
   );
