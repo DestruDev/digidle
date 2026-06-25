@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fredoka, Geist, Geist_Mono } from "next/font/google";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -18,14 +19,40 @@ const fredoka = Fredoka({
   weight: ["600", "700"],
 });
 
+const siteDescription =
+  "A daily Digimon guessing game. Guess the Digimon in Classic or Digivolution Path mode.";
+
+const ogImagePath = "/images/other/DIGIGUESSER LOGO PRIME 2.png";
+
+const faviconPath = "/images/other/demidevimondot%2048x48.PNG";
+const appleIconPath = "/images/other/demidevimondot%20180x180.PNG";
+
 export const metadata: Metadata = {
+  metadataBase: getSiteUrl(),
   title: "Digiguessr",
-  description:
-    "A daily Digimon guessing game. Guess the Digimon in Classic or Digivolution Path mode.",
+  description: siteDescription,
+  openGraph: {
+    title: "Digiguessr",
+    description: siteDescription,
+    type: "website",
+    siteName: "Digiguessr",
+    images: [
+      {
+        url: ogImagePath,
+        alt: "Digiguessr",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digiguessr",
+    description: siteDescription,
+    images: [ogImagePath],
+  },
   icons: {
-    icon: "/images/other/demidevimondot.PNG",
-    shortcut: "/images/other/demidevimondot.PNG",
-    apple: "/images/other/demidevimondot.PNG",
+    icon: faviconPath,
+    shortcut: faviconPath,
+    apple: appleIconPath,
   },
 };
 
