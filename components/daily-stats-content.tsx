@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   useGameSettings,
   useTranslations,
@@ -19,9 +19,22 @@ import { getModeLabel } from "@/lib/i18n";
 
 const POLL_MS = 15_000;
 
-function formatAverage(average: number | null): string {
-  if (average === null) return "—";
+function formatAverage(
+  average: number | null | undefined,
+  loading: boolean,
+): string {
+  if (loading) return "...";
+  if (average === null || average === undefined) return "—";
   return Number.isInteger(average) ? String(average) : average.toFixed(1);
+}
+
+function formatLoadedStat(
+  value: number | null | undefined,
+  loading: boolean,
+): string | number {
+  if (loading) return "...";
+  if (value === null || value === undefined) return "—";
+  return value;
 }
 
 function StatRow({
@@ -44,10 +57,12 @@ function ModeStatsBlock({
   stats,
   modeLabel,
   labels,
+  isStatsLoading,
 }: {
   mode: GameMode;
   stats: PublicClassicStats | null;
   modeLabel: string;
+  isStatsLoading: boolean;
   labels: {
     players: string;
     attempts: string;
@@ -62,9 +77,18 @@ function ModeStatsBlock({
       <p className="mb-1 border-b border-white/15 py-2 text-center text-xs font-bold uppercase tracking-wide text-white">
         {modeLabel}
       </p>
-      <StatRow label={labels.players} value={stats?.players ?? "—"} />
-      <StatRow label={labels.attempts} value={stats?.attempts ?? "—"} />
-      <StatRow label={labels.averageGuesses} value={formatAverage(stats?.averageAttempts ?? null)} />
+      <StatRow
+        label={labels.players}
+        value={formatLoadedStat(stats?.players, isStatsLoading)}
+      />
+      <StatRow
+        label={labels.attempts}
+        value={formatLoadedStat(stats?.attempts, isStatsLoading)}
+      />
+      <StatRow
+        label={labels.averageGuesses}
+        value={formatAverage(stats?.averageAttempts, isStatsLoading)}
+      />
       <StatRow label={labels.yesterdaysDigimon} value={yesterdayAnswer.name} />
     </div>
   );
@@ -77,8 +101,11 @@ type DailyStatsContentProps = {
 export function DailyStatsContent({ mode }: DailyStatsContentProps) {
   const { settings } = useGameSettings();
   const t = useTranslations();
-  const modes: GameMode[] =
-    mode === null ? ["classic", "digivolutionpath"] : [mode];
+  const modes = useMemo(
+    (): GameMode[] =>
+      mode === null ? ["classic", "digivolutionpath"] : [mode],
+    [mode],
+  );
   const statLabels = {
     players: t.stats.players,
     attempts: t.stats.attempts,
@@ -88,8 +115,14 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
   const [statsByMode, setStatsByMode] = useState<
     Partial<Record<GameMode, PublicClassicStats>>
   >({});
+  const [loadedModes, setLoadedModes] = useState<Set<GameMode>>(() => new Set());
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
   const [remainingMs, setRemainingMs] = useState(() => getMsUntilNextDailyDay());
+
+  useEffect(() => {
+    setLoadedModes(new Set());
+    setStatsByMode({});
+  }, [mode]);
 
   const loadStats = useCallback(async () => {
     const entries = await Promise.all(
@@ -105,11 +138,12 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
         ),
       ),
     );
+    setLoadedModes(new Set(modes));
     const unavailable = entries.find(
       ([, stats]) => stats?.storage === "unavailable",
     )?.[1];
     setStorageWarning(unavailable?.storageMessage ?? null);
-  }, [mode]);
+  }, [modes]);
 
   useEffect(() => {
     loadStats();
@@ -140,6 +174,7 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
           key={m}
           mode={m}
           stats={statsByMode[m] ?? null}
+          isStatsLoading={!loadedModes.has(m)}
           modeLabel={getModeLabel(settings.language, m)}
           labels={statLabels}
         />
