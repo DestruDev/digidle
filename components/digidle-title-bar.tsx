@@ -3,7 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { createPortal } from "react-dom";
 import { GameInfoContent } from "@/components/game-info-content";
 import { GameModal } from "@/components/game-modal";
 import { useGameSettings } from "@/components/game-settings-provider";
@@ -80,20 +88,58 @@ function LanguageSelect() {
   const [language, setLanguage] = useState<(typeof LANGUAGES)[number]["value"]>(
     "en",
   );
+  const [dropdownRect, setDropdownRect] = useState<{
+    top: number;
+    left: number;
+    width: number;
+  } | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const dropdownRef = useRef<HTMLUListElement>(null);
   const listboxId = useId();
   const selected = LANGUAGES.find((l) => l.value === language) ?? LANGUAGES[0];
+
+  const updateDropdownRect = useCallback(() => {
+    const anchor = containerRef.current;
+    if (!anchor) return;
+
+    const rect = anchor.getBoundingClientRect();
+    setDropdownRect({
+      top: rect.bottom + 4,
+      left: rect.left,
+      width: rect.width,
+    });
+  }, []);
+
+  useEffect(() => {
+    if (!open) {
+      setDropdownRect(null);
+      return;
+    }
+
+    updateDropdownRect();
+
+    window.addEventListener("resize", updateDropdownRect);
+    window.addEventListener("scroll", updateDropdownRect, true);
+
+    return () => {
+      window.removeEventListener("resize", updateDropdownRect);
+      window.removeEventListener("scroll", updateDropdownRect, true);
+    };
+  }, [open, updateDropdownRect]);
 
   useEffect(() => {
     if (!open) return;
 
     const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
       if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
+        containerRef.current?.contains(target) ||
+        dropdownRef.current?.contains(target)
       ) {
-        setOpen(false);
+        return;
       }
+
+      setOpen(false);
     };
 
     document.addEventListener("pointerdown", onPointerDown);
@@ -101,54 +147,67 @@ function LanguageSelect() {
   }, [open]);
 
   return (
-    <div ref={containerRef} className="relative">
-      <button
-        id="language-select"
-        type="button"
-        role="combobox"
-        aria-expanded={open}
-        aria-controls={open ? listboxId : undefined}
-        onClick={() => setOpen((isOpen) => !isOpen)}
-        className="flex w-full items-center gap-2 rounded border-2 border-white/30 bg-white py-2.5 pl-3 pr-10 text-left text-base text-black outline-none focus-visible:ring-2 focus-visible:ring-[#6fb04a]"
-      >
-        <LanguageOptionRow label={selected.label} flagSrc={selected.flagSrc} />
-      </button>
-      <span
-        className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-black/50 transition-transform ${
-          open ? "rotate-180" : ""
-        }`}
-        aria-hidden
-      >
-        ▼
-      </span>
-
-      {open ? (
-        <ul
-          id={listboxId}
-          role="listbox"
-          className="absolute top-full z-10 mt-1 w-full overflow-hidden rounded border-2 border-white/30 bg-white py-1 shadow-lg"
+    <>
+      <div ref={containerRef} className="relative">
+        <button
+          id="language-select"
+          type="button"
+          role="combobox"
+          aria-expanded={open}
+          aria-controls={open ? listboxId : undefined}
+          onClick={() => setOpen((isOpen) => !isOpen)}
+          className="flex w-full items-center gap-2 rounded border-2 border-white/30 bg-white py-2.5 pl-3 pr-10 text-left text-base text-black outline-none focus-visible:ring-2 focus-visible:ring-[#6fb04a]"
         >
-          {LANGUAGES.map((lang) => (
-            <li key={lang.value} role="presentation">
-              <button
-                type="button"
-                role="option"
-                aria-selected={language === lang.value}
-                onClick={() => {
-                  setLanguage(lang.value);
-                  setOpen(false);
-                }}
-                className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-base text-black transition hover:bg-black/5 ${
-                  language === lang.value ? "bg-black/5" : ""
-                }`}
-              >
-                <LanguageOptionRow label={lang.label} flagSrc={lang.flagSrc} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
+          <LanguageOptionRow label={selected.label} flagSrc={selected.flagSrc} />
+        </button>
+        <span
+          className={`pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-black/50 transition-transform ${
+            open ? "rotate-180" : ""
+          }`}
+          aria-hidden
+        >
+          ▼
+        </span>
+      </div>
+
+      {open && dropdownRect && typeof document !== "undefined"
+        ? createPortal(
+            <ul
+              ref={dropdownRef}
+              id={listboxId}
+              role="listbox"
+              style={{
+                position: "fixed",
+                top: dropdownRect.top,
+                left: dropdownRect.left,
+                width: dropdownRect.width,
+              }}
+              className="z-[60] overflow-hidden rounded border-2 border-white/30 bg-white py-1 shadow-lg"
+            >
+              {LANGUAGES.map((lang) => (
+                <li key={lang.value} role="presentation">
+                  <button
+                    type="button"
+                    role="option"
+                    aria-selected={language === lang.value}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      setLanguage(lang.value);
+                      setOpen(false);
+                    }}
+                    className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-base text-black transition hover:bg-black/5 ${
+                      language === lang.value ? "bg-black/5" : ""
+                    }`}
+                  >
+                    <LanguageOptionRow label={lang.label} flagSrc={lang.flagSrc} />
+                  </button>
+                </li>
+              ))}
+            </ul>,
+            document.body,
+          )
+        : null}
+    </>
   );
 }
 
