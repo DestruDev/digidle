@@ -21,12 +21,16 @@
 } */
 
 @keyframes sprite-rain-fall {
-  from {
-    transform: translate3d(0, -18vh, 0) rotate(0deg);
+  0% {
+    transform: translate3d(0, -22vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+
+  6% {
     opacity: 1;
   }
 
-  to {
+  100% {
     transform: translate3d(var(--sprite-drift, 0px), 118vh, 0)
       rotate(var(--sprite-spin, 360deg));
     opacity: 0.85;
@@ -38,7 +42,8 @@
   top: 0;
   z-index: 40;
   pointer-events: none;
-  animation: sprite-rain-fall linear forwards;
+  opacity: 0;
+  animation: sprite-rain-fall linear both;
   image-rendering: pixelated;
 }
 

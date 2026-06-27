@@ -15,12 +15,14 @@ export const SPRITE_RAIN_IMAGES = [
 
 export const CORRECT_GUESS_SPRITE_COUNT = 64;
 
+/** Spread sprite spawns over this window so they trickle in like rain. */
+export const SPRITE_RAIN_SPAWN_WINDOW_S = 3.5;
+
 export type FallingSprite = {
   id: string;
   src: string;
   left: number;
   duration: number;
-  delay: number;
   drift: number;
   size: number;
   spin: number;
@@ -28,20 +30,17 @@ export type FallingSprite = {
 
 let spriteRainId = 0;
 
-export function createFallingSprites(count: number): FallingSprite[] {
-  return Array.from({ length: count }, () => {
-    spriteRainId += 1;
-    return {
-      id: `sprite-rain-${spriteRainId}`,
-      src: SPRITE_RAIN_IMAGES[
-        Math.floor(Math.random() * SPRITE_RAIN_IMAGES.length)
-      ],
-      left: Math.random() * 100,
-      duration: 2 + Math.random() * 3,
-      delay: Math.random() * 0.4,
-      drift: (Math.random() - 0.5) * 140,
-      size: 18 + Math.random() * 14,
-      spin: (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360),
-    };
-  });
+export function createFallingSprite(): FallingSprite {
+  spriteRainId += 1;
+  return {
+    id: `sprite-rain-${spriteRainId}`,
+    src: SPRITE_RAIN_IMAGES[
+      Math.floor(Math.random() * SPRITE_RAIN_IMAGES.length)
+    ],
+    left: Math.random() * 100,
+    duration: 2.5 + Math.random() * 2.5,
+    drift: (Math.random() - 0.5) * 120,
+    size: 18 + Math.random() * 14,
+    spin: (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 360),
+  };
 }

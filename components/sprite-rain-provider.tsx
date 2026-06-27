@@ -11,7 +11,8 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import {
-  createFallingSprites,
+  createFallingSprite,
+  SPRITE_RAIN_SPAWN_WINDOW_S,
   type FallingSprite,
 } from "@/lib/sprite-rain";
 
@@ -42,7 +43,6 @@ function SpriteRainOverlay({ sprites }: { sprites: FallingSprite[] }) {
               width: `${sprite.size}px`,
               height: `${sprite.size}px`,
               animationDuration: `${sprite.duration}s`,
-              animationDelay: `${sprite.delay}s`,
               "--sprite-drift": `${sprite.drift}px`,
               "--sprite-spin": `${sprite.spin}deg`,
             } as CSSProperties
@@ -60,17 +60,20 @@ export function SpriteRainProvider({ children }: { children: ReactNode }) {
   const triggerSpriteRain = useCallback((count: number) => {
     if (count <= 0) return;
 
-    const nextSprites = createFallingSprites(count);
-    setSprites((current) => [...current, ...nextSprites]);
+    for (let i = 0; i < count; i += 1) {
+      const spawnDelayMs = Math.random() * SPRITE_RAIN_SPAWN_WINDOW_S * 1000;
 
-    const maxLifetimeMs =
-      Math.max(...nextSprites.map((s) => (s.duration + s.delay) * 1000)) + 200;
+      window.setTimeout(() => {
+        const sprite = createFallingSprite();
+        setSprites((current) => [...current, sprite]);
 
-    window.setTimeout(() => {
-      setSprites((current) =>
-        current.filter((sprite) => !nextSprites.some((next) => next.id === sprite.id)),
-      );
-    }, maxLifetimeMs);
+        window.setTimeout(() => {
+          setSprites((current) =>
+            current.filter((entry) => entry.id !== sprite.id),
+          );
+        }, sprite.duration * 1000 + 200);
+      }, spawnDelayMs);
+    }
   }, []);
 
   const value = useMemo(
