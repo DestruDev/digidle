@@ -1,19 +1,18 @@
+"use client";
+
+import { useTranslations } from "@/components/game-settings-provider";
+
 export function GameInfoContent() {
+  const t = useTranslations();
+
   return (
     <div className="space-y-4">
-      <p>
-        A new Digimon puzzle arrives each day—track down the answer in as few
-        guesses as you can.
+      <p>{t.aboutModal.intro}</p>
+      <p className="text-white/70">
+        <span className="font-bold text-white">Digiguessr</span> {t.aboutModal.disclaimer}
       </p>
       <p className="text-white/70">
-        <span className="font-bold text-white">Digiguessr</span> is a fan-made
-        guessing game with no official ties to Bandai, Bandai Namco, or Toei
-        Animation. Digimon names, characters, and artwork are trademarks and/or
-        copyrights of their respective owners. None of those companies endorse
-        or sponsor this site.
-      </p>
-      <p className="text-white/70">
-        Site background:{" "}
+        {t.aboutModal.backgroundCredit}{" "}
         <a
           href="https://wall.alphacoders.com/big.php?i=487460"
           target="_blank"
@@ -25,7 +24,7 @@ export function GameInfoContent() {
         by jhim.
       </p>
       <p className="text-white/70">
-        Game data sourced from the{" "}
+        {t.aboutModal.dataCredit}{" "}
         <a
           href="https://www.grindosaur.com/en/games/digimon-story-time-stranger"
           target="_blank"
@@ -37,7 +36,8 @@ export function GameInfoContent() {
         .
       </p>
       <p className="text-white/70">
-        Made by <span className="font-bold text-white">Destru</span>.
+        {t.aboutModal.madeBy}{" "}
+        <span className="font-bold text-white">Destru</span>.
       </p>
     </div>
   );

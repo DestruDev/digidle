@@ -1,6 +1,7 @@
 "use client";
 
 import { ClueButtonIcon } from "@/components/clue-button-icon";
+import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
 import {
   DIGIVOLUTION_PATH_CLUES,
   getDigivolutionPathFirstLetter,
@@ -8,6 +9,7 @@ import {
   triesUntilDigivolutionPathClueUnlock,
   type DigivolutionPathClueId,
 } from "@/lib/digivolution-path-clues";
+import { getClueLabel } from "@/lib/i18n";
 import type { Digimon } from "@/lib/digimon";
 
 type DigivolutionPathCluePanelProps = {
@@ -27,6 +29,8 @@ export function DigivolutionPathCluePanel({
   firstLetterActive,
   onFirstLetterToggle,
 }: DigivolutionPathCluePanelProps) {
+  const { settings } = useGameSettings();
+  const t = useTranslations();
   const showFirstLetter =
     firstLetterActive &&
     isDigivolutionPathClueUnlocked(
@@ -44,7 +48,7 @@ export function DigivolutionPathCluePanel({
   }
 
   return (
-    <div className="mt-3 border-t border-white/10 pt-3" aria-label="Bonus clues">
+    <div className="mt-3 border-t border-white/10 pt-3" aria-label={t.game.bonusClues}>
       <ul className="grid grid-cols-2 gap-2 sm:gap-3">
         {DIGIVOLUTION_PATH_CLUES.map((clue) => {
           const unlocked = isDigivolutionPathClueUnlocked(
@@ -91,16 +95,16 @@ export function DigivolutionPathCluePanel({
                     unlocked ? "text-white/90" : "text-white/55"
                   }`}
                 >
-                  {clue.label}
+                  {getClueLabel(settings.language, clue.id)}
                 </span>
                 <span className="mt-0.5 text-[9px] text-white/45 sm:text-[10px]">
                   {unlocked
                     ? active
-                      ? "Tap to hide"
-                      : "Tap to view"
+                      ? t.game.tapToHide
+                      : t.game.tapToView
                     : remaining === 1
-                      ? "In 1 try"
-                      : `In ${remaining} tries`}
+                      ? t.game.inOneTry
+                      : t.game.inNTries(remaining)}
                 </span>
               </button>
             </li>
@@ -111,10 +115,7 @@ export function DigivolutionPathCluePanel({
       {showFirstLetter ? (
         <div className="mt-4 border-t border-white/15 pt-3">
           <p className="text-center text-[10px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-xs">
-            {
-              DIGIVOLUTION_PATH_CLUES.find((c) => c.id === "first-letter")!
-                .label
-            }
+            {getClueLabel(settings.language, "first-letter")}
           </p>
           <p className="mt-2 text-center text-2xl font-bold text-white sm:text-3xl">
             {getDigivolutionPathFirstLetter(answer)}

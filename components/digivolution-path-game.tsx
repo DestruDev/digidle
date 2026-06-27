@@ -11,6 +11,7 @@ import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
   useGameSettings,
+  useTranslations,
 } from "@/components/game-settings-provider";
 import { findDigimonByName } from "@/lib/classic-game";
 import {
@@ -30,6 +31,7 @@ import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
 
 export function DigivolutionPathGame() {
   const { settings, updateSession } = useGameSettings();
+  const t = useTranslations();
   const { triggerSpriteRain } = useSpriteRain();
   const { answer, evolvesFrom, evolvesTo, digivolutionGuesses } =
     useGameSession("digivolutionpath");
@@ -68,16 +70,16 @@ export function DigivolutionPathGame() {
 
       const trimmed = (name ?? query).trim();
       if (!trimmed) {
-        setError("Pick a Digimon name.");
+        setError(t.game.errorPickName);
         return;
       }
       const digimon = findDigimonByName(trimmed);
       if (!digimon) {
-        setError("Pick a Digimon from the list.");
+        setError(t.game.errorPickFromList);
         return;
       }
       if (guessedIds.has(digimon.id)) {
-        setError("Already guessed.");
+        setError(t.game.errorAlreadyGuessed);
         return;
       }
       setError(null);
@@ -99,7 +101,7 @@ export function DigivolutionPathGame() {
       setHighlightIndex(-1);
       inputRef.current?.focus();
     },
-    [query, won, guessedIds, updateSession, answer, evolvesFrom, evolvesTo, triggerSpriteRain],
+    [query, won, guessedIds, updateSession, answer, evolvesFrom, evolvesTo, triggerSpriteRain, t],
   );
 
   const submitFromDropdown = useCallback(
@@ -199,10 +201,10 @@ export function DigivolutionPathGame() {
           {settings.showGuessTarget ? (
             <div
               className="rounded border border-[#c9a86a]/80 bg-[#2b2b2b]/95 px-3 py-1.5 text-right text-[10px] font-bold text-[#ffcb05] shadow-lg backdrop-blur-sm sm:text-xs"
-              title="Current guess target (dev)"
+              title={t.game.targetDevTitle}
             >
               <span className="block text-[9px] font-normal uppercase tracking-wide text-white/60">
-                Target
+                {t.game.target}
               </span>
               {answer.name}
             </div>
@@ -216,7 +218,7 @@ export function DigivolutionPathGame() {
                   onClick={newRandomPuzzle}
                   className="rounded border border-foreground/25 bg-[#2b2b2b]/95 px-3 py-1.5 text-[10px] font-bold text-white shadow-lg backdrop-blur-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-xs"
                 >
-                  New random
+                  {t.game.newRandom}
                 </button>
               ) : null}
               <DevSetTargetButton mode="digivolutionpath" />
@@ -243,7 +245,7 @@ export function DigivolutionPathGame() {
           }}
         >
           <label htmlFor="digivolution-guess" className="sr-only">
-            Guess a Digimon on the path
+            {t.game.guessPathLabel}
           </label>
           <input
             ref={inputRef}
@@ -258,7 +260,7 @@ export function DigivolutionPathGame() {
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
-            placeholder="Guess a Digimon..."
+            placeholder={t.game.guessPlaceholder}
             autoComplete="off"
             spellCheck={false}
             role="combobox"
@@ -274,7 +276,7 @@ export function DigivolutionPathGame() {
           />
           <button
             type="submit"
-            aria-label="Submit guess"
+            aria-label={t.game.submitGuess}
             className="inline-flex shrink-0 items-center justify-center rounded border-2 border-[#c9a86a]/80 bg-[#ffcb05] px-3 py-2.5 shadow-[0_3px_0_#b8960a] transition hover:brightness-105 active:translate-y-px active:shadow-[0_2px_0_#b8960a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ffcb05] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60"
           >
             <Image
@@ -300,7 +302,7 @@ export function DigivolutionPathGame() {
 
         {showIdenticalParametersMessage ? (
           <p className="mt-2 text-center text-sm font-semibold text-[#ffcb05]">
-            You guessed a Digimon with the exact parameters!
+            {t.game.identicalParameters}
           </p>
         ) : null}
 
@@ -344,7 +346,7 @@ export function DigivolutionPathGame() {
                 className="px-3 py-2 text-sm text-white/60"
                 role="presentation"
               >
-                No matches
+                {t.common.noMatches}
               </li>
             )}
           </ul>
@@ -354,7 +356,7 @@ export function DigivolutionPathGame() {
 
       {won ? (
         <p className="mt-4 text-center text-base font-bold text-[#ffcb05]">
-          Correct! Come back tomorrow for a new Digimon!
+          {t.game.winMessage}
         </p>
       ) : null}
 

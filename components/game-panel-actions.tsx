@@ -5,6 +5,7 @@ import { useState } from "react";
 import { DailyStatsContent } from "@/components/daily-stats-content";
 import { GameModal } from "@/components/game-modal";
 import { HowToPlayContent } from "@/components/how-to-play-content";
+import { useTranslations } from "@/components/game-settings-provider";
 import type { GameMode } from "@/lib/game-session";
 
 const HOW_TO_PLAY_ICON_SRC = "/images/other/book icon.png";
@@ -21,6 +22,7 @@ type GamePanelActionsProps = {
 };
 
 export function GamePanelActions({ mode }: GamePanelActionsProps) {
+  const t = useTranslations();
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
 
@@ -29,7 +31,7 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
       <div className="mb-4 flex w-full flex-wrap items-center justify-center gap-2 rounded border border-[#c9a86a]/80 bg-[#232323] px-3 py-2 text-center text-[10px] text-white sm:gap-3 sm:text-xs">
         <div className="group relative">
           <span aria-hidden className={panelIconHoverLabelClass}>
-            How to Play
+            {t.panel.howToPlay}
           </span>
           <button
             type="button"
@@ -37,7 +39,7 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
             className={panelIconButtonClass}
             aria-haspopup="dialog"
             aria-expanded={howToPlayOpen}
-            aria-label="How to play"
+            aria-label={t.panel.howToPlay}
           >
             <Image
               src={HOW_TO_PLAY_ICON_SRC}
@@ -51,7 +53,7 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
         </div>
         <div className="group relative">
           <span aria-hidden className={panelIconHoverLabelClass}>
-            Stats
+            {t.panel.stats}
           </span>
           <button
             type="button"
@@ -59,7 +61,7 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
             className={panelIconButtonClass}
             aria-haspopup="dialog"
             aria-expanded={statsOpen}
-            aria-label="Stats"
+            aria-label={t.panel.stats}
           >
             <Image
               src={STATS_ICON_SRC}
@@ -76,7 +78,7 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
       <GameModal
         open={howToPlayOpen}
         onClose={() => setHowToPlayOpen(false)}
-        title="How to play"
+        title={t.panel.howToPlayTitle}
       >
         <HowToPlayContent variant={mode} />
       </GameModal>
@@ -84,7 +86,7 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
       <GameModal
         open={statsOpen}
         onClose={() => setStatsOpen(false)}
-        title="Stats"
+        title={t.panel.statsTitle}
       >
         <DailyStatsContent mode={mode} />
       </GameModal>

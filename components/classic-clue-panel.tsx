@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ClueButtonIcon } from "@/components/clue-button-icon";
 import { GamePanelActions } from "@/components/game-panel-actions";
+import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
 import {
   CLASSIC_CLUES,
   getClassicClueContent,
@@ -10,6 +11,7 @@ import {
   triesUntilUnlock,
   type ClassicClueId,
 } from "@/lib/classic-clues";
+import { getClueLabel } from "@/lib/i18n";
 import type { Digimon } from "@/lib/digimon";
 
 type ClassicCluePanelProps = {
@@ -18,6 +20,8 @@ type ClassicCluePanelProps = {
 };
 
 export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) {
+  const { settings } = useGameSettings();
+  const t = useTranslations();
   const [activeClueId, setActiveClueId] = useState<ClassicClueId | null>(null);
 
   useEffect(() => {
@@ -37,7 +41,7 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
   return (
     <section
       className="mb-5 w-full rounded border border-[#c9a86a]/80 bg-[#2b2b2b] px-4 py-4 shadow-lg"
-      aria-label="Bonus clues"
+      aria-label={t.game.bonusClues}
     >
       <GamePanelActions mode="classic" />
       <ul className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -84,16 +88,16 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
                     unlocked ? "text-white/90" : "text-white/55"
                   }`}
                 >
-                  {clue.label}
+                  {getClueLabel(settings.language, clue.id)}
                 </span>
                 <span className="mt-0.5 text-[9px] text-white/45 sm:text-[10px]">
                   {unlocked
                     ? isActive
-                      ? "Tap to hide"
-                      : "Tap to view"
+                      ? t.game.tapToHide
+                      : t.game.tapToView
                     : remaining === 1
-                      ? "In 1 try"
-                      : `In ${remaining} tries`}
+                      ? t.game.inOneTry
+                      : t.game.inNTries(remaining)}
                 </span>
               </button>
             </li>
@@ -104,10 +108,10 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
       {displayedClueId ? (
         <div className="mt-4 border-t border-white/15 pt-3">
           <p className="text-[10px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-xs">
-            {CLASSIC_CLUES.find((clue) => clue.id === displayedClueId)?.label}
+            {getClueLabel(settings.language, displayedClueId)}
           </p>
           <p className="mt-2 text-left text-[11px] leading-relaxed text-white/85 sm:text-xs">
-            {getClassicClueContent(answer, displayedClueId)}
+            {getClassicClueContent(answer, displayedClueId, settings.language)}
           </p>
         </div>
       ) : null}

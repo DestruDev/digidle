@@ -1,4 +1,7 @@
 import type { Digimon } from "@/lib/digimon";
+import type { AppLocale } from "@/lib/i18n";
+import { getDigimonRedactedDescription } from "@/lib/digimon-localized";
+import { getMessages } from "@/lib/i18n";
 
 
 
@@ -56,25 +59,23 @@ export function isClassicClueUnlocked(guessCount: number, unlockAt: number): boo
 
 
 
-export function getClassicClueContent(answer: Digimon, clueId: ClassicClueId): string {
+export function getClassicClueContent(
+  answer: Digimon,
+  clueId: ClassicClueId,
+  locale: AppLocale = "en",
+): string {
+  const clues = getMessages(locale).clues;
 
   switch (clueId) {
-
     case "description":
-
-      return (
-        answer.nameRedactedDescription?.trim() ||
-        "No description available."
-      );
+      return getDigimonRedactedDescription(answer, locale);
 
     case "signature-move": {
-
       const skill = answer.specialSkills?.[0];
 
-      if (!skill) return "No signature move listed.";
+      if (!skill) return clues.noSignatureMove;
 
       return skill.name;
-
     }
 
     case "first-letter": {

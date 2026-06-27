@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GAME_MODES, isGameModePath } from "@/lib/game-modes";
+import { useTranslations } from "@/components/game-settings-provider";
 
 const DNA_TAB_ICON_SRC = "/images/other/dna-black-icon.png";
 
@@ -35,13 +36,14 @@ function DigivolutionPathTabIcon({ active }: { active: boolean }) {
   );
 }
 
-const TAB_HOVER_LABELS: Record<(typeof GAME_MODES)[number]["id"], string> = {
-  classic: "Classic",
-  digivolutionpath: "Digi-Path",
-};
+const TAB_HOVER_LABELS = {
+  classic: "classic",
+  digivolutionpath: "digipath",
+} as const;
 
 export function GameModeTabs() {
   const pathname = usePathname();
+  const t = useTranslations();
 
   if (!isGameModePath(pathname)) {
     return null;
@@ -50,7 +52,7 @@ export function GameModeTabs() {
   return (
     <nav
       className="mt-5 w-full sm:mt-6"
-      aria-label="Game mode"
+      aria-label={t.nav.gameMode}
     >
       <div className="mx-auto flex max-w-md items-center justify-center gap-3 px-2 sm:gap-4">
         {GAME_MODES.map((mode) => {
@@ -62,11 +64,13 @@ export function GameModeTabs() {
                 aria-hidden
                 className="pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded border border-[#c9a86a]/60 bg-[#2b2b2b]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 sm:text-xs"
               >
-                {TAB_HOVER_LABELS[mode.id]}
+                {t.tabs[TAB_HOVER_LABELS[mode.id]]}
               </span>
               <Link
                 href={mode.href}
-                aria-label={mode.label}
+                aria-label={
+                  mode.id === "classic" ? t.home.classicTitle : t.home.digipathTitle
+                }
                 aria-current={isActive ? "page" : undefined}
                 className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 bg-[#141414] outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] active:scale-[1.03] sm:h-14 sm:w-14 ${
                   isActive

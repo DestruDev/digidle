@@ -16,6 +16,7 @@ import { isDigivolutionPathSilhouetteUnlocked } from "@/lib/digivolution-path-cl
 import { getDigimonSilhouetteImage } from "@/lib/digimon-silhouette";
 import { DigivolutionPathCluePanel } from "@/components/digivolution-path-clue-panel";
 import { GamePanelActions } from "@/components/game-panel-actions";
+import { useTranslations } from "@/components/game-settings-provider";
 import type { Digimon } from "@/lib/digimon";
 
 type DigivolutionPathPanelProps = {
@@ -191,6 +192,7 @@ export function DigivolutionPathPanel({
   won,
   guessCount,
 }: DigivolutionPathPanelProps) {
+  const t = useTranslations();
   const [silhouetteActive, setSilhouetteActive] = useState(false);
   const [firstLetterActive, setFirstLetterActive] = useState(false);
   const silhouetteUnlocked = isDigivolutionPathSilhouetteUnlocked(guessCount);
@@ -280,7 +282,7 @@ export function DigivolutionPathPanel({
   return (
     <section
       className="mb-6 w-full rounded border border-[#c9a86a]/80 bg-[#2b2b2b] px-4 py-5 shadow-lg"
-      aria-label="Evolution path for today's answer"
+      aria-label={t.game.evolutionPath}
     >
       <GamePanelActions mode="digivolutionpath" />
       <DigivolutionPathCluePanel

@@ -5,7 +5,10 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { createPortal } from "react-dom";
 import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { GameModal } from "@/components/game-modal";
-import { useGameSettings } from "@/components/game-settings-provider";
+import {
+  useGameSettings,
+  useTranslations,
+} from "@/components/game-settings-provider";
 import { findDigimonByName } from "@/lib/classic-game";
 import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
 import { resetClassicStats } from "@/lib/classic-stats-client";
@@ -17,6 +20,7 @@ const devButtonClass =
 
 export function DevSetTargetButton({ mode }: { mode: GameMode }) {
   const { settings, updateSession } = useGameSettings();
+  const t = useTranslations();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [listOpen, setListOpen] = useState(false);
@@ -80,13 +84,13 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
     (name?: string) => {
       const digimon = findDigimonByName(name ?? query);
       if (!digimon) {
-        setError("Pick a Digimon from the list.");
+        setError(t.game.errorPickFromList);
         return;
       }
       setError(null);
       applyTarget(digimon);
     },
-    [query, applyTarget],
+    [query, applyTarget, t],
   );
 
   useEffect(() => {
@@ -189,18 +193,16 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
         onClick={() => setOpen(true)}
         className={devButtonClass}
       >
-        Set target Digimon
+        {t.dev.setTarget}
       </button>
 
       <GameModal
         open={open}
         onClose={closeModal}
-        title="Set guess target"
+        title={t.dev.setTargetTitle}
       >
         <p className="text-white/70">
-          {mode === "classic"
-            ? "Choose which Digimon is the answer for this Classic puzzle. Guesses reset."
-            : "Choose which Digimon is the center of this digivolution tree. Guesses reset."}
+          {mode === "classic" ? t.dev.classicHint : t.dev.digipathHint}
         </p>
 
         <div ref={containerRef} className="relative mt-4">
@@ -212,7 +214,7 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
             }}
           >
             <label htmlFor={`set-target-digimon-${mode}`} className="sr-only">
-              Digimon name
+              {t.dev.digimonNameLabel}
             </label>
             <input
               ref={inputRef}
@@ -226,7 +228,7 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
               }}
               onFocus={() => setListOpen(true)}
               onKeyDown={onKeyDown}
-              placeholder="Type a Digimon name..."
+              placeholder={t.dev.typeDigimonPlaceholder}
               autoComplete="off"
               spellCheck={false}
               role="combobox"
@@ -244,7 +246,7 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
               type="submit"
               className="shrink-0 rounded bg-[#2c72b6] px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_#1a4a7a] transition hover:brightness-110 active:translate-y-px active:shadow-[0_2px_0_#1a4a7a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              Set
+              {t.dev.setButton}
             </button>
           </form>
 
@@ -303,7 +305,7 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
                     className="px-3 py-2 text-sm text-white/60"
                     role="presentation"
                   >
-                    No matches
+                    {t.common.noMatches}
                   </li>
                 )}
               </ul>,

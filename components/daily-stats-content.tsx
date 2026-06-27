@@ -2,6 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import {
+  useGameSettings,
+  useTranslations,
+} from "@/components/game-settings-provider";
+import {
   fetchClassicStats,
   type PublicClassicStats,
 } from "@/lib/classic-stats-client";
@@ -11,7 +15,7 @@ import {
   getYesterdayDailyAnswerForMode,
 } from "@/lib/classic-game";
 import type { GameMode } from "@/lib/game-session";
-import { GAME_MODES } from "@/lib/game-modes";
+import { getModeLabel } from "@/lib/i18n";
 
 const POLL_MS = 15_000;
 
@@ -38,22 +42,30 @@ function StatRow({
 function ModeStatsBlock({
   mode,
   stats,
+  modeLabel,
+  labels,
 }: {
   mode: GameMode;
   stats: PublicClassicStats | null;
+  modeLabel: string;
+  labels: {
+    players: string;
+    attempts: string;
+    averageGuesses: string;
+    yesterdaysDigimon: string;
+  };
 }) {
-  const label = GAME_MODES.find((m) => m.id === mode)?.label ?? mode;
   const yesterdayAnswer = getYesterdayDailyAnswerForMode(mode);
 
   return (
     <div className="rounded border border-white/15 bg-[#1a1a1a]/60 px-4 py-1">
       <p className="mb-1 border-b border-white/15 py-2 text-center text-xs font-bold uppercase tracking-wide text-white">
-        {label}
+        {modeLabel}
       </p>
-      <StatRow label="Players" value={stats?.players ?? "—"} />
-      <StatRow label="Attempts" value={stats?.attempts ?? "—"} />
-      <StatRow label="Average guesses" value={formatAverage(stats?.averageAttempts ?? null)} />
-      <StatRow label="Yesterday's Digimon" value={yesterdayAnswer.name} />
+      <StatRow label={labels.players} value={stats?.players ?? "—"} />
+      <StatRow label={labels.attempts} value={stats?.attempts ?? "—"} />
+      <StatRow label={labels.averageGuesses} value={formatAverage(stats?.averageAttempts ?? null)} />
+      <StatRow label={labels.yesterdaysDigimon} value={yesterdayAnswer.name} />
     </div>
   );
 }
@@ -63,8 +75,16 @@ type DailyStatsContentProps = {
 };
 
 export function DailyStatsContent({ mode }: DailyStatsContentProps) {
+  const { settings } = useGameSettings();
+  const t = useTranslations();
   const modes: GameMode[] =
     mode === null ? ["classic", "digivolutionpath"] : [mode];
+  const statLabels = {
+    players: t.stats.players,
+    attempts: t.stats.attempts,
+    averageGuesses: t.stats.averageGuesses,
+    yesterdaysDigimon: t.stats.yesterdaysDigimon,
+  };
   const [statsByMode, setStatsByMode] = useState<
     Partial<Record<GameMode, PublicClassicStats>>
   >({});
@@ -116,18 +136,22 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
   return (
     <div className="space-y-4" aria-live="polite">
       {modes.map((m) => (
-        <ModeStatsBlock key={m} mode={m} stats={statsByMode[m] ?? null} />
+        <ModeStatsBlock
+          key={m}
+          mode={m}
+          stats={statsByMode[m] ?? null}
+          modeLabel={getModeLabel(settings.language, m)}
+          labels={statLabels}
+        />
       ))}
       <div className="rounded border border-white/15 bg-[#1a1a1a]/60 px-4 py-3 text-center">
-        <p className="text-white/70">Time until next puzzle</p>
+        <p className="text-white/70">{t.stats.timeUntilNext}</p>
         <p className="mt-1 font-bold tabular-nums text-[#ffcb05]">
           {formatCountdown(remainingMs)}
-          <span className="ml-1.5 font-normal text-white/60">(MDT)</span>
+          <span className="ml-1.5 font-normal text-white/60">{t.common.mdt}</span>
         </p>
       </div>
-      <p className="text-center text-white/50">
-        Stats are for today&apos;s daily puzzle in this mode.
-      </p>
+      <p className="text-center text-white/50">{t.stats.dailyNote}</p>
       {storageWarning ? (
         <p className="rounded border border-[#ffcb05]/40 bg-[#ffcb05]/10 px-3 py-2 text-center text-[11px] leading-relaxed text-[#ffcb05] sm:text-xs">
           {storageWarning}

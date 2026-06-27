@@ -26,6 +26,7 @@ import {
   saveGameSettings,
   type GameSettings,
 } from "@/lib/game-settings";
+import { getMessages, type Messages } from "@/lib/i18n";
 
 const GAME_MODES: GameMode[] = ["classic", "digivolutionpath"];
 
@@ -164,6 +165,11 @@ export function useGameSettings() {
     throw new Error("useGameSettings must be used within GameSettingsProvider");
   }
   return ctx;
+}
+
+export function useTranslations(): Messages {
+  const { settings } = useGameSettings();
+  return getMessages(settings.language);
 }
 
 export function useGameSession(mode: GameMode): GameSession {

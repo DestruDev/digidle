@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { DigimonPortrait } from "@/components/digimon-portrait";
-import { useGameSettings } from "@/components/game-settings-provider";
+import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
 import {
   getFeedbackBackgroundColor,
@@ -284,18 +284,19 @@ export function ClassicGuessResults({
   onWinRevealComplete?: () => void;
 }) {
   const { settings } = useGameSettings();
+  const t = useTranslations();
 
   if (guesses.length === 0) return null;
 
   return (
     <div className="mt-8 w-full min-w-0 self-stretch">
       <div className={`grid ${GUESS_GRID_COLS} gap-1`}>
-        <ColumnHeader>Digimon</ColumnHeader>
-        <ColumnHeader>Generation</ColumnHeader>
-        <ColumnHeader>Attribute</ColumnHeader>
-        <ColumnHeader>Type</ColumnHeader>
-        <ColumnHeader>Base Personality</ColumnHeader>
-        <ColumnHeader>Traits</ColumnHeader>
+        <ColumnHeader>{t.columns.digimon}</ColumnHeader>
+        <ColumnHeader>{t.columns.generation}</ColumnHeader>
+        <ColumnHeader>{t.columns.attribute}</ColumnHeader>
+        <ColumnHeader>{t.columns.type}</ColumnHeader>
+        <ColumnHeader>{t.columns.basePersonality}</ColumnHeader>
+        <ColumnHeader>{t.columns.traits}</ColumnHeader>
       </div>
       <hr className="my-1.5 border-foreground/30" />
 

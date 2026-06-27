@@ -21,7 +21,9 @@ export type Digimon = {
   traits?: string[];
   traitsWithoutType?: string[];
   description?: string;
+  descriptionEs?: string;
   nameRedactedDescription?: string;
+  nameRedactedDescriptionEs?: string;
   evolvesFrom?: string[];
   evolvesTo?: string[];
   specialSkills?: DigimonSkill[];

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "@/components/game-settings-provider";
 
 type GameModalProps = {
   open: boolean;
@@ -11,6 +12,7 @@ type GameModalProps = {
 };
 
 export function GameModal({ open, onClose, title, children }: GameModalProps) {
+  const t = useTranslations();
   const dialogId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -53,7 +55,7 @@ export function GameModal({ open, onClose, title, children }: GameModalProps) {
           type="button"
           onClick={close}
           className="absolute -right-2 -top-2 z-10 flex h-8 w-8 items-center justify-center bg-[#c0392b] text-lg font-bold leading-none text-white shadow-md outline-none transition hover:bg-[#a93226] focus-visible:ring-2 focus-visible:ring-white"
-          aria-label="Close"
+          aria-label={t.common.close}
         >
           ×
         </button>
