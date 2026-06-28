@@ -2,10 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { useGameSettings } from "@/components/game-settings-provider";
+import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 
 export function GuessTargetDisplay() {
   const pathname = usePathname();
-  const { settings, sessions } = useGameSettings();
+  const { sessions } = useGameSettings();
   const answer =
     pathname === "/classic"
       ? sessions.classic?.answer
@@ -15,7 +16,7 @@ export function GuessTargetDisplay() {
 
   if (
     (pathname !== "/classic" && pathname !== "/digivolutionpath") ||
-    !settings.showGuessTarget ||
+    !DEV_OPTIONS_ENABLED ||
     !answer
   ) {
     return null;

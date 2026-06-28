@@ -22,6 +22,7 @@ import {
 } from "@/lib/classic-game";
 import { getClassicFeedbackColors } from "@/lib/classic-feedback-colors";
 import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
+import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
 
@@ -43,7 +44,7 @@ export function ClassicGame() {
   const won = guesses.some((g) => g.correct.name);
   const showIdenticalElementsMessage =
     !won && guesses.length > 0 && isIdenticalElementsGuess(guesses[0]);
-  const trackStats = shouldTrackDailyStats("classic", answer.id, settings);
+  const trackStats = shouldTrackDailyStats("classic", answer.id);
   const feedbackColors = getClassicFeedbackColors(settings.colorBlindMode);
   const guessedIds = useMemo(
     () => new Set(guesses.map((g) => g.guess.id)),
@@ -119,11 +120,6 @@ export function ClassicGame() {
     });
   }, [updateSession]);
 
-  const showDevTopRight =
-    settings.showGuessTarget ||
-    settings.showRandomButton ||
-    settings.showSetTargetButton;
-
   useEffect(() => {
     setHighlightIndex(-1);
   }, [query]);
@@ -181,34 +177,28 @@ export function ClassicGame() {
 
   return (
     <div className="flex w-full flex-col items-center">
-      {showDevTopRight ? (
+      {DEV_OPTIONS_ENABLED ? (
         <div className="fixed top-3 right-3 z-30 flex max-w-[60vw] flex-col items-end gap-2 sm:top-4 sm:right-4 sm:max-w-none">
-          {settings.showGuessTarget ? (
-            <div
-              className="rounded border border-[#c9a86a]/80 bg-[#2b2b2b]/95 px-3 py-1.5 text-right text-[10px] font-bold text-[#ffcb05] shadow-lg backdrop-blur-sm sm:text-xs"
-              title={t.game.targetDevTitle}
-            >
-              <span className="block text-[9px] font-normal uppercase tracking-wide text-white/60">
-                {t.game.target}
-              </span>
-              {answer.name}
-            </div>
-          ) : null}
+          <div
+            className="rounded border border-[#c9a86a]/80 bg-[#2b2b2b]/95 px-3 py-1.5 text-right text-[10px] font-bold text-[#ffcb05] shadow-lg backdrop-blur-sm sm:text-xs"
+            title={t.game.targetDevTitle}
+          >
+            <span className="block text-[9px] font-normal uppercase tracking-wide text-white/60">
+              {t.game.target}
+            </span>
+            {answer.name}
+          </div>
 
-          {settings.showRandomButton || settings.showSetTargetButton ? (
-            <div className="flex flex-wrap items-center justify-end gap-2">
-              {settings.showRandomButton ? (
-                <button
-                  type="button"
-                  onClick={newRandomPuzzle}
-                  className="rounded border border-foreground/25 bg-[#2b2b2b]/95 px-3 py-1.5 text-[10px] font-bold text-white shadow-lg backdrop-blur-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-xs"
-                >
-                  {t.game.newRandom}
-                </button>
-              ) : null}
-              <DevSetTargetButton mode="classic" />
-            </div>
-          ) : null}
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={newRandomPuzzle}
+              className="rounded border border-foreground/25 bg-[#2b2b2b]/95 px-3 py-1.5 text-[10px] font-bold text-white shadow-lg backdrop-blur-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-xs"
+            >
+              {t.game.newRandom}
+            </button>
+            <DevSetTargetButton mode="classic" />
+          </div>
         </div>
       ) : null}
 

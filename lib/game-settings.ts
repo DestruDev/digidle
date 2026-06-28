@@ -2,17 +2,11 @@ import { defaultAppLocale, type AppLocale } from "@/lib/i18n";
 
 export type GameSettings = {
   language: AppLocale;
-  showGuessTarget: boolean;
-  showRandomButton: boolean;
-  showSetTargetButton: boolean;
   colorBlindMode: boolean;
 };
 
 export const defaultGameSettings: GameSettings = {
   language: defaultAppLocale,
-  showGuessTarget: false,
-  showRandomButton: false,
-  showSetTargetButton: false,
   colorBlindMode: false,
 };
 
@@ -30,9 +24,6 @@ export function loadGameSettings(): GameSettings {
         parsed.language === "es" || parsed.language === "en"
           ? parsed.language
           : defaultGameSettings.language,
-      showGuessTarget: Boolean(parsed.showGuessTarget),
-      showRandomButton: Boolean(parsed.showRandomButton),
-      showSetTargetButton: Boolean(parsed.showSetTargetButton),
       colorBlindMode: Boolean(parsed.colorBlindMode),
     };
   } catch {

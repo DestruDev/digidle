@@ -12,7 +12,6 @@ import {
   type ReactNode,
 } from "react";
 import { createPortal } from "react-dom";
-import { GameInfoContent } from "@/components/game-info-content";
 import { GameModal } from "@/components/game-modal";
 import {
   useGameSettings,
@@ -62,7 +61,6 @@ function CornerIconButton({
   );
 }
 
-const SETTINGS_ICON_SRC = "/images/other/setting-line-icon.png";
 const HOME_LOGO_SRC = "/images/other/DIGIGUESSER LOGO PRIME 2.png";
 const HOME_LOGO_FILTER =
   "drop-shadow(0 0 8px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(180,140,0,0.9))";
@@ -213,36 +211,40 @@ const LOGO_SIZE_HOME =
   "w-[min(100vw-4rem,18rem)] sm:w-[22rem] md:w-[26rem]";
 const LOGO_SIZE_GAME =
   "w-[min(100vw-4rem,14rem)] sm:w-[17.5rem] md:w-[21rem]";
+const SCROLL_TOP_THRESHOLD_PX = 8;
 
 export function DigidleTitleBar() {
   const pathname = usePathname();
   const isGamePage = isGameModePath(pathname);
-  const { settings, setSetting } = useGameSettings();
+  const { settings } = useGameSettings();
   const t = useTranslations();
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
-  const [infoOpen, setInfoOpen] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
   const currentLanguage =
     LANGUAGES.find((l) => l.value === settings.language) ?? LANGUAGES[0];
 
+  useEffect(() => {
+    const updateScrollTop = () => {
+      setIsAtTop(window.scrollY <= SCROLL_TOP_THRESHOLD_PX);
+    };
+
+    updateScrollTop();
+    window.addEventListener("scroll", updateScrollTop, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrollTop);
+  }, []);
+
+  const showLanguageButton = isAtTop || languageOpen;
+
   return (
     <>
-      <div className="fixed top-3 left-3 z-30 flex flex-col items-center gap-1.5 sm:top-4 sm:left-4">
-        <CornerIconButton
-          hoverLabel={t.nav.settings}
-          ariaLabel={t.nav.settings}
-          onClick={() => setSettingsOpen(true)}
-          ariaExpanded={settingsOpen}
-        >
-          <Image
-            src={SETTINGS_ICON_SRC}
-            alt=""
-            width={28}
-            height={28}
-            aria-hidden
-            className="h-7 w-7 object-contain brightness-0 invert sm:h-8 sm:w-8"
-          />
-        </CornerIconButton>
+      <div
+        className={`fixed top-3 left-3 z-30 flex flex-col items-center gap-1.5 transition-opacity duration-200 sm:top-4 sm:left-4 ${
+          showLanguageButton
+            ? "pointer-events-auto opacity-100"
+            : "pointer-events-none opacity-0"
+        }`}
+      >
         <CornerIconButton
           hoverLabel={t.nav.changeLanguage}
           ariaLabel={t.nav.changeLanguage}
@@ -254,15 +256,6 @@ export function DigidleTitleBar() {
             className="h-7 w-7 rounded object-cover sm:h-8 sm:w-8"
             size={28}
           />
-        </CornerIconButton>
-        <CornerIconButton
-          hoverLabel={t.nav.about}
-          ariaLabel={t.nav.aboutGame}
-          onClick={() => setInfoOpen(true)}
-          ariaExpanded={infoOpen}
-          className={`${iconButtonClass} font-serif text-lg font-bold italic`}
-        >
-          i
         </CornerIconButton>
       </div>
 
@@ -302,56 +295,6 @@ export function DigidleTitleBar() {
       </div>
 
       <GameModal
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-        title={t.settingsModal.title}
-      >
-        <div className="space-y-4">
-          <label className="flex items-center justify-between gap-4">
-            <span>{t.settingsModal.showGuessTarget}</span>
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-[#6fb04a]"
-              checked={settings.showGuessTarget}
-              onChange={(e) => setSetting("showGuessTarget", e.target.checked)}
-            />
-          </label>
-          <label className="flex items-center justify-between gap-4">
-            <span>{t.settingsModal.showRandomButton}</span>
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-[#6fb04a]"
-              checked={settings.showRandomButton}
-              onChange={(e) =>
-                setSetting("showRandomButton", e.target.checked)
-              }
-            />
-          </label>
-          <label className="flex items-center justify-between gap-4">
-            <span>{t.settingsModal.showSetTargetButton}</span>
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-[#6fb04a]"
-              checked={settings.showSetTargetButton}
-              onChange={(e) =>
-                setSetting("showSetTargetButton", e.target.checked)
-              }
-            />
-          </label>
-          <label className="flex items-center justify-between gap-4">
-            <span>{t.settingsModal.colorBlindMode}</span>
-            <input
-              type="checkbox"
-              className="h-4 w-4 accent-[#6fb04a]"
-              checked={settings.colorBlindMode}
-              onChange={(e) => setSetting("colorBlindMode", e.target.checked)}
-            />
-          </label>
-          <p className="text-white/70">{t.settingsModal.devNote}</p>
-        </div>
-      </GameModal>
-
-      <GameModal
         open={languageOpen}
         onClose={() => setLanguageOpen(false)}
         title={t.languageModal.title}
@@ -363,14 +306,6 @@ export function DigidleTitleBar() {
           </label>
           <LanguageSelect />
         </div>
-      </GameModal>
-
-      <GameModal
-        open={infoOpen}
-        onClose={() => setInfoOpen(false)}
-        title={t.aboutModal.title}
-      >
-        <GameInfoContent />
       </GameModal>
     </>
   );

@@ -17,6 +17,7 @@ export type Messages = {
     changeLanguage: string;
     about: string;
     aboutGame: string;
+    supportKofi: string;
     backToHome: string;
     gameModes: string;
     gameMode: string;
@@ -38,11 +39,7 @@ export type Messages = {
   };
   settingsModal: {
     title: string;
-    showGuessTarget: string;
-    showRandomButton: string;
-    showSetTargetButton: string;
     colorBlindMode: string;
-    devNote: string;
   };
   aboutModal: {
     title: string;
@@ -166,6 +163,7 @@ const en: Messages = {
     changeLanguage: "Change Language",
     about: "About",
     aboutGame: "About the game",
+    supportKofi: "Support on Ko-fi",
     backToHome: "Digiguessr — back to home",
     gameModes: "Game modes",
     gameMode: "Game mode",
@@ -188,11 +186,7 @@ const en: Messages = {
   },
   settingsModal: {
     title: "Settings",
-    showGuessTarget: "Show guess target",
-    showRandomButton: "Show random Digimon button",
-    showSetTargetButton: "Show set target button",
     colorBlindMode: "Color blind mode",
-    devNote: "Dev options for testing Classic mode. Saved in this browser.",
   },
   aboutModal: {
     title: "About Digiguessr",
@@ -335,6 +329,7 @@ const es: Messages = {
     changeLanguage: "Cambiar idioma",
     about: "Acerca de",
     aboutGame: "Acerca del juego",
+    supportKofi: "Apoyar en Ko-fi",
     backToHome: "Digiguessr — volver al inicio",
     gameModes: "Modos de juego",
     gameMode: "Modo de juego",
@@ -357,12 +352,7 @@ const es: Messages = {
   },
   settingsModal: {
     title: "Ajustes",
-    showGuessTarget: "Mostrar objetivo de adivinanza",
-    showRandomButton: "Mostrar botón de Digimon aleatorio",
-    showSetTargetButton: "Mostrar botón de fijar objetivo",
     colorBlindMode: "Modo daltónico",
-    devNote:
-      "Opciones de desarrollo para probar el modo Clásico. Se guardan en este navegador.",
   },
   aboutModal: {
     title: "Acerca de Digiguessr",

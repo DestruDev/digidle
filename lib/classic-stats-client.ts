@@ -1,5 +1,5 @@
 import { getDailyAnswerForMode, getDailyDayKey } from "@/lib/classic-game";
-import type { GameSettings } from "@/lib/game-settings";
+import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import type { GameMode } from "@/lib/game-session";
 import { getPlayerId } from "@/lib/player-id";
 
@@ -15,12 +15,9 @@ export type PublicClassicStats = {
 export function shouldTrackDailyStats(
   mode: GameMode,
   answerId: number,
-  settings: Pick<GameSettings, "showRandomButton" | "showSetTargetButton">,
 ): boolean {
   return (
-    answerId === getDailyAnswerForMode(mode).id ||
-    settings.showRandomButton ||
-    settings.showSetTargetButton
+    answerId === getDailyAnswerForMode(mode).id || DEV_OPTIONS_ENABLED
   );
 }
 

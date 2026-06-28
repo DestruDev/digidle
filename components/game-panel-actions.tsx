@@ -4,11 +4,13 @@ import Image from "next/image";
 import { useState } from "react";
 import { DailyStatsContent } from "@/components/daily-stats-content";
 import { GameModal } from "@/components/game-modal";
+import { GameSettingsModal } from "@/components/game-settings-modal";
 import { HowToPlayContent } from "@/components/how-to-play-content";
 import { useTranslations } from "@/components/game-settings-provider";
 import type { GameMode } from "@/lib/game-session";
 
 const HOW_TO_PLAY_ICON_SRC = "/images/other/book icon.png";
+const SETTINGS_ICON_SRC = "/images/other/setting-line-icon.png";
 const STATS_ICON_SRC = "/images/other/stats icon.png";
 
 const panelIconButtonClass =
@@ -24,6 +26,7 @@ type GamePanelActionsProps = {
 export function GamePanelActions({ mode }: GamePanelActionsProps) {
   const t = useTranslations();
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
 
   return (
@@ -43,6 +46,28 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
           >
             <Image
               src={HOW_TO_PLAY_ICON_SRC}
+              alt=""
+              width={28}
+              height={28}
+              aria-hidden
+              className="h-7 w-7 object-contain brightness-0 invert"
+            />
+          </button>
+        </div>
+        <div className="group relative">
+          <span aria-hidden className={panelIconHoverLabelClass}>
+            {t.nav.settings}
+          </span>
+          <button
+            type="button"
+            onClick={() => setSettingsOpen(true)}
+            className={panelIconButtonClass}
+            aria-haspopup="dialog"
+            aria-expanded={settingsOpen}
+            aria-label={t.nav.settings}
+          >
+            <Image
+              src={SETTINGS_ICON_SRC}
               alt=""
               width={28}
               height={28}
@@ -82,6 +107,11 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
       >
         <HowToPlayContent variant={mode} />
       </GameModal>
+
+      <GameSettingsModal
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+      />
 
       <GameModal
         open={statsOpen}

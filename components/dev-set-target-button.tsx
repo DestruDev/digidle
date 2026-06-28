@@ -11,6 +11,7 @@ import {
 } from "@/components/game-settings-provider";
 import { findDigimonByName } from "@/lib/classic-game";
 import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
+import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import { resetClassicStats } from "@/lib/classic-stats-client";
 import type { GameMode } from "@/lib/game-session";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
@@ -19,7 +20,7 @@ const devButtonClass =
   "rounded border border-[#c9a86a]/80 bg-[#2b2b2b]/95 px-4 py-2 text-xs font-bold text-white shadow-lg backdrop-blur-sm transition hover:bg-[#383838] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
 
 export function DevSetTargetButton({ mode }: { mode: GameMode }) {
-  const { settings, updateSession } = useGameSettings();
+  const { updateSession } = useGameSettings();
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -184,7 +185,7 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
     }
   };
 
-  if (!settings.showSetTargetButton) return null;
+  if (!DEV_OPTIONS_ENABLED) return null;
 
   return (
     <>
