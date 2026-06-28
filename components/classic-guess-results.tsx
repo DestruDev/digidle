@@ -6,6 +6,11 @@ import { DigimonPortrait } from "@/components/digimon-portrait";
 import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
 import {
+  getSevenGreatDemonLordsSplit,
+  SEVEN_GREAT_DEMON_LORDS_TRAIT,
+  translateGameValue,
+} from "@/lib/game-values-i18n";
+import {
   getFeedbackBackgroundColor,
   type ClassicFeedbackTone,
 } from "@/lib/classic-feedback-colors";
@@ -39,42 +44,58 @@ function ColumnHeader({ children }: { children: ReactNode }) {
   );
 }
 
-function FeedbackText({ value }: { value: string }) {
-  return <span className={guessCellTextClass(value)}>{value}</span>;
+function FeedbackText({
+  value,
+  locale,
+}: {
+  value: string;
+  locale: "en" | "es";
+}) {
+  const displayValue = translateGameValue(locale, value);
+  return <span className={guessCellTextClass(displayValue)}>{displayValue}</span>;
 }
-
-const SEVEN_GREAT_DEMON_LORDS_TRAIT = "Seven Great Demon Lords";
 
 function TraitLine({
   trait,
   showTrailingComma,
+  locale,
 }: {
   trait: string;
   showTrailingComma: boolean;
+  locale: "en" | "es";
 }) {
   const lineClass = guessTraitsLineClass();
   const comma = showTrailingComma ? "," : "";
 
   if (trait === SEVEN_GREAT_DEMON_LORDS_TRAIT) {
+    const [lineOne, lineTwo] = getSevenGreatDemonLordsSplit(locale);
     return (
       <span className="flex flex-col items-center leading-[1.15]">
-        <span className={lineClass}>Seven Great-</span>
+        <span className={lineClass}>{lineOne}</span>
         <span className={lineClass}>
-          Demon Lords{comma}
+          {lineTwo}
+          {comma}
         </span>
       </span>
     );
   }
 
+  const displayTrait = translateGameValue(locale, trait);
   return (
     <span className={lineClass}>
-      {trait}
+      {displayTrait}
       {comma}
     </span>
   );
 }
 
-function TraitsFeedbackText({ digimon }: { digimon: Digimon }) {
+function TraitsFeedbackText({
+  digimon,
+  locale,
+}: {
+  digimon: Digimon;
+  locale: "en" | "es";
+}) {
   const traits = getTraitsWithoutType(digimon);
 
   if (traits.length === 0) {
@@ -87,6 +108,7 @@ function TraitsFeedbackText({ digimon }: { digimon: Digimon }) {
         <TraitLine
           key={trait}
           trait={trait}
+          locale={locale}
           showTrailingComma={index < traits.length - 1}
         />
       ))}
@@ -169,6 +191,8 @@ function ClassicGuessRow({
   colorBlindMode: boolean;
   onRevealComplete?: () => void;
 }) {
+  const { settings } = useGameSettings();
+  const locale = settings.language;
   const [revealedColumns, setRevealedColumns] = useState(
     animateReveal ? INSTANT_REVEAL_COLUMNS : TOTAL_COLUMNS,
   );
@@ -238,25 +262,25 @@ function ClassicGuessRow({
         stageHint={result.correct.stage ? null : result.stageHint}
         revealed={isRevealed(1)}
       >
-        <FeedbackText value={result.guess.stage} />
+        <FeedbackText value={result.guess.stage} locale={locale} />
       </FeedbackCell>
       <FeedbackCell
         backgroundColor={cellColor(result.correct.attribute)}
         revealed={isRevealed(2)}
       >
-        <FeedbackText value={result.guess.attribute} />
+        <FeedbackText value={result.guess.attribute} locale={locale} />
       </FeedbackCell>
       <FeedbackCell
         backgroundColor={cellColor(result.correct.type)}
         revealed={isRevealed(3)}
       >
-        <FeedbackText value={result.guess.type} />
+        <FeedbackText value={result.guess.type} locale={locale} />
       </FeedbackCell>
       <FeedbackCell
         backgroundColor={cellColor(result.correct.personality)}
         revealed={isRevealed(4)}
       >
-        <FeedbackText value={result.guess.personality} />
+        <FeedbackText value={result.guess.personality} locale={locale} />
       </FeedbackCell>
       <FeedbackCell
         backgroundColor={cellColor(
@@ -266,7 +290,7 @@ function ClassicGuessRow({
         )}
         revealed={isRevealed(5)}
       >
-        <TraitsFeedbackText digimon={result.guess} />
+        <TraitsFeedbackText digimon={result.guess} locale={locale} />
       </FeedbackCell>
     </div>
   );

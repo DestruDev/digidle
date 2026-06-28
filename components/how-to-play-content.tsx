@@ -1,8 +1,9 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useTranslations } from "@/components/game-settings-provider";
+import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
 import type { GameModeId } from "@/lib/game-modes";
+import { translateGameValues } from "@/lib/game-values-i18n";
 import {
   HOW_TO_PLAY_ATTRIBUTES,
   HOW_TO_PLAY_GENERATIONS,
@@ -34,32 +35,60 @@ function HowToPlaySection({
   );
 }
 
-function ElementGroup({ label, values }: { label: string; values: string[] }) {
+function ElementGroup({
+  label,
+  values,
+  locale,
+}: {
+  label: string;
+  values: string[];
+  locale: "en" | "es";
+}) {
+  const displayValues = translateGameValues(locale, values);
   return (
     <div>
       <p className="font-bold text-white">{label}</p>
       <div className="mt-1 max-h-28 overflow-y-auto rounded border border-white/10 bg-black/20 px-2 py-1.5 text-[10px] leading-relaxed text-white/75 sm:text-[11px]">
-        {values.join(", ")}
+        {displayValues.join(", ")}
       </div>
     </div>
   );
 }
 
 function ClassicElementsSection() {
+  const { settings } = useGameSettings();
   const t = useTranslations();
+  const locale = settings.language;
 
   return (
     <HowToPlaySection title={t.howToPlay.elements}>
       <p className="text-white/75">{t.howToPlay.classicElementsIntro}</p>
       <div className="space-y-3">
-        <ElementGroup label={t.howToPlay.generation} values={HOW_TO_PLAY_GENERATIONS} />
-        <ElementGroup label={t.howToPlay.attribute} values={HOW_TO_PLAY_ATTRIBUTES} />
-        <ElementGroup label={t.howToPlay.type} values={HOW_TO_PLAY_TYPES} />
+        <ElementGroup
+          label={t.howToPlay.generation}
+          values={HOW_TO_PLAY_GENERATIONS}
+          locale={locale}
+        />
+        <ElementGroup
+          label={t.howToPlay.attribute}
+          values={HOW_TO_PLAY_ATTRIBUTES}
+          locale={locale}
+        />
+        <ElementGroup
+          label={t.howToPlay.type}
+          values={HOW_TO_PLAY_TYPES}
+          locale={locale}
+        />
         <ElementGroup
           label={t.howToPlay.basePersonality}
           values={HOW_TO_PLAY_PERSONALITIES}
+          locale={locale}
         />
-        <ElementGroup label={t.howToPlay.traits} values={HOW_TO_PLAY_TRAITS} />
+        <ElementGroup
+          label={t.howToPlay.traits}
+          values={HOW_TO_PLAY_TRAITS}
+          locale={locale}
+        />
       </div>
     </HowToPlaySection>
   );
