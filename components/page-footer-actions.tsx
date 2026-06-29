@@ -7,7 +7,7 @@ import { GameModal } from "@/components/game-modal";
 import { useTranslations } from "@/components/game-settings-provider";
 
 const iconButtonClass =
-  "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-[#c9a86a]/80 bg-[#2b2b2b]/95 text-white shadow-lg backdrop-blur-sm outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] hover:bg-[#383838] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-10 sm:w-10";
+  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-2 border-[#c9a86a]/80 bg-[#2b2b2b]/95 text-white shadow-lg backdrop-blur-sm outline-none transition-transform duration-200 ease-out hover:z-10 hover:scale-[1.06] hover:bg-[#383838] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#2c72b6] sm:h-12 sm:w-12";
 
 const footerHoverLabelClass =
   "pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded border border-[#c9a86a]/60 bg-[#2b2b2b]/95 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 sm:text-xs";
@@ -90,7 +90,7 @@ export function PageFooterActions() {
           ariaLabel={t.nav.aboutGame}
           onClick={() => setInfoOpen(true)}
           ariaExpanded={infoOpen}
-          className={`${iconButtonClass} font-serif text-lg font-bold italic`}
+          className={`${iconButtonClass} font-serif text-xl font-bold italic`}
         >
           i
         </FooterIconButton>
@@ -102,10 +102,10 @@ export function PageFooterActions() {
           <Image
             src={KOFI_ICON_SRC}
             alt=""
-            width={28}
-            height={28}
+            width={32}
+            height={32}
             aria-hidden
-            className="h-7 w-7 object-contain sm:h-8 sm:w-8"
+            className="h-8 w-8 object-contain sm:h-9 sm:w-9"
           />
         </FooterLinkButton>
       </div>

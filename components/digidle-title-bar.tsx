@@ -213,7 +213,6 @@ const LOGO_SIZE_HOME =
   "w-[min(100vw-4rem,18rem)] sm:w-[22rem] md:w-[26rem]";
 const LOGO_SIZE_GAME =
   "w-[min(100vw-4rem,14rem)] sm:w-[17.5rem] md:w-[21rem]";
-const SCROLL_TOP_THRESHOLD_PX = 8;
 
 export function DigidleTitleBar() {
   const pathname = usePathname();
@@ -222,32 +221,12 @@ export function DigidleTitleBar() {
   const t = useTranslations();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
-  const [isAtTop, setIsAtTop] = useState(true);
   const currentLanguage =
     LANGUAGES.find((l) => l.value === settings.language) ?? LANGUAGES[0];
 
-  useEffect(() => {
-    const updateScrollTop = () => {
-      setIsAtTop(window.scrollY <= SCROLL_TOP_THRESHOLD_PX);
-    };
-
-    updateScrollTop();
-    window.addEventListener("scroll", updateScrollTop, { passive: true });
-
-    return () => window.removeEventListener("scroll", updateScrollTop);
-  }, []);
-
-  const showTopLeftButtons = isAtTop || languageOpen || settingsOpen;
-
   return (
     <>
-      <div
-        className={`fixed top-3 left-3 z-30 flex flex-col items-center gap-1.5 transition-opacity duration-200 sm:top-4 sm:left-4 ${
-          showTopLeftButtons
-            ? "pointer-events-auto opacity-100"
-            : "pointer-events-none opacity-0"
-        }`}
-      >
+      <div className="fixed top-3 left-3 z-30 flex flex-col items-center gap-1.5 sm:top-4 sm:left-4">
         <CornerIconButton
           hoverLabel={t.nav.settings}
           ariaLabel={t.nav.settings}
