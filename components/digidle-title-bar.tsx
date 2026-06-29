@@ -13,6 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { GameModal } from "@/components/game-modal";
+import { GameSettingsModal } from "@/components/game-settings-modal";
 import {
   useGameSettings,
   useTranslations,
@@ -61,6 +62,7 @@ function CornerIconButton({
   );
 }
 
+const SETTINGS_ICON_SRC = "/images/other/setting-line-icon.png";
 const HOME_LOGO_SRC = "/images/other/DIGIGUESSER LOGO PRIME 2.png";
 const HOME_LOGO_FILTER =
   "drop-shadow(0 0 8px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(180,140,0,0.9))";
@@ -218,6 +220,7 @@ export function DigidleTitleBar() {
   const isGamePage = isGameModePath(pathname);
   const { settings } = useGameSettings();
   const t = useTranslations();
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
   const currentLanguage =
@@ -234,17 +237,32 @@ export function DigidleTitleBar() {
     return () => window.removeEventListener("scroll", updateScrollTop);
   }, []);
 
-  const showLanguageButton = isAtTop || languageOpen;
+  const showTopLeftButtons = isAtTop || languageOpen || settingsOpen;
 
   return (
     <>
       <div
         className={`fixed top-3 left-3 z-30 flex flex-col items-center gap-1.5 transition-opacity duration-200 sm:top-4 sm:left-4 ${
-          showLanguageButton
+          showTopLeftButtons
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
         }`}
       >
+        <CornerIconButton
+          hoverLabel={t.nav.settings}
+          ariaLabel={t.nav.settings}
+          onClick={() => setSettingsOpen(true)}
+          ariaExpanded={settingsOpen}
+        >
+          <Image
+            src={SETTINGS_ICON_SRC}
+            alt=""
+            width={28}
+            height={28}
+            aria-hidden
+            className="h-7 w-7 object-contain brightness-0 invert sm:h-8 sm:w-8"
+          />
+        </CornerIconButton>
         <CornerIconButton
           hoverLabel={t.nav.changeLanguage}
           ariaLabel={t.nav.changeLanguage}
@@ -293,6 +311,11 @@ export function DigidleTitleBar() {
           </Link>
         </h1>
       </div>
+
+      <GameSettingsModal
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+      />
 
       <GameModal
         open={languageOpen}
