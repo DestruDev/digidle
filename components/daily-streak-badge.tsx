@@ -24,7 +24,7 @@ function streakDigitClass(streak: number): string {
 }
 
 const streakNumberGlowStyle: React.CSSProperties = {
-  color: "#fff",
+  color: "#eee",
   textShadow: [
     "0 0 2px rgba(0,0,0,0.9)",
     "0 0 5px rgba(0,0,0,0.65)",
