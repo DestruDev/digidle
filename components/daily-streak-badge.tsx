@@ -58,7 +58,7 @@ export function DailyStreakBadge({ mode }: DailyStreakBadgeProps) {
         />
         <span
           aria-hidden
-          className={`absolute inset-0 flex translate-y-1 items-center justify-center sm:translate-y-1.5 ${streakDigitClass(streak)}`}
+          className={`absolute inset-0 flex translate-y-[0.15rem] items-center justify-center sm:translate-y-[0.275rem] ${streakDigitClass(streak)}`}
           style={streakNumberGlowStyle}
         >
           {streak}
