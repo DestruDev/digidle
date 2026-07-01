@@ -91,6 +91,7 @@ export type Messages = {
     howToPlayTitle: string;
     stats: string;
     statsTitle: string;
+    streakDays: (count: number) => string;
   };
   stats: {
     players: string;
@@ -240,6 +241,8 @@ const en: Messages = {
     howToPlayTitle: "How to play",
     stats: "Stats",
     statsTitle: "Stats",
+    streakDays: (count) =>
+      count === 1 ? "1 day streak" : `${count} day streak`,
   },
   stats: {
     players: "Players",
@@ -406,6 +409,8 @@ const es: Messages = {
     howToPlayTitle: "Cómo jugar",
     stats: "Estadísticas",
     statsTitle: "Estadísticas",
+    streakDays: (count) =>
+      count === 1 ? "Racha de 1 día" : `Racha de ${count} días`,
   },
   stats: {
     players: "Jugadores",

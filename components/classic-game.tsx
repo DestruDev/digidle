@@ -8,6 +8,7 @@ import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
+import { useDailyStreakSync } from "@/components/use-daily-streak";
 import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
@@ -58,6 +59,7 @@ export function ClassicGame() {
   const showDropdown = open && query.trim().length > 0 && !won;
 
   useDailyStatsSync("classic", guesses.length, won, trackStats);
+  useDailyStreakSync("classic", won, answer.id);
 
   const submitGuess = useCallback(
     (name?: string) => {

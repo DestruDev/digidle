@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { DailyStatsContent } from "@/components/daily-stats-content";
+import { DailyStreakBadge } from "@/components/daily-streak-badge";
 import { GameModal } from "@/components/game-modal";
 import { HowToPlayContent } from "@/components/how-to-play-content";
 import { useTranslations } from "@/components/game-settings-provider";
@@ -73,6 +74,7 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
             />
           </button>
         </div>
+        <DailyStreakBadge mode={mode} />
       </div>
 
       <GameModal

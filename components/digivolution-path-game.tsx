@@ -7,6 +7,7 @@ import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { DigivolutionPathPanel } from "@/components/digivolution-path-panel";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
+import { useDailyStreakSync } from "@/components/use-daily-streak";
 import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
@@ -64,6 +65,7 @@ export function DigivolutionPathGame() {
   const showDropdown = open && query.trim().length > 0 && !won;
 
   useDailyStatsSync("digivolutionpath", digivolutionGuesses.length, won, trackStats);
+  useDailyStreakSync("digivolutionpath", won, answer.id);
 
   const submitGuess = useCallback(
     (name?: string) => {
