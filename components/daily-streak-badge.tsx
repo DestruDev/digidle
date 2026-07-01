@@ -24,11 +24,11 @@ function streakDigitClass(streak: number): string {
 }
 
 const streakNumberGlowStyle: React.CSSProperties = {
-  color: "#000",
+  color: "#fff",
   textShadow: [
-    "0 0 2px rgba(255,255,255,0.9)",
-    "0 0 5px rgba(255,255,255,0.65)",
-    "0 0 8px rgba(255,255,255,0.35)",
+    "0 0 2px rgba(0,0,0,0.9)",
+    "0 0 5px rgba(0,0,0,0.65)",
+    "0 0 8px rgba(0,0,0,0.35)",
   ].join(", "),
 };
 
@@ -58,7 +58,7 @@ export function DailyStreakBadge({ mode }: DailyStreakBadgeProps) {
         />
         <span
           aria-hidden
-          className={`absolute inset-0 flex translate-y-1 items-center justify-center font-bold sm:translate-y-1.5 ${streakDigitClass(streak)}`}
+          className={`absolute inset-0 flex translate-y-1 items-center justify-center sm:translate-y-1.5 ${streakDigitClass(streak)}`}
           style={streakNumberGlowStyle}
         >
           {streak}
