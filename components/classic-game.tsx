@@ -105,6 +105,24 @@ export function ClassicGame() {
     [submitGuess],
   );
 
+  const submitCurrentInput = useCallback(() => {
+    if (showDropdown && suggestions.length > 0) {
+      const pick =
+        highlightIndex >= 0 && suggestions[highlightIndex]
+          ? suggestions[highlightIndex]
+          : suggestions[0];
+      submitFromDropdown(pick);
+      return;
+    }
+    submitGuess();
+  }, [
+    showDropdown,
+    suggestions,
+    highlightIndex,
+    submitFromDropdown,
+    submitGuess,
+  ]);
+
   const newRandomPuzzle = useCallback(() => {
     updateSession("classic", (session) => ({
       ...session,
@@ -146,11 +164,7 @@ export function ClassicGame() {
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
       e.preventDefault();
-      if (showDropdown && highlightIndex >= 0 && suggestions[highlightIndex]) {
-        submitFromDropdown(suggestions[highlightIndex]);
-        return;
-      }
-      submitGuess();
+      submitCurrentInput();
       return;
     }
 
@@ -212,7 +226,7 @@ export function ClassicGame() {
           className="flex items-stretch gap-2"
           onSubmit={(e) => {
             e.preventDefault();
-            submitGuess();
+            submitCurrentInput();
           }}
         >
           <label htmlFor="classic-guess" className="sr-only">
