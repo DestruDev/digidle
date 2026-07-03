@@ -203,6 +203,9 @@ export function HowToPlayContent({ variant }: HowToPlayContentProps) {
               <span className="font-bold text-white">{t.clues.silhouette}</span>
             </li>
             <li>
+              <span className="font-bold text-white">{t.clues.description}</span>
+            </li>
+            <li>
               <span className="font-bold text-white">{t.clues.firstLetter}</span>
             </li>
           </ul>

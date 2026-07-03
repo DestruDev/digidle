@@ -194,13 +194,11 @@ export function DigivolutionPathPanel({
 }: DigivolutionPathPanelProps) {
   const t = useTranslations();
   const [silhouetteActive, setSilhouetteActive] = useState(false);
-  const [firstLetterActive, setFirstLetterActive] = useState(false);
   const silhouetteUnlocked = isDigivolutionPathSilhouetteUnlocked(guessCount);
   const showSilhouetteOnTree = !won && silhouetteUnlocked && silhouetteActive;
 
   useEffect(() => {
     setSilhouetteActive(false);
-    setFirstLetterActive(false);
   }, [answer.id]);
 
   const { evolvesFrom: displayEvolvesFrom, evolvesTo: displayEvolvesTo } =
@@ -290,8 +288,6 @@ export function DigivolutionPathPanel({
         guessCount={guessCount}
         silhouetteActive={silhouetteActive}
         onSilhouetteToggle={() => setSilhouetteActive((current) => !current)}
-        firstLetterActive={firstLetterActive}
-        onFirstLetterToggle={() => setFirstLetterActive((current) => !current)}
       />
       <p className="mt-4 text-center text-[11px] leading-relaxed text-white/70 sm:text-xs">
         Guess which Digimon is in this digivolution tree!

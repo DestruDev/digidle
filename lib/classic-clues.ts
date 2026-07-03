@@ -25,7 +25,7 @@ export const CLASSIC_CLUES = [
 
     label: "Description Hint",
 
-    unlockAt: 8,
+    unlockAt: 10,
 
     iconSrc: "/images/other/file-line-icon.png",
 

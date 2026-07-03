@@ -1,10 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ClueButtonIcon } from "@/components/clue-button-icon";
 import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
 import {
   DIGIVOLUTION_PATH_CLUES,
-  getDigivolutionPathFirstLetter,
+  getDigivolutionPathClueContent,
   isDigivolutionPathClueUnlocked,
   triesUntilDigivolutionPathClueUnlock,
   type DigivolutionPathClueId,
@@ -17,8 +18,6 @@ type DigivolutionPathCluePanelProps = {
   guessCount: number;
   silhouetteActive: boolean;
   onSilhouetteToggle: () => void;
-  firstLetterActive: boolean;
-  onFirstLetterToggle: () => void;
 };
 
 export function DigivolutionPathCluePanel({
@@ -26,30 +25,43 @@ export function DigivolutionPathCluePanel({
   guessCount,
   silhouetteActive,
   onSilhouetteToggle,
-  firstLetterActive,
-  onFirstLetterToggle,
 }: DigivolutionPathCluePanelProps) {
   const { settings } = useGameSettings();
   const t = useTranslations();
-  const showFirstLetter =
-    firstLetterActive &&
-    isDigivolutionPathClueUnlocked(
-      guessCount,
-      DIGIVOLUTION_PATH_CLUES.find((c) => c.id === "first-letter")!.unlockAt,
-    );
+  const [activePanelClueId, setActivePanelClueId] = useState<
+    Extract<DigivolutionPathClueId, "description" | "first-letter"> | null
+  >(null);
+
+  useEffect(() => {
+    setActivePanelClueId(null);
+  }, [answer.id]);
+
+  const displayedPanelClueId =
+    activePanelClueId &&
+    DIGIVOLUTION_PATH_CLUES.some(
+      (clue) =>
+        clue.id === activePanelClueId &&
+        isDigivolutionPathClueUnlocked(guessCount, clue.unlockAt),
+    )
+      ? activePanelClueId
+      : null;
 
   function isActive(id: DigivolutionPathClueId): boolean {
-    return id === "silhouette" ? silhouetteActive : firstLetterActive;
+    if (id === "silhouette") return silhouetteActive;
+    return displayedPanelClueId === id;
   }
 
   function onToggle(id: DigivolutionPathClueId): void {
-    if (id === "silhouette") onSilhouetteToggle();
-    else onFirstLetterToggle();
+    if (id === "silhouette") {
+      onSilhouetteToggle();
+      return;
+    }
+    setActivePanelClueId((current) => (current === id ? null : id));
   }
 
   return (
     <div className="mt-3 border-t border-white/10 pt-3" aria-label={t.game.bonusClues}>
-      <ul className="grid grid-cols-2 gap-2 sm:gap-3">
+      <ul className="grid grid-cols-3 gap-2 sm:gap-3">
         {DIGIVOLUTION_PATH_CLUES.map((clue) => {
           const unlocked = isDigivolutionPathClueUnlocked(
             guessCount,
@@ -112,14 +124,28 @@ export function DigivolutionPathCluePanel({
         })}
       </ul>
 
-      {showFirstLetter ? (
+      {displayedPanelClueId ? (
         <div className="mt-4 border-t border-white/15 pt-3">
-          <p className="text-center text-[10px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-xs">
-            {getClueLabel(settings.language, "first-letter")}
+          <p className="text-[10px] font-bold uppercase tracking-wide text-[#ffcb05] sm:text-xs">
+            {getClueLabel(settings.language, displayedPanelClueId)}
           </p>
-          <p className="mt-2 text-center text-2xl font-bold text-white sm:text-3xl">
-            {getDigivolutionPathFirstLetter(answer)}
-          </p>
+          {displayedPanelClueId === "first-letter" ? (
+            <p className="mt-2 text-center text-2xl font-bold text-white sm:text-3xl">
+              {getDigivolutionPathClueContent(
+                answer,
+                displayedPanelClueId,
+                settings.language,
+              )}
+            </p>
+          ) : (
+            <p className="mt-2 text-left text-[11px] leading-relaxed text-white/85 sm:text-xs">
+              {getDigivolutionPathClueContent(
+                answer,
+                displayedPanelClueId,
+                settings.language,
+              )}
+            </p>
+          )}
         </div>
       ) : null}
     </div>
