@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   useGameSettings,
   useTranslations,
@@ -13,6 +13,7 @@ import {
   formatCountdown,
   getMsUntilNextDailyDay,
   getYesterdayDailyAnswerForMode,
+  getYesterdayDailyPuzzleNumber,
 } from "@/lib/classic-game";
 import type { GameMode, GameSessions } from "@/lib/game-session";
 import { getModeLabel } from "@/lib/i18n";
@@ -50,13 +51,32 @@ function StatRow({
   value,
 }: {
   label: string;
-  value: string | number;
+  value: ReactNode;
 }) {
   return (
     <div className="flex items-center justify-between gap-4 border-b border-white/10 py-2.5 last:border-0">
       <span className="text-white/70">{label}</span>
       <span className="font-bold tabular-nums text-[#ffcb05]">{value}</span>
     </div>
+  );
+}
+
+function YesterdayDigimonValue({
+  puzzleNumber,
+  name,
+}: {
+  puzzleNumber: number | null;
+  name: string;
+}) {
+  return (
+    <>
+      {puzzleNumber !== null ? (
+        <span className="mr-1 text-[0.72em] font-bold leading-none text-[#ffcb05]/90">
+          #{puzzleNumber}
+        </span>
+      ) : null}
+      {name}
+    </>
   );
 }
 
@@ -81,6 +101,7 @@ function ModeStatsBlock({
   };
 }) {
   const yesterdayAnswer = getYesterdayDailyAnswerForMode(mode);
+  const yesterdayPuzzleNumber = getYesterdayDailyPuzzleNumber();
 
   return (
     <div className="rounded border border-white/15 bg-[#1a1a1a]/60 px-4 py-1">
@@ -96,7 +117,15 @@ function ModeStatsBlock({
         label={labels.players}
         value={formatLoadedStat(stats?.players, isStatsLoading)}
       />
-      <StatRow label={labels.yesterdaysDigimon} value={yesterdayAnswer.name} />
+      <StatRow
+        label={labels.yesterdaysDigimon}
+        value={
+          <YesterdayDigimonValue
+            puzzleNumber={yesterdayPuzzleNumber}
+            name={yesterdayAnswer.name}
+          />
+        }
+      />
     </div>
   );
 }

@@ -74,6 +74,9 @@ function dateSeed(date: Date, salt = ""): number {
 /** Mountain Time (America/Denver — MDT/MST with DST). */
 export const DAILY_TIME_ZONE = "America/Denver";
 
+/** First daily puzzle day (#1). Uses the same MDT calendar as getDailyDayKey. */
+export const DAILY_PUZZLE_START_DAY_KEY = "2026-07-03";
+
 /** Calendar day in the daily timezone, shared by answer selection and session reset. */
 export function getDailyDayKey(date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -148,6 +151,27 @@ export function getYesterdayDailyAnswerForMode(
   from = new Date(),
 ): Digimon {
   return getDailyAnswerForMode(mode, getPreviousDailyDate(from));
+}
+
+function parseDailyDayKey(dayKey: string): Date {
+  const [year, month, day] = dayKey.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day));
+}
+
+/** Puzzle number for a calendar day in the daily timezone (1-based from launch). */
+export function getDailyPuzzleNumber(dayKey: string): number | null {
+  const dayOffset = Math.round(
+    (parseDailyDayKey(dayKey).getTime() -
+      parseDailyDayKey(DAILY_PUZZLE_START_DAY_KEY).getTime()) /
+      (24 * 60 * 60 * 1000),
+  );
+  if (dayOffset < 0) return null;
+  return dayOffset + 1;
+}
+
+/** Puzzle number for yesterday's daily puzzle. */
+export function getYesterdayDailyPuzzleNumber(from = new Date()): number | null {
+  return getDailyPuzzleNumber(getDailyDayKey(getPreviousDailyDate(from)));
 }
 
 /** Random target (optionally avoid repeating the current one). */

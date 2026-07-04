@@ -317,9 +317,11 @@ const en: Messages = {
     digipathYellow:
       "means a different Digimon with the exact same evolves from and evolves to lists as the answer.",
     treeIntro:
-      "The panel shows today's evolution lines around a hidden mystery Digimon.",
-    treeAbove: "Above the mystery node are Digimon it can evolve into.",
-    treeBelow: "Below are Digimon it can evolve from.",
+      "The tree centers on a hidden mystery Digimon marked with ?.",
+    treeAbove:
+      "Above the ? are post-evolutions — what the mystery Digimon evolves to.",
+    treeBelow:
+      "Below the ? are pre-evolutions — what the mystery Digimon evolves from.",
     digipathCluesIntro:
       "Bonus clues unlock on the mystery node. Toggle them on when they become available.",
     homeIntro1:
@@ -490,9 +492,11 @@ const es: Messages = {
     digipathYellow:
       "significa un Digimon distinto con exactamente las mismas listas de evoluciona desde y evoluciona hacia que la respuesta.",
     treeIntro:
-      "El panel muestra las líneas de evolución de hoy alrededor de un Digimon misterioso oculto.",
-    treeAbove: "Arriba del nodo misterioso están los Digimon a los que puede evolucionar.",
-    treeBelow: "Abajo están los Digimon de los que puede evolucionar.",
+      "El árbol se centra en un Digimon misterioso oculto marcado con ?.",
+    treeAbove:
+      "Arriba del ? están las post-evoluciones: hacia qué evoluciona el Digimon misterioso.",
+    treeBelow:
+      "Abajo del ? están las pre-evoluciones: de qué evoluciona el Digimon misterioso.",
     digipathCluesIntro:
       "Las pistas extra se desbloquean en el nodo misterioso. Actívalas cuando estén disponibles.",
     homeIntro1:
