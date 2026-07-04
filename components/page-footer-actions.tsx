@@ -84,8 +84,9 @@ export function PageFooterActions() {
 
   return (
     <>
-      <div className="mt-12 flex w-full justify-center gap-3">
-        <FooterIconButton
+      <div className="mt-12 flex w-full flex-col items-center gap-3">
+        <div className="flex justify-center gap-3">
+          <FooterIconButton
           hoverLabel={t.nav.about}
           ariaLabel={t.nav.aboutGame}
           onClick={() => setInfoOpen(true)}
@@ -108,6 +109,8 @@ export function PageFooterActions() {
             className="h-8 w-8 object-contain sm:h-9 sm:w-9"
           />
         </FooterLinkButton>
+        </div>
+        <p className="text-[10px] text-[#ffcb05]/80 sm:text-xs">digiguessr.com</p>
       </div>
 
       <GameModal

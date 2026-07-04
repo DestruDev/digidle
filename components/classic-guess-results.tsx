@@ -20,16 +20,22 @@ import {
   type Digimon,
 } from "@/lib/digimon";
 import {
+  ELEMENT_ICON_SRC,
+  elementsFeedbackTone,
+  getDigimonElements,
+  NONE_ELEMENT_ICON_SRC,
+} from "@/lib/digimon-elements";
+import {
   guessCellTextClass,
   guessHeaderTextClass,
   guessTraitsCellTextClass,
   guessTraitsLineClass,
 } from "@/lib/guess-text-size";
 
-const GUESS_GRID_COLS = "grid-cols-6";
+const GUESS_GRID_COLS = "grid-cols-7";
 const INSTANT_REVEAL_COLUMNS = 2;
 const REVEAL_STEP_MS = 450;
-const TOTAL_COLUMNS = 6;
+const TOTAL_COLUMNS = 7;
 
 const HIDDEN_CELL_CLASS =
   "relative aspect-square min-w-0 overflow-hidden bg-transparent";
@@ -86,6 +92,45 @@ function TraitLine({
       {displayTrait}
       {comma}
     </span>
+  );
+}
+
+function ElementsFeedbackIcons({ digimon }: { digimon: Digimon }) {
+  const elements = getDigimonElements(digimon);
+
+  if (elements.length === 0) {
+    return (
+      <Image
+        src={NONE_ELEMENT_ICON_SRC}
+        alt=""
+        width={40}
+        height={40}
+        aria-hidden
+        className="relative z-10 h-[58%] w-[58%] object-contain"
+      />
+    );
+  }
+
+  return (
+    <div className="relative z-10 flex h-full w-full flex-wrap items-center justify-center gap-0.5 p-1">
+      {elements.map((element) => (
+        <Image
+          key={element}
+          src={ELEMENT_ICON_SRC[element]}
+          alt=""
+          width={32}
+          height={32}
+          aria-hidden
+          className={`object-contain ${
+            elements.length === 1
+              ? "h-[58%] w-[58%]"
+              : elements.length === 2
+                ? "h-[42%] w-[42%]"
+                : "h-[38%] w-[38%]"
+          }`}
+        />
+      ))}
+    </div>
   );
 }
 
@@ -170,7 +215,9 @@ function FeedbackCell({
     >
       {stageHint ? <StageDirectionArrow direction={stageHint} /> : null}
       {isImage ? (
-        children
+        <div className="relative z-10 flex h-full w-full items-center justify-center">
+          {children}
+        </div>
       ) : (
         <div className="relative z-10 min-w-0">{children}</div>
       )}
@@ -271,14 +318,24 @@ function ClassicGuessRow({
         <FeedbackText value={result.guess.attribute} locale={locale} />
       </FeedbackCell>
       <FeedbackCell
-        backgroundColor={cellColor(result.correct.type)}
+        backgroundColor={getFeedbackBackgroundColor(
+          elementsFeedbackTone(result.guess, answer),
+          colorBlindMode,
+        )}
+        variant="image"
         revealed={isRevealed(3)}
+      >
+        <ElementsFeedbackIcons digimon={result.guess} />
+      </FeedbackCell>
+      <FeedbackCell
+        backgroundColor={cellColor(result.correct.type)}
+        revealed={isRevealed(4)}
       >
         <FeedbackText value={result.guess.type} locale={locale} />
       </FeedbackCell>
       <FeedbackCell
         backgroundColor={cellColor(result.correct.personality)}
-        revealed={isRevealed(4)}
+        revealed={isRevealed(5)}
       >
         <FeedbackText value={result.guess.personality} locale={locale} />
       </FeedbackCell>
@@ -288,7 +345,7 @@ function ClassicGuessRow({
           !result.correct.traitsWithoutType &&
             hasPartialTraitsMatch(result.guess, answer),
         )}
-        revealed={isRevealed(5)}
+        revealed={isRevealed(6)}
       >
         <TraitsFeedbackText digimon={result.guess} locale={locale} />
       </FeedbackCell>
@@ -318,6 +375,7 @@ export function ClassicGuessResults({
         <ColumnHeader>{t.columns.digimon}</ColumnHeader>
         <ColumnHeader>{t.columns.generation}</ColumnHeader>
         <ColumnHeader>{t.columns.attribute}</ColumnHeader>
+        <ColumnHeader>{t.columns.elements}</ColumnHeader>
         <ColumnHeader>{t.columns.type}</ColumnHeader>
         <ColumnHeader>{t.columns.basePersonality}</ColumnHeader>
         <ColumnHeader>{t.columns.traits}</ColumnHeader>

@@ -3,6 +3,7 @@ import {
   traitsWithoutTypeMatch,
   type Digimon,
 } from "@/lib/digimon";
+import { elementsMatch } from "@/lib/digimon-elements";
 
 /** Evolution order for generation higher/lower hints. */
 export const STAGE_ORDER = [
@@ -25,6 +26,7 @@ export type GuessResult = {
     name: boolean;
     stage: boolean;
     attribute: boolean;
+    elements: boolean;
     type: boolean;
     personality: boolean;
     traitsWithoutType: boolean;
@@ -203,6 +205,7 @@ export function evaluateGuess(guess: Digimon, answer: Digimon): GuessResult {
       name: guess.id === answer.id,
       stage: stageCorrect,
       attribute: guess.attribute === answer.attribute,
+      elements: elementsMatch(guess, answer),
       type: guess.type === answer.type,
       personality: guess.personality === answer.personality,
       traitsWithoutType: traitsWithoutTypeMatch(guess, answer),

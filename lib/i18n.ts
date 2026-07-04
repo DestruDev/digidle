@@ -18,6 +18,7 @@ export type Messages = {
     about: string;
     aboutGame: string;
     supportKofi: string;
+    changelog: string;
     backToHome: string;
     gameModes: string;
     gameMode: string;
@@ -36,6 +37,9 @@ export type Messages = {
   languageModal: {
     title: string;
     description: string;
+  };
+  changelogModal: {
+    title: string;
   };
   settingsModal: {
     title: string;
@@ -82,6 +86,7 @@ export type Messages = {
     digimon: string;
     generation: string;
     attribute: string;
+    elements: string;
     type: string;
     basePersonality: string;
     traits: string;
@@ -165,6 +170,7 @@ const en: Messages = {
     about: "About",
     aboutGame: "About the game",
     supportKofi: "Support on Ko-fi",
+    changelog: "Changelog",
     backToHome: "Digiguessr — back to home",
     gameModes: "Game modes",
     gameMode: "Game mode",
@@ -184,6 +190,9 @@ const en: Messages = {
     title: "Please select a language",
     description:
       "Your chosen language updates menus, buttons, and other on-screen text.",
+  },
+  changelogModal: {
+    title: "Changelog",
   },
   settingsModal: {
     title: "Settings",
@@ -232,6 +241,7 @@ const en: Messages = {
     digimon: "Digimon",
     generation: "Generation",
     attribute: "Attribute",
+    elements: "Elements",
     type: "Type",
     basePersonality: "Base Personality",
     traits: "Traits",
@@ -247,7 +257,7 @@ const en: Messages = {
   stats: {
     players: "Players",
     attempts: "Attempts",
-    averageGuesses: "Average guesses",
+    averageGuesses: "Average attempts",
     yesterdaysDigimon: "Yesterday's Digimon",
     timeUntilNext: "Time until next puzzle",
     dailyNote: "Stats are for today's daily puzzle in this mode.",
@@ -333,6 +343,7 @@ const es: Messages = {
     about: "Acerca de",
     aboutGame: "Acerca del juego",
     supportKofi: "Apoyar en Ko-fi",
+    changelog: "Registro de cambios",
     backToHome: "Digiguessr — volver al inicio",
     gameModes: "Modos de juego",
     gameMode: "Modo de juego",
@@ -352,6 +363,9 @@ const es: Messages = {
     title: "Selecciona un idioma",
     description:
       "El idioma elegido actualiza menús, botones y demás textos en pantalla.",
+  },
+  changelogModal: {
+    title: "Registro de cambios",
   },
   settingsModal: {
     title: "Ajustes",
@@ -400,6 +414,7 @@ const es: Messages = {
     digimon: "Digimon",
     generation: "Generación",
     attribute: "Atributo",
+    elements: "Elementos",
     type: "Tipo",
     basePersonality: "Personalidad base",
     traits: "Rasgos",

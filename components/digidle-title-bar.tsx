@@ -13,6 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { GameModal } from "@/components/game-modal";
+import { ChangelogContent } from "@/components/changelog-content";
 import { GameSettingsModal } from "@/components/game-settings-modal";
 import {
   useGameSettings,
@@ -63,6 +64,7 @@ function CornerIconButton({
 }
 
 const SETTINGS_ICON_SRC = "/images/other/setting-line-icon.png";
+const SPEAKER_ICON_SRC = "/images/other/speaker-icon.png";
 const HOME_LOGO_SRC = "/images/other/DIGIGUESSER LOGO PRIME 2.png";
 const HOME_LOGO_FILTER =
   "drop-shadow(0 0 8px rgba(0,0,0,0.8)) drop-shadow(0 0 6px rgba(180,140,0,0.9))";
@@ -221,6 +223,7 @@ export function DigidleTitleBar() {
   const t = useTranslations();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(false);
   const currentLanguage =
     LANGUAGES.find((l) => l.value === settings.language) ?? LANGUAGES[0];
 
@@ -252,6 +255,21 @@ export function DigidleTitleBar() {
             locale={currentLanguage.value}
             className="h-7 w-7 rounded object-cover sm:h-8 sm:w-8"
             size={28}
+          />
+        </CornerIconButton>
+        <CornerIconButton
+          hoverLabel={t.nav.changelog}
+          ariaLabel={t.nav.changelog}
+          onClick={() => setChangelogOpen(true)}
+          ariaExpanded={changelogOpen}
+        >
+          <Image
+            src={SPEAKER_ICON_SRC}
+            alt=""
+            width={28}
+            height={28}
+            aria-hidden
+            className="h-7 w-7 object-contain brightness-0 invert sm:h-8 sm:w-8"
           />
         </CornerIconButton>
       </div>
@@ -295,6 +313,14 @@ export function DigidleTitleBar() {
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
       />
+
+      <GameModal
+        open={changelogOpen}
+        onClose={() => setChangelogOpen(false)}
+        title={t.changelogModal.title}
+      >
+        <ChangelogContent />
+      </GameModal>
 
       <GameModal
         open={languageOpen}

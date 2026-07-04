@@ -22,7 +22,7 @@ const fredoka = Fredoka({
 const siteDescription =
   "A daily Digimon guessing game. Guess the Digimon in Classic or Digivolution Path mode.";
 
-const ogImagePath = "/images/other/DIGIGUESSER LOGO PRIME 2.png";
+const ogImagePath = "/images/other/demidevimondot%20180x180.PNG";
 
 const faviconPath = "/images/other/demidevimondot%2048x48.PNG";
 const appleIconPath = "/images/other/demidevimondot%20180x180.PNG";
@@ -39,6 +39,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: ogImagePath,
+        width: 180,
+        height: 180,
         alt: "Digiguessr",
       },
     ],

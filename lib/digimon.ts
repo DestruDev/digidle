@@ -1,5 +1,18 @@
 import digimonData from "@/data/digimon.json";
 
+export type DigimonElement =
+  | "Fire"
+  | "Water"
+  | "Ice"
+  | "Wind"
+  | "Earth"
+  | "Plant"
+  | "Light"
+  | "Dark"
+  | "Electricity"
+  | "Steel"
+  | "Null";
+
 export type DigimonSkill = {
   name: string;
   description: string;
@@ -15,6 +28,7 @@ export type Digimon = {
   name: string;
   stage: string;
   attribute: string;
+  elements: DigimonElement[];
   type: string;
   personality: string;
   image: string;

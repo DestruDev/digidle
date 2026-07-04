@@ -4,6 +4,9 @@
     "name": "Kuramon",
     "stage": "In-Training I",
     "attribute": "No Data",
+    "elements": [
+      "Dark"
+    ],
     "type": "Unidentified",
     "personality": "Sly",
     "image": "/images/digimon/kuramon.png",
@@ -41,6 +44,9 @@
     "name": "Choromon",
     "stage": "In-Training I",
     "attribute": "No Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Machine",
     "personality": "Friendly",
     "image": "/images/digimon/choromon.png",
@@ -76,6 +82,9 @@
     "name": "Dodomon",
     "stage": "In-Training I",
     "attribute": "No Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Slime",
     "personality": "Reckless",
     "image": "/images/digimon/dodomon.png",
@@ -113,6 +122,7 @@
     "name": "Pabumon",
     "stage": "In-Training I",
     "attribute": "No Data",
+    "elements": [],
     "type": "Slime",
     "personality": "Tolerant",
     "image": "/images/digimon/pabumon.png",
@@ -151,6 +161,7 @@
     "name": "Punimon",
     "stage": "In-Training I",
     "attribute": "No Data",
+    "elements": [],
     "type": "Slime",
     "personality": "Friendly",
     "image": "/images/digimon/punimon.png",
@@ -188,6 +199,7 @@
     "name": "Botamon",
     "stage": "In-Training I",
     "attribute": "No Data",
+    "elements": [],
     "type": "Slime",
     "personality": "Daring",
     "image": "/images/digimon/botamon.png",
@@ -224,6 +236,9 @@
     "name": "Poyomon",
     "stage": "In-Training I",
     "attribute": "No Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Slime",
     "personality": "Enlightened",
     "image": "/images/digimon/poyomon.png",
@@ -261,6 +276,9 @@
     "name": "Kapurimon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Lesser",
     "personality": "Friendly",
     "image": "/images/digimon/kapurimon.png",
@@ -310,6 +328,9 @@
     "name": "Koromon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Lesser",
     "personality": "Daring",
     "image": "/images/digimon/koromon.png",
@@ -361,6 +382,7 @@
     "name": "Tanemon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [],
     "type": "Bulb",
     "personality": "Sociable",
     "image": "/images/digimon/tanemon.png",
@@ -413,6 +435,9 @@
     "name": "Tsunomon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Lesser",
     "personality": "Friendly",
     "image": "/images/digimon/tsunomon.png",
@@ -464,6 +489,9 @@
     "name": "Tsumemon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Dark"
+    ],
     "type": "Unidentified",
     "personality": "Sly",
     "image": "/images/digimon/tsumemon.png",
@@ -516,6 +544,9 @@
     "name": "Tokomon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Lesser",
     "personality": "Enlightened",
     "image": "/images/digimon/tokomon.png",
@@ -566,6 +597,9 @@
     "name": "Dorimon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Lesser",
     "personality": "Reckless",
     "image": "/images/digimon/dorimon.png",
@@ -615,6 +649,9 @@
     "name": "Nyaromon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Lesser",
     "personality": "Devoted",
     "image": "/images/digimon/nyaromon.png",
@@ -664,6 +701,9 @@
     "name": "Pagumon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Dark"
+    ],
     "type": "Lesser",
     "personality": "Strategic",
     "image": "/images/digimon/pagumon.png",
@@ -713,6 +753,9 @@
     "name": "Yokomon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Bulb",
     "personality": "Sly",
     "image": "/images/digimon/yokomon.png",
@@ -766,6 +809,9 @@
     "name": "Bukamon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Lesser",
     "personality": "Reckless",
     "image": "/images/digimon/bukamon.png",
@@ -816,6 +862,9 @@
     "name": "Motimon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Lesser",
     "personality": "Tolerant",
     "image": "/images/digimon/motimon.png",
@@ -865,6 +914,9 @@
     "name": "Wanyamon",
     "stage": "In-Training II",
     "attribute": "No Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Lesser",
     "personality": "Zealous",
     "image": "/images/digimon/wanyamon.png",
@@ -914,6 +966,9 @@
     "name": "Agumon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Reptile",
     "personality": "Daring",
     "image": "/images/digimon/agumon.png",
@@ -975,6 +1030,7 @@
     "name": "Kudamon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [],
     "type": "Holy Beast",
     "personality": "Strategic",
     "image": "/images/digimon/kudamon.png",
@@ -1039,6 +1095,9 @@
     "name": "Gomamon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Water"
+    ],
     "type": "Sea Beast",
     "personality": "Reckless",
     "image": "/images/digimon/gomamon.png",
@@ -1102,6 +1161,9 @@
     "name": "Coronamon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Beast",
     "personality": "Daring",
     "image": "/images/digimon/coronamon.png",
@@ -1163,6 +1225,9 @@
     "name": "Zubamon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Weapon",
     "personality": "Zealous",
     "image": "/images/digimon/zubamon.png",
@@ -1224,6 +1289,9 @@
     "name": "Solarmon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/solarmon.png",
@@ -1283,6 +1351,9 @@
     "name": "Terriermon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind"
+    ],
     "type": "Beast",
     "personality": "Tolerant",
     "image": "/images/digimon/terriermon.png",
@@ -1343,6 +1414,9 @@
     "name": "Tentomon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Insectoid",
     "personality": "Sly",
     "image": "/images/digimon/tentomon.png",
@@ -1403,6 +1477,9 @@
     "name": "ToyAgumon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Puppet",
     "personality": "Friendly",
     "image": "/images/digimon/toyagumon.png",
@@ -1463,6 +1540,9 @@
     "name": "Tapirmon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Dark"
+    ],
     "type": "Holy Beast",
     "personality": "Tolerant",
     "image": "/images/digimon/tapirmon.png",
@@ -1526,6 +1606,9 @@
     "name": "Hyokomon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Baby Bird",
     "personality": "Reckless",
     "image": "/images/digimon/hyokomon.png",
@@ -1584,6 +1667,9 @@
     "name": "Biyomon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Baby Bird",
     "personality": "Tolerant",
     "image": "/images/digimon/biyomon.png",
@@ -1644,6 +1730,9 @@
     "name": "Falcomon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Bird",
     "personality": "Friendly",
     "image": "/images/digimon/falcomon.png",
@@ -1702,6 +1791,9 @@
     "name": "Salamon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Mammal",
     "personality": "Tolerant",
     "image": "/images/digimon/salamon.png",
@@ -1764,6 +1856,9 @@
     "name": "Bearmon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Beast",
     "personality": "Reckless",
     "image": "/images/digimon/bearmon.png",
@@ -1824,6 +1919,9 @@
     "name": "Penmon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Bird",
     "personality": "Daring",
     "image": "/images/digimon/penmon.png",
@@ -1883,6 +1981,9 @@
     "name": "Monodramon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Mini Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/monodramon.png",
@@ -1944,6 +2045,9 @@
     "name": "Ryudamon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast",
     "personality": "Zealous",
     "image": "/images/digimon/ryudamon.png",
@@ -2004,6 +2108,9 @@
     "name": "Lucemon",
     "stage": "Rookie",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Angel",
     "personality": "Enlightened",
     "image": "/images/digimon/lucemon.png",
@@ -2080,6 +2187,9 @@
     "name": "Elecmon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Mammal",
     "personality": "Friendly",
     "image": "/images/digimon/elecmon.png",
@@ -2141,6 +2251,9 @@
     "name": "Gaomon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Beast",
     "personality": "Zealous",
     "image": "/images/digimon/gaomon.png",
@@ -2201,6 +2314,9 @@
     "name": "Crabmon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Crustacean",
     "personality": "Opportunistic",
     "image": "/images/digimon/crabmon.png",
@@ -2263,6 +2379,9 @@
     "name": "Gabumon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Reptile",
     "personality": "Sociable",
     "image": "/images/digimon/gabumon.png",
@@ -2324,6 +2443,9 @@
     "name": "Kamemon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/kamemon.png",
@@ -2388,6 +2510,9 @@
     "name": "Kokuwamon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Machine",
     "personality": "Zealous",
     "image": "/images/digimon/kokuwamon.png",
@@ -2448,6 +2573,9 @@
     "name": "Gotsumon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Ore",
     "personality": "Friendly",
     "image": "/images/digimon/gotsumon.png",
@@ -2510,6 +2638,9 @@
     "name": "Kotemon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Reptile",
     "personality": "Opportunistic",
     "image": "/images/digimon/kotemon.png",
@@ -2570,6 +2701,9 @@
     "name": "Shoutmon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Mini Dragon",
     "personality": "Daring",
     "image": "/images/digimon/shoutmon.png",
@@ -2630,6 +2764,9 @@
     "name": "Dracomon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/dracomon.png",
@@ -2691,6 +2828,9 @@
     "name": "Dorumon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast",
     "personality": "Reckless",
     "image": "/images/digimon/dorumon.png",
@@ -2752,6 +2892,9 @@
     "name": "Patamon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Mammal",
     "personality": "Enlightened",
     "image": "/images/digimon/patamon.png",
@@ -2812,6 +2955,9 @@
     "name": "Huckmon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Mini Dragon",
     "personality": "Friendly",
     "image": "/images/digimon/huckmon.png",
@@ -2873,6 +3019,9 @@
     "name": "Palmon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Sociable",
     "image": "/images/digimon/palmon.png",
@@ -2934,6 +3083,9 @@
     "name": "Floramon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Strategic",
     "image": "/images/digimon/floramon.png",
@@ -2994,6 +3146,9 @@
     "name": "Muchomon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Bird",
     "personality": "Devoted",
     "image": "/images/digimon/muchomon.png",
@@ -3053,6 +3208,9 @@
     "name": "Lalamon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Sociable",
     "image": "/images/digimon/lalamon.png",
@@ -3113,6 +3271,9 @@
     "name": "Lunamon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Mammal",
     "personality": "Enlightened",
     "image": "/images/digimon/lunamon.png",
@@ -3175,6 +3336,9 @@
     "name": "Renamon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Beast Man",
     "personality": "Enlightened",
     "image": "/images/digimon/renamon.png",
@@ -3238,6 +3402,9 @@
     "name": "Lopmon",
     "stage": "Rookie",
     "attribute": "Data",
+    "elements": [
+      "Ice"
+    ],
     "type": "Beast",
     "personality": "Strategic",
     "image": "/images/digimon/lopmon.png",
@@ -3299,6 +3466,9 @@
     "name": "Impmon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Little Devil",
     "personality": "Sly",
     "image": "/images/digimon/impmon.png",
@@ -3361,6 +3531,9 @@
     "name": "Otamamon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Water"
+    ],
     "type": "Amphibian",
     "personality": "Sly",
     "image": "/images/digimon/otamamon.png",
@@ -3421,6 +3594,9 @@
     "name": "Gazimon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Mammal",
     "personality": "Daring",
     "image": "/images/digimon/gazimon.png",
@@ -3483,6 +3659,9 @@
     "name": "Gizamon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Sea Animal",
     "personality": "Daring",
     "image": "/images/digimon/gizamon.png",
@@ -3547,6 +3726,9 @@
     "name": "Guilmon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Reptile",
     "personality": "Daring",
     "image": "/images/digimon/guilmon.png",
@@ -3607,6 +3789,9 @@
     "name": "Goblimon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Demon",
     "personality": "Daring",
     "image": "/images/digimon/goblimon.png",
@@ -3669,6 +3854,9 @@
     "name": "Shamamon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Demon",
     "personality": "Sociable",
     "image": "/images/digimon/shamamon.png",
@@ -3730,6 +3918,9 @@
     "name": "Syakomon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Water"
+    ],
     "type": "Crustacean",
     "personality": "Daring",
     "image": "/images/digimon/syakomon.png",
@@ -3791,6 +3982,9 @@
     "name": "SnowGoblimon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Demon",
     "personality": "Friendly",
     "image": "/images/digimon/snowgoblimon.png",
@@ -3854,6 +4048,9 @@
     "name": "Chuumon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Beast",
     "personality": "Sociable",
     "image": "/images/digimon/chuumon.png",
@@ -3915,6 +4112,9 @@
     "name": "Dracmon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Undead",
     "personality": "Reckless",
     "image": "/images/digimon/dracmon.png",
@@ -3975,6 +4175,9 @@
     "name": "Hagurumon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/hagurumon.png",
@@ -4035,6 +4238,9 @@
     "name": "DemiDevimon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Little Devil",
     "personality": "Enlightened",
     "image": "/images/digimon/demidevimon.png",
@@ -4096,6 +4302,9 @@
     "name": "FunBeemon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Insectoid",
     "personality": "Opportunistic",
     "image": "/images/digimon/funbeemon.png",
@@ -4157,6 +4366,9 @@
     "name": "Betamon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Amphibian",
     "personality": "Strategic",
     "image": "/images/digimon/betamon.png",
@@ -4218,6 +4430,9 @@
     "name": "Mushroomon",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Friendly",
     "image": "/images/digimon/mushroomon.png",
@@ -4277,6 +4492,9 @@
     "name": "Armadillomon",
     "stage": "Rookie",
     "attribute": "Free",
+    "elements": [
+      "Earth"
+    ],
     "type": "Mammal",
     "personality": "Overprotective",
     "image": "/images/digimon/armadillomon.png",
@@ -4337,6 +4555,9 @@
     "name": "Veemon",
     "stage": "Rookie",
     "attribute": "Free",
+    "elements": [
+      "Null"
+    ],
     "type": "Mini Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/veemon.png",
@@ -4398,6 +4619,9 @@
     "name": "Hawkmon",
     "stage": "Rookie",
     "attribute": "Free",
+    "elements": [
+      "Wind"
+    ],
     "type": "Bird",
     "personality": "Sociable",
     "image": "/images/digimon/hawkmon.png",
@@ -4457,6 +4681,9 @@
     "name": "Wormmon",
     "stage": "Rookie",
     "attribute": "Free",
+    "elements": [
+      "Plant"
+    ],
     "type": "Larva",
     "personality": "Tolerant",
     "image": "/images/digimon/wormmon.png",
@@ -4516,6 +4743,9 @@
     "name": "Keramon",
     "stage": "Rookie",
     "attribute": "Unknown",
+    "elements": [
+      "Dark"
+    ],
     "type": "Unidentified",
     "personality": "Sly",
     "image": "/images/digimon/keramon.png",
@@ -4577,6 +4807,9 @@
     "name": "Aegiomon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/aegiomon.png",
@@ -4665,6 +4898,9 @@
     "name": "Ikkakumon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Sea Beast",
     "personality": "Reckless",
     "image": "/images/digimon/ikkakumon.png",
@@ -4738,6 +4974,9 @@
     "name": "Airdramon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind"
+    ],
     "type": "Mythical Beast",
     "personality": "Reckless",
     "image": "/images/digimon/airdramon.png",
@@ -4811,6 +5050,9 @@
     "name": "Angemon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Angel",
     "personality": "Enlightened",
     "image": "/images/digimon/angemon.png",
@@ -4880,6 +5122,9 @@
     "name": "Kabuterimon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Insectoid",
     "personality": "Sly",
     "image": "/images/digimon/kabuterimon.png",
@@ -4949,6 +5194,9 @@
     "name": "Gargomon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast Man",
     "personality": "Tolerant",
     "image": "/images/digimon/gargomon.png",
@@ -5021,6 +5269,9 @@
     "name": "Garurumon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Beast",
     "personality": "Friendly",
     "image": "/images/digimon/garurumon.png",
@@ -5091,6 +5342,9 @@
     "name": "Ginryumon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/ginryumon.png",
@@ -5163,6 +5417,7 @@
     "name": "Grizzlymon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [],
     "type": "Beast",
     "personality": "Reckless",
     "image": "/images/digimon/grizzlymon.png",
@@ -5231,6 +5486,9 @@
     "name": "Greymon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dinosaur",
     "personality": "Daring",
     "image": "/images/digimon/greymon.png",
@@ -5301,6 +5559,9 @@
     "name": "Coredramon (Blue)",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon",
     "personality": "Daring",
     "image": "/images/digimon/coredramon-blue.png",
@@ -5370,6 +5631,9 @@
     "name": "GeoGreymon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dinosaur",
     "personality": "Friendly",
     "image": "/images/digimon/geogreymon.png",
@@ -5439,6 +5703,9 @@
     "name": "Strikedramon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon Man",
     "personality": "Reckless",
     "image": "/images/digimon/strikedramon.png",
@@ -5511,6 +5778,9 @@
     "name": "Snimon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Dark"
+    ],
     "type": "Insectoid",
     "personality": "Sociable",
     "image": "/images/digimon/snimon.png",
@@ -5581,6 +5851,9 @@
     "name": "ZubaEagermon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Weapon",
     "personality": "Zealous",
     "image": "/images/digimon/zubaeagermon.png",
@@ -5651,6 +5924,9 @@
     "name": "Sorcermon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Ice"
+    ],
     "type": "Wizard",
     "personality": "Strategic",
     "image": "/images/digimon/sorcermon.png",
@@ -5723,6 +5999,9 @@
     "name": "Gatomon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Beast",
     "personality": "Tolerant",
     "image": "/images/digimon/gatomon.png",
@@ -5796,6 +6075,7 @@
     "name": "Dobermon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [],
     "type": "Dark Beast",
     "personality": "Sociable",
     "image": "/images/digimon/dobermon.png",
@@ -5869,6 +6149,9 @@
     "name": "Birdramon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Giant Bird",
     "personality": "Tolerant",
     "image": "/images/digimon/birdramon.png",
@@ -5941,6 +6224,9 @@
     "name": "Firamon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Beast",
     "personality": "Daring",
     "image": "/images/digimon/firamon.png",
@@ -6009,6 +6295,9 @@
     "name": "Veedramon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Mythical Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/veedramon.png",
@@ -6082,6 +6371,9 @@
     "name": "Buraimon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Bird Man",
     "personality": "Reckless",
     "image": "/images/digimon/buraimon.png",
@@ -6150,6 +6442,9 @@
     "name": "Peckmon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Bird",
     "personality": "Friendly",
     "image": "/images/digimon/peckmon.png",
@@ -6220,6 +6515,9 @@
     "name": "Mojyamon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Ice"
+    ],
     "type": "Rare Animal",
     "personality": "Tolerant",
     "image": "/images/digimon/mojyamon.png",
@@ -6292,6 +6590,9 @@
     "name": "Frigimon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Ice"
+    ],
     "type": "Ice-Snow",
     "personality": "Friendly",
     "image": "/images/digimon/frigimon.png",
@@ -6364,6 +6665,9 @@
     "name": "Unimon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Mythical Beast",
     "personality": "Strategic",
     "image": "/images/digimon/unimon.png",
@@ -6437,6 +6741,9 @@
     "name": "Raptordramon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/raptordramon.png",
@@ -6507,6 +6814,9 @@
     "name": "Deputymon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Mutant",
     "personality": "Friendly",
     "image": "/images/digimon/deputymon.png",
@@ -6577,6 +6887,9 @@
     "name": "Leomon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Earth"
+    ],
     "type": "Beast Man",
     "personality": "Zealous",
     "image": "/images/digimon/leomon.png",
@@ -6650,6 +6963,9 @@
     "name": "Reppamon",
     "stage": "Champion",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Holy Beast",
     "personality": "Strategic",
     "image": "/images/digimon/reppamon.png",
@@ -6723,6 +7039,9 @@
     "name": "Icemon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Ice"
+    ],
     "type": "Ice-Snow",
     "personality": "Sociable",
     "image": "/images/digimon/icemon.png",
@@ -6793,6 +7112,9 @@
     "name": "Wizardmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Wizard",
     "personality": "Enlightened",
     "image": "/images/digimon/wizardmon.png",
@@ -6865,6 +7187,9 @@
     "name": "Witchmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Wizard",
     "personality": "Sly",
     "image": "/images/digimon/witchmon.png",
@@ -6936,6 +7261,9 @@
     "name": "Gaogamon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Beast",
     "personality": "Zealous",
     "image": "/images/digimon/gaogamon.png",
@@ -7005,6 +7333,9 @@
     "name": "Gawappamon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/gawappamon.png",
@@ -7077,6 +7408,9 @@
     "name": "Kiwimon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Ancient Bird",
     "personality": "Strategic",
     "image": "/images/digimon/kiwimon.png",
@@ -7150,6 +7484,9 @@
     "name": "Kyubimon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Mysterious Beast",
     "personality": "Enlightened",
     "image": "/images/digimon/kyubimon.png",
@@ -7223,6 +7560,9 @@
     "name": "Clockmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/clockmon.png",
@@ -7293,6 +7633,9 @@
     "name": "Centarumon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Beast Man",
     "personality": "Friendly",
     "image": "/images/digimon/centarumon.png",
@@ -7364,6 +7707,9 @@
     "name": "Sunflowmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Sociable",
     "image": "/images/digimon/sunflowmon.png",
@@ -7435,6 +7781,9 @@
     "name": "Seadramon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Ice"
+    ],
     "type": "Aquatic",
     "personality": "Strategic",
     "image": "/images/digimon/seadramon.png",
@@ -7508,6 +7857,9 @@
     "name": "Coelamon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Ancient Fish",
     "personality": "Opportunistic",
     "image": "/images/digimon/coelamon.png",
@@ -7583,6 +7935,9 @@
     "name": "Shellmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Mollusk",
     "personality": "Daring",
     "image": "/images/digimon/shellmon.png",
@@ -7652,6 +8007,9 @@
     "name": "Starmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Mutant",
     "personality": "Sociable",
     "image": "/images/digimon/starmon.png",
@@ -7723,6 +8081,9 @@
     "name": "Tankmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/tankmon.png",
@@ -7793,6 +8154,9 @@
     "name": "MudFrigimon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Mutant",
     "personality": "Friendly",
     "image": "/images/digimon/mudfrigimon.png",
@@ -7863,6 +8227,9 @@
     "name": "Dinohyumon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Dragon Man",
     "personality": "Reckless",
     "image": "/images/digimon/dinohyumon.png",
@@ -7935,6 +8302,9 @@
     "name": "Tyrannomon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dinosaur",
     "personality": "Zealous",
     "image": "/images/digimon/tyrannomon.png",
@@ -8004,6 +8374,9 @@
     "name": "Turuiemon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast Man",
     "personality": "Strategic",
     "image": "/images/digimon/turuiemon.png",
@@ -8077,6 +8450,9 @@
     "name": "Togemon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Sociable",
     "image": "/images/digimon/togemon.png",
@@ -8146,6 +8522,9 @@
     "name": "Drimogemon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Beast",
     "personality": "Zealous",
     "image": "/images/digimon/drimogemon.png",
@@ -8215,6 +8594,9 @@
     "name": "Dorugamon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/dorugamon.png",
@@ -8288,6 +8670,9 @@
     "name": "BaoHuckmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Dinosaur",
     "personality": "Friendly",
     "image": "/images/digimon/baohuckmon.png",
@@ -8357,6 +8742,9 @@
     "name": "Blimpmon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/blimpmon.png",
@@ -8425,6 +8813,9 @@
     "name": "Meramon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Fire",
     "personality": "Zealous",
     "image": "/images/digimon/meramon.png",
@@ -8496,6 +8887,9 @@
     "name": "Monochromon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Armored Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/monochromon.png",
@@ -8566,6 +8960,9 @@
     "name": "Lekismon",
     "stage": "Champion",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Beast Man",
     "personality": "Enlightened",
     "image": "/images/digimon/lekismon.png",
@@ -8638,6 +9035,9 @@
     "name": "IceDevimon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Dark Angel",
     "personality": "Enlightened",
     "image": "/images/digimon/icedevimon.png",
@@ -8711,6 +9111,9 @@
     "name": "Wendigomon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Wind"
+    ],
     "type": "Beast Man",
     "personality": "Strategic",
     "image": "/images/digimon/wendigomon.png",
@@ -8783,6 +9186,9 @@
     "name": "Woodmon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Friendly",
     "image": "/images/digimon/woodmon.png",
@@ -8852,6 +9258,9 @@
     "name": "Ogremon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Demon",
     "personality": "Daring",
     "image": "/images/digimon/ogremon.png",
@@ -8922,6 +9331,7 @@
     "name": "Octomon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mollusk",
     "personality": "Daring",
     "image": "/images/digimon/octomon.png",
@@ -8992,6 +9402,9 @@
     "name": "Guardromon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Machine",
     "personality": "Devoted",
     "image": "/images/digimon/guardromon.png",
@@ -9060,6 +9473,7 @@
     "name": "ShellNumemon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Crustacean",
     "personality": "Sociable",
     "image": "/images/digimon/shellnumemon.png",
@@ -9131,6 +9545,9 @@
     "name": "Growlmon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dark Dragon",
     "personality": "Daring",
     "image": "/images/digimon/growlmon.png",
@@ -9203,6 +9620,9 @@
     "name": "Kuwagamon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Zealous",
     "image": "/images/digimon/kuwagamon.png",
@@ -9273,6 +9693,9 @@
     "name": "Gekomon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Water"
+    ],
     "type": "Amphibian",
     "personality": "Sly",
     "image": "/images/digimon/gekomon.png",
@@ -9342,6 +9765,7 @@
     "name": "Geremon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mollusk",
     "personality": "Reckless",
     "image": "/images/digimon/geremon.png",
@@ -9411,6 +9835,9 @@
     "name": "Coredramon (Green)",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/coredramon-green.png",
@@ -9479,6 +9906,7 @@
     "name": "GoldNumemon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mutant",
     "personality": "Sociable",
     "image": "/images/digimon/goldnumemon.png",
@@ -9550,6 +9978,7 @@
     "name": "Golemon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mineral",
     "personality": "Friendly",
     "image": "/images/digimon/golemon.png",
@@ -9620,6 +10049,9 @@
     "name": "Cyclonemon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon Man",
     "personality": "Daring",
     "image": "/images/digimon/cyclonemon.png",
@@ -9691,6 +10123,9 @@
     "name": "Sangloupmon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Dark Beast",
     "personality": "Zealous",
     "image": "/images/digimon/sangloupmon.png",
@@ -9766,6 +10201,7 @@
     "name": "Sukamon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Abnormal",
     "personality": "Sociable",
     "image": "/images/digimon/sukamon.png",
@@ -9837,6 +10273,9 @@
     "name": "Tuskmon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Dinosaur",
     "personality": "Zealous",
     "image": "/images/digimon/tuskmon.png",
@@ -9906,6 +10345,9 @@
     "name": "Devimon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Dark Angel",
     "personality": "Enlightened",
     "image": "/images/digimon/devimon.png",
@@ -9981,6 +10423,9 @@
     "name": "Deltamon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Composite",
     "personality": "Friendly",
     "image": "/images/digimon/deltamon.png",
@@ -10053,6 +10498,9 @@
     "name": "Dokugumon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Friendly",
     "image": "/images/digimon/dokugumon.png",
@@ -10123,6 +10571,7 @@
     "name": "Nanimon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Invader",
     "personality": "Reckless",
     "image": "/images/digimon/nanimon.png",
@@ -10195,6 +10644,7 @@
     "name": "Numemon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mollusk",
     "personality": "Reckless",
     "image": "/images/digimon/numemon.png",
@@ -10264,6 +10714,7 @@
     "name": "Bakemon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Ghost",
     "personality": "Strategic",
     "image": "/images/digimon/bakemon.png",
@@ -10335,6 +10786,9 @@
     "name": "Hyogamon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Ice-Snow",
     "personality": "Friendly",
     "image": "/images/digimon/hyogamon.png",
@@ -10405,6 +10859,9 @@
     "name": "Fugamon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Wind"
+    ],
     "type": "Demon",
     "personality": "Sociable",
     "image": "/images/digimon/fugamon.png",
@@ -10476,6 +10933,9 @@
     "name": "Flymon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Opportunistic",
     "image": "/images/digimon/flymon.png",
@@ -10546,6 +11006,7 @@
     "name": "PlatinumSukamon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mutant",
     "personality": "Sociable",
     "image": "/images/digimon/platinumsukamon.png",
@@ -10618,6 +11079,9 @@
     "name": "BlackGatomon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Dark Beast",
     "personality": "Enlightened",
     "image": "/images/digimon/blackgatomon.png",
@@ -10691,6 +11155,9 @@
     "name": "Vegiemon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Carnivorous Vegetation",
     "personality": "Overprotective",
     "image": "/images/digimon/vegiemon.png",
@@ -10761,6 +11228,9 @@
     "name": "Minotarumon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Earth"
+    ],
     "type": "Beast Man",
     "personality": "Opportunistic",
     "image": "/images/digimon/minotarumon.png",
@@ -10833,6 +11303,9 @@
     "name": "Musyamon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Wizard",
     "personality": "Reckless",
     "image": "/images/digimon/musyamon.png",
@@ -10905,6 +11378,9 @@
     "name": "Mekanorimon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Machine",
     "personality": "Tolerant",
     "image": "/images/digimon/mekanorimon.png",
@@ -10974,6 +11450,7 @@
     "name": "Raremon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [],
     "type": "Undead",
     "personality": "Reckless",
     "image": "/images/digimon/raremon.png",
@@ -11046,6 +11523,9 @@
     "name": "Waspmon",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Opportunistic",
     "image": "/images/digimon/waspmon.png",
@@ -11116,6 +11596,9 @@
     "name": "Aquilamon",
     "stage": "Champion",
     "attribute": "Free",
+    "elements": [
+      "Wind"
+    ],
     "type": "Giant Bird",
     "personality": "Sociable",
     "image": "/images/digimon/aquilamon.png",
@@ -11187,6 +11670,9 @@
     "name": "Ankylomon",
     "stage": "Champion",
     "attribute": "Free",
+    "elements": [
+      "Earth"
+    ],
     "type": "Armored Dragon",
     "personality": "Overprotective",
     "image": "/images/digimon/ankylomon.png",
@@ -11257,6 +11743,9 @@
     "name": "ExVeemon",
     "stage": "Champion",
     "attribute": "Free",
+    "elements": [
+      "Wind"
+    ],
     "type": "Mythical Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/exveemon.png",
@@ -11329,6 +11818,9 @@
     "name": "Guardromon (Gold)",
     "stage": "Champion",
     "attribute": "Free",
+    "elements": [
+      "Fire"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/guardromon-gold.png",
@@ -11398,6 +11890,9 @@
     "name": "Stingmon",
     "stage": "Champion",
     "attribute": "Free",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Tolerant",
     "image": "/images/digimon/stingmon.png",
@@ -11467,6 +11962,9 @@
     "name": "Kurisarimon",
     "stage": "Champion",
     "attribute": "Unknown",
+    "elements": [
+      "Dark"
+    ],
     "type": "Unidentified",
     "personality": "Sly",
     "image": "/images/digimon/kurisarimon.png",
@@ -11538,6 +12036,9 @@
     "name": "Submarimon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Water"
+    ],
     "type": "Aquatic",
     "personality": "Overprotective",
     "image": "/images/digimon/submarimon.png",
@@ -11610,6 +12111,9 @@
     "name": "Shurimon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Steel"
+    ],
     "type": "Mutant",
     "personality": "Sociable",
     "image": "/images/digimon/shurimon.png",
@@ -11683,6 +12187,9 @@
     "name": "Digmon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Steel"
+    ],
     "type": "Insectoid",
     "personality": "Opportunistic",
     "image": "/images/digimon/digmon.png",
@@ -11755,6 +12262,9 @@
     "name": "Nefertimon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Earth"
+    ],
     "type": "Holy Beast",
     "personality": "Enlightened",
     "image": "/images/digimon/nefertimon.png",
@@ -11830,6 +12340,9 @@
     "name": "Flamedramon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon Man",
     "personality": "Zealous",
     "image": "/images/digimon/flamedramon.png",
@@ -11905,6 +12418,9 @@
     "name": "Pegasusmon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Beast",
     "personality": "Enlightened",
     "image": "/images/digimon/pegasusmon.png",
@@ -11980,6 +12496,9 @@
     "name": "Halsemon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Wind"
+    ],
     "type": "Beast",
     "personality": "Strategic",
     "image": "/images/digimon/halsemon.png",
@@ -12052,6 +12571,9 @@
     "name": "Lighdramon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Beast",
     "personality": "Sociable",
     "image": "/images/digimon/lighdramon.png",
@@ -12124,6 +12646,9 @@
     "name": "Agunimon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Fire"
+    ],
     "type": "Wizard",
     "personality": "Zealous",
     "image": "/images/digimon/agunimon.png",
@@ -12211,6 +12736,10 @@
     "name": "Lobomon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Light",
+      "Steel"
+    ],
     "type": "Warrior",
     "personality": "Friendly",
     "image": "/images/digimon/lobomon.png",
@@ -12295,6 +12824,10 @@
     "name": "Lanamon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Water",
+      "Null"
+    ],
     "type": "Pixie",
     "personality": "Enlightened",
     "image": "/images/digimon/lanamon.png",
@@ -12380,6 +12913,9 @@
     "name": "BurningGreymon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dark Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/burninggreymon.png",
@@ -12466,6 +13002,10 @@
     "name": "Calmaramon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Water",
+      "Null"
+    ],
     "type": "Aquatic",
     "personality": "Enlightened",
     "image": "/images/digimon/calmaramon.png",
@@ -12548,6 +13088,10 @@
     "name": "KendoGarurumon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Light",
+      "Steel"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/kendogarurumon.png",
@@ -12634,6 +13178,9 @@
     "name": "Aegiochusmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/aegiochusmon.png",
@@ -12720,6 +13267,9 @@
     "name": "Aegiochusmon: Green",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Plant"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/aegiochusmon-green.png",
@@ -12804,6 +13354,9 @@
     "name": "Aegiochusmon: Dark",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Dark"
+    ],
     "type": "Deity",
     "personality": "Reckless",
     "image": "/images/digimon/aegiochusmon-dark.png",
@@ -12890,6 +13443,9 @@
     "name": "Aegiochusmon: Blue",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Deity",
     "personality": "Sociable",
     "image": "/images/digimon/aegiochusmon-blue.png",
@@ -12978,6 +13534,9 @@
     "name": "Aegiochusmon: Holy",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/aegiochusmon-holy.png",
@@ -13064,6 +13623,9 @@
     "name": "MegaKabuterimon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Sly",
     "image": "/images/digimon/megakabuterimon.png",
@@ -13141,6 +13703,9 @@
     "name": "Andromon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Devoted",
     "image": "/images/digimon/andromon.png",
@@ -13222,6 +13787,9 @@
     "name": "Wingdramon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Sky Dragon",
     "personality": "Daring",
     "image": "/images/digimon/wingdramon.png",
@@ -13301,6 +13869,9 @@
     "name": "AeroVeedramon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind"
+    ],
     "type": "Holy Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/aeroveedramon.png",
@@ -13382,6 +13953,7 @@
     "name": "ExTyrannomon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [],
     "type": "Puppet",
     "personality": "Daring",
     "image": "/images/digimon/extyrannomon.png",
@@ -13460,6 +14032,9 @@
     "name": "Angewomon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "High Angel",
     "personality": "Tolerant",
     "image": "/images/digimon/angewomon.png",
@@ -13541,6 +14116,9 @@
     "name": "Garudamon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Bird Man",
     "personality": "Tolerant",
     "image": "/images/digimon/garudamon.png",
@@ -13623,6 +14201,9 @@
     "name": "GrapLeomon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind"
+    ],
     "type": "Beast Man",
     "personality": "Zealous",
     "image": "/images/digimon/grapleomon.png",
@@ -13706,6 +14287,9 @@
     "name": "Grademon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Warrior",
     "personality": "Friendly",
     "image": "/images/digimon/grademon.png",
@@ -13786,6 +14370,9 @@
     "name": "GreatGrizzlymon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Earth"
+    ],
     "type": "Beast Man",
     "personality": "Reckless",
     "image": "/images/digimon/greatgrizzlymon.png",
@@ -13865,6 +14452,9 @@
     "name": "Cerberusmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Dark"
+    ],
     "type": "Dark Beast",
     "personality": "Sociable",
     "image": "/images/digimon/cerberusmon.png",
@@ -13956,6 +14546,9 @@
     "name": "Cerberusmon WM",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Dark"
+    ],
     "type": "Wizard",
     "personality": "Sociable",
     "image": "/images/digimon/cerberusmon-wm.png",
@@ -14044,6 +14637,9 @@
     "name": "Cyberdramon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Android",
     "personality": "Reckless",
     "image": "/images/digimon/cyberdramon.png",
@@ -14123,6 +14719,9 @@
     "name": "JewelBeemon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Zealous",
     "image": "/images/digimon/jewelbeemon.png",
@@ -14201,6 +14800,9 @@
     "name": "Zudomon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Sea Beast",
     "personality": "Reckless",
     "image": "/images/digimon/zudomon.png",
@@ -14282,6 +14884,9 @@
     "name": "Chirinmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Beast",
     "personality": "Strategic",
     "image": "/images/digimon/chirinmon.png",
@@ -14363,6 +14968,9 @@
     "name": "Duramon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Weapon",
     "personality": "Zealous",
     "image": "/images/digimon/duramon.png",
@@ -14441,6 +15049,9 @@
     "name": "Parrotmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Giant Bird",
     "personality": "Reckless",
     "image": "/images/digimon/parrotmon.png",
@@ -14518,6 +15129,9 @@
     "name": "IceLeomon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Ice"
+    ],
     "type": "Beast Man",
     "personality": "Devoted",
     "image": "/images/digimon/iceleomon.png",
@@ -14600,6 +15214,9 @@
     "name": "Hisyaryumon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/hisyaryumon.png",
@@ -14681,6 +15298,9 @@
     "name": "Butenmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Deity",
     "personality": "Reckless",
     "image": "/images/digimon/butenmon.png",
@@ -14759,6 +15379,9 @@
     "name": "Flaremon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Beast Man",
     "personality": "Daring",
     "image": "/images/digimon/flaremon.png",
@@ -14840,6 +15463,9 @@
     "name": "Whamon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Water"
+    ],
     "type": "Sea Animal",
     "personality": "Strategic",
     "image": "/images/digimon/whamon.png",
@@ -14922,6 +15548,9 @@
     "name": "MagnaAngemon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "High Angel",
     "personality": "Enlightened",
     "image": "/images/digimon/magnaangemon.png",
@@ -15002,6 +15631,9 @@
     "name": "Mammothmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Ancient Beast",
     "personality": "Zealous",
     "image": "/images/digimon/mammothmon.png",
@@ -15083,6 +15715,9 @@
     "name": "MetalGreymon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Android",
     "personality": "Daring",
     "image": "/images/digimon/metalgreymon.png",
@@ -15164,6 +15799,7 @@
     "name": "Monzaemon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [],
     "type": "Puppet",
     "personality": "Daring",
     "image": "/images/digimon/monzaemon.png",
@@ -15243,6 +15879,9 @@
     "name": "Crowmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind"
+    ],
     "type": "Mysterious Bird",
     "personality": "Sociable",
     "image": "/images/digimon/crowmon.png",
@@ -15323,6 +15962,9 @@
     "name": "RizeGreymon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/rizegreymon.png",
@@ -15405,6 +16047,9 @@
     "name": "Rapidmon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Tolerant",
     "image": "/images/digimon/rapidmon.png",
@@ -15481,6 +16126,9 @@
     "name": "LoaderLeomon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Machine",
     "personality": "Daring",
     "image": "/images/digimon/loaderleomon.png",
@@ -15559,6 +16207,9 @@
     "name": "WereGarurumon",
     "stage": "Ultimate",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Beast Man",
     "personality": "Friendly",
     "image": "/images/digimon/weregarurumon.png",
@@ -15640,6 +16291,9 @@
     "name": "Scorpiomon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Ancient Crustacean",
     "personality": "Opportunistic",
     "image": "/images/digimon/scorpiomon.png",
@@ -15720,6 +16374,9 @@
     "name": "Enbarrmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Dark"
+    ],
     "type": "Undead",
     "personality": "Sly",
     "image": "/images/digimon/enbarrmon.png",
@@ -15801,6 +16458,9 @@
     "name": "Antylamon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Holy Beast",
     "personality": "Strategic",
     "image": "/images/digimon/antylamon.png",
@@ -15882,6 +16542,9 @@
     "name": "Meteormon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Ore",
     "personality": "Sociable",
     "image": "/images/digimon/meteormon.png",
@@ -15961,6 +16624,9 @@
     "name": "OmniShoutmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon Man",
     "personality": "Daring",
     "image": "/images/digimon/omnishoutmon.png",
@@ -16048,6 +16714,9 @@
     "name": "Kimeramon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Composite",
     "personality": "Friendly",
     "image": "/images/digimon/kimeramon.png",
@@ -16129,6 +16798,9 @@
     "name": "CatchMamemon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Mutant",
     "personality": "Opportunistic",
     "image": "/images/digimon/catchmamemon.png",
@@ -16208,6 +16880,9 @@
     "name": "Crescemon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Ice"
+    ],
     "type": "Wizard",
     "personality": "Enlightened",
     "image": "/images/digimon/crescemon.png",
@@ -16290,6 +16965,9 @@
     "name": "SuperStarmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Light"
+    ],
     "type": "Mutant",
     "personality": "Sociable",
     "image": "/images/digimon/superstarmon.png",
@@ -16370,6 +17048,9 @@
     "name": "SkullBaluchimon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Undead",
     "personality": "Sociable",
     "image": "/images/digimon/skullbaluchimon.png",
@@ -16449,6 +17130,9 @@
     "name": "SaviorHuckmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Dragon Man",
     "personality": "Friendly",
     "image": "/images/digimon/saviorhuckmon.png",
@@ -16531,6 +17215,9 @@
     "name": "Sirenmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Deity",
     "personality": "Strategic",
     "image": "/images/digimon/sirenmon.png",
@@ -16626,6 +17313,9 @@
     "name": "Taomon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Dark"
+    ],
     "type": "Wizard",
     "personality": "Enlightened",
     "image": "/images/digimon/taomon.png",
@@ -16707,6 +17397,9 @@
     "name": "Digitamamon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Dark"
+    ],
     "type": "Perfect",
     "personality": "Reckless",
     "image": "/images/digimon/digitamamon.png",
@@ -16783,6 +17476,9 @@
     "name": "SkullMeramon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Fire",
     "personality": "Zealous",
     "image": "/images/digimon/skullmeramon.png",
@@ -16863,6 +17559,9 @@
     "name": "Deramon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Bird",
     "personality": "Strategic",
     "image": "/images/digimon/deramon.png",
@@ -16941,6 +17640,9 @@
     "name": "Triceramon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Ceratopsian",
     "personality": "Zealous",
     "image": "/images/digimon/triceramon.png",
@@ -17020,6 +17722,9 @@
     "name": "DoruGreymon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Beast Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/dorugreymon.png",
@@ -17100,6 +17805,9 @@
     "name": "Knightmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Warrior",
     "personality": "Zealous",
     "image": "/images/digimon/knightmon.png",
@@ -17179,6 +17887,9 @@
     "name": "Divermon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Aquatic Beast Man",
     "personality": "Daring",
     "image": "/images/digimon/divermon.png",
@@ -17262,6 +17973,9 @@
     "name": "Pandamon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Earth"
+    ],
     "type": "Puppet",
     "personality": "Sociable",
     "image": "/images/digimon/pandamon.png",
@@ -17343,6 +18057,9 @@
     "name": "Pumpkinmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Puppet",
     "personality": "Sly",
     "image": "/images/digimon/pumpkinmon.png",
@@ -17420,6 +18137,9 @@
     "name": "BigMamemon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Mutant",
     "personality": "Sly",
     "image": "/images/digimon/bigmamemon.png",
@@ -17499,6 +18219,9 @@
     "name": "Piximon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Pixie",
     "personality": "Tolerant",
     "image": "/images/digimon/piximon.png",
@@ -17577,6 +18300,9 @@
     "name": "HippoGryphonmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Mythical Beast",
     "personality": "Strategic",
     "image": "/images/digimon/hippogryphonmon.png",
@@ -17657,6 +18383,9 @@
     "name": "Brachiomon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Water"
+    ],
     "type": "Plesiosaur",
     "personality": "Devoted",
     "image": "/images/digimon/brachiomon.png",
@@ -17736,6 +18465,7 @@
     "name": "Volcanomon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/volcanomon.png",
@@ -17819,6 +18549,9 @@
     "name": "MasterBlimpmon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/masterblimpmon.png",
@@ -17895,6 +18628,9 @@
     "name": "MachGaogamon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Android",
     "personality": "Zealous",
     "image": "/images/digimon/machgaogamon.png",
@@ -17975,6 +18711,9 @@
     "name": "Mamemon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Mutant",
     "personality": "Daring",
     "image": "/images/digimon/mamemon.png",
@@ -18055,6 +18794,9 @@
     "name": "MegaSeadramon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Aquatic",
     "personality": "Strategic",
     "image": "/images/digimon/megaseadramon.png",
@@ -18133,6 +18875,9 @@
     "name": "MetalMamemon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Daring",
     "image": "/images/digimon/metalmamemon.png",
@@ -18212,6 +18957,9 @@
     "name": "Lilamon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Pixie",
     "personality": "Sociable",
     "image": "/images/digimon/lilamon.png",
@@ -18290,6 +19038,9 @@
     "name": "Lillymon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Pixie",
     "personality": "Sociable",
     "image": "/images/digimon/lillymon.png",
@@ -18368,6 +19119,9 @@
     "name": "Locomon",
     "stage": "Ultimate",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/locomon.png",
@@ -18446,6 +19200,9 @@
     "name": "Astamon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Wizard",
     "personality": "Zealous",
     "image": "/images/digimon/astamon.png",
@@ -18527,6 +19284,9 @@
     "name": "Arukenimon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Dark Beast",
     "personality": "Friendly",
     "image": "/images/digimon/arukenimon.png",
@@ -18609,6 +19369,9 @@
     "name": "Myotismon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Undead",
     "personality": "Enlightened",
     "image": "/images/digimon/myotismon.png",
@@ -18689,6 +19452,7 @@
     "name": "Etemon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [],
     "type": "Puppet",
     "personality": "Opportunistic",
     "image": "/images/digimon/etemon.png",
@@ -18770,6 +19534,9 @@
     "name": "Okuwamon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Zealous",
     "image": "/images/digimon/okuwamon.png",
@@ -18849,6 +19616,9 @@
     "name": "Orochimon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Dark Dragon",
     "personality": "Daring",
     "image": "/images/digimon/orochimon.png",
@@ -18930,6 +19700,7 @@
     "name": "Garbagemon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mutant",
     "personality": "Sociable",
     "image": "/images/digimon/garbagemon.png",
@@ -19008,6 +19779,9 @@
     "name": "Gigadramon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Android",
     "personality": "Reckless",
     "image": "/images/digimon/gigadramon.png",
@@ -19090,6 +19864,9 @@
     "name": "CannonBeemon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Opportunistic",
     "image": "/images/digimon/cannonbeemon.png",
@@ -19168,6 +19945,9 @@
     "name": "Groundramon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Earth"
+    ],
     "type": "Earth Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/groundramon.png",
@@ -19247,6 +20027,9 @@
     "name": "Sharkmon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Android",
     "personality": "Reckless",
     "image": "/images/digimon/sharkmon.png",
@@ -19326,6 +20109,9 @@
     "name": "Shaujinmon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Water"
+    ],
     "type": "Wizard",
     "personality": "Friendly",
     "image": "/images/digimon/shaujinmon.png",
@@ -19406,6 +20192,9 @@
     "name": "Cherrymon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Plant"
+    ],
     "type": "Vegetation",
     "personality": "Friendly",
     "image": "/images/digimon/cherrymon.png",
@@ -19485,6 +20274,9 @@
     "name": "SkullGreymon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Undead",
     "personality": "Reckless",
     "image": "/images/digimon/skullgreymon.png",
@@ -19563,6 +20355,9 @@
     "name": "SkullSatamon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Undead",
     "personality": "Enlightened",
     "image": "/images/digimon/skullsatamon.png",
@@ -19643,6 +20438,9 @@
     "name": "SkullSeadramon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Undead",
     "personality": "Strategic",
     "image": "/images/digimon/skullseadramon.png",
@@ -19723,6 +20521,9 @@
     "name": "DarkSuperStarmon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Mutant",
     "personality": "Friendly",
     "image": "/images/digimon/darksuperstarmon.png",
@@ -19803,6 +20604,9 @@
     "name": "Dragomon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Water"
+    ],
     "type": "Aquatic Beast Man",
     "personality": "Overprotective",
     "image": "/images/digimon/dragomon.png",
@@ -19886,6 +20690,9 @@
     "name": "Tankdramon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Machine",
     "personality": "Friendly",
     "image": "/images/digimon/tankdramon.png",
@@ -19963,6 +20770,9 @@
     "name": "ShogunGekomon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Amphibian",
     "personality": "Sly",
     "image": "/images/digimon/shogungekomon.png",
@@ -20042,6 +20852,9 @@
     "name": "Datamon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Machine",
     "personality": "Strategic",
     "image": "/images/digimon/datamon.png",
@@ -20119,6 +20932,7 @@
     "name": "Phantomon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [],
     "type": "Ghost",
     "personality": "Strategic",
     "image": "/images/digimon/phantomon.png",
@@ -20199,6 +21013,9 @@
     "name": "BlackKingNumemon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Mollusk",
     "personality": "Sociable",
     "image": "/images/digimon/blackkingnumemon.png",
@@ -20276,6 +21093,9 @@
     "name": "BlueMeramon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Fire",
     "personality": "Zealous",
     "image": "/images/digimon/bluemeramon.png",
@@ -20356,6 +21176,9 @@
     "name": "Vademon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Alien",
     "personality": "Overprotective",
     "image": "/images/digimon/vademon.png",
@@ -20435,6 +21258,9 @@
     "name": "Matadormon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Undead",
     "personality": "Zealous",
     "image": "/images/digimon/matadormon.png",
@@ -20514,6 +21340,7 @@
     "name": "Mummymon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [],
     "type": "Undead",
     "personality": "Reckless",
     "image": "/images/digimon/mummymon.png",
@@ -20593,6 +21420,9 @@
     "name": "Mistymon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Magic Warrior",
     "personality": "Enlightened",
     "image": "/images/digimon/mistymon.png",
@@ -20675,6 +21505,9 @@
     "name": "Megadramon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Android",
     "personality": "Reckless",
     "image": "/images/digimon/megadramon.png",
@@ -20756,6 +21589,9 @@
     "name": "WarGrowlmon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Android",
     "personality": "Daring",
     "image": "/images/digimon/wargrowlmon.png",
@@ -20838,6 +21674,9 @@
     "name": "MetalTyrannomon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Zealous",
     "image": "/images/digimon/metaltyrannomon.png",
@@ -20919,6 +21758,10 @@
     "name": "Lucemon CM",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Null"
+    ],
     "type": "Evil King",
     "personality": "Enlightened",
     "image": "/images/digimon/lucemon-cm.png",
@@ -21004,6 +21847,9 @@
     "name": "LadyDevimon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Dark Angel",
     "personality": "Enlightened",
     "image": "/images/digimon/ladydevimon.png",
@@ -21086,6 +21932,9 @@
     "name": "Wisemon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Wizard",
     "personality": "Enlightened",
     "image": "/images/digimon/wisemon.png",
@@ -21167,6 +22016,9 @@
     "name": "WaruSeadramon",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Aquatic",
     "personality": "Sly",
     "image": "/images/digimon/waruseadramon.png",
@@ -21246,6 +22098,9 @@
     "name": "Shakkoumon",
     "stage": "Ultimate",
     "attribute": "Free",
+    "elements": [
+      "Light"
+    ],
     "type": "Mutant",
     "personality": "Overprotective",
     "image": "/images/digimon/shakkoumon.png",
@@ -21325,6 +22180,9 @@
     "name": "Silphymon",
     "stage": "Ultimate",
     "attribute": "Free",
+    "elements": [
+      "Wind"
+    ],
     "type": "Beast Man",
     "personality": "Tolerant",
     "image": "/images/digimon/silphymon.png",
@@ -21405,6 +22263,9 @@
     "name": "Dinobeemon",
     "stage": "Ultimate",
     "attribute": "Free",
+    "elements": [
+      "Plant"
+    ],
     "type": "Mutant",
     "personality": "Tolerant",
     "image": "/images/digimon/dinobeemon.png",
@@ -21486,6 +22347,9 @@
     "name": "Paildramon",
     "stage": "Ultimate",
     "attribute": "Free",
+    "elements": [
+      "Null"
+    ],
     "type": "Dragon Man",
     "personality": "Zealous",
     "image": "/images/digimon/paildramon.png",
@@ -21566,6 +22430,9 @@
     "name": "Infermon",
     "stage": "Ultimate",
     "attribute": "Unknown",
+    "elements": [
+      "Dark"
+    ],
     "type": "Unidentified",
     "personality": "Sly",
     "image": "/images/digimon/infermon.png",
@@ -21646,6 +22513,9 @@
     "name": "Aldamon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Fire"
+    ],
     "type": "Wizard",
     "personality": "Zealous",
     "image": "/images/digimon/aldamon.png",
@@ -21724,6 +22594,9 @@
     "name": "Beowolfmon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Light"
+    ],
     "type": "Warrior",
     "personality": "Friendly",
     "image": "/images/digimon/beowolfmon.png",
@@ -21799,6 +22672,9 @@
     "name": "Apollomon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Deity",
     "personality": "Daring",
     "image": "/images/digimon/apollomon.png",
@@ -21886,6 +22762,10 @@
     "name": "Alphamon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light",
+      "Null"
+    ],
     "type": "Holy Knight",
     "personality": "Friendly",
     "image": "/images/digimon/alphamon.png",
@@ -21974,6 +22854,10 @@
     "name": "UlforceVeedramon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind",
+      "Light"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/ulforceveedramon.png",
@@ -22063,6 +22947,9 @@
     "name": "Varodurumon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Bird",
     "personality": "Sociable",
     "image": "/images/digimon/varodurumon.png",
@@ -22150,6 +23037,7 @@
     "name": "Venusmon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [],
     "type": "Deity",
     "personality": "Tolerant",
     "image": "/images/digimon/venusmon.png",
@@ -22235,6 +23123,10 @@
     "name": "WarGreymon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire",
+      "Null"
+    ],
     "type": "Dragon Man",
     "personality": "Daring",
     "image": "/images/digimon/wargreymon.png",
@@ -22321,6 +23213,10 @@
     "name": "Ouryumon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity",
+      "Steel"
+    ],
     "type": "Beast Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/ouryumon.png",
@@ -22408,6 +23304,9 @@
     "name": "Ophanimon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Super Angel",
     "personality": "Tolerant",
     "image": "/images/digimon/ophanimon.png",
@@ -22490,6 +23389,9 @@
     "name": "ClavisAngemon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Virtue",
     "personality": "Devoted",
     "image": "/images/digimon/clavisangemon.png",
@@ -22564,6 +23466,9 @@
     "name": "Craniamon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Holy Knight",
     "personality": "Devoted",
     "image": "/images/digimon/craniamon.png",
@@ -22651,6 +23556,10 @@
     "name": "Eaglemon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel",
+      "Null"
+    ],
     "type": "Giant Bird",
     "personality": "Enlightened",
     "image": "/images/digimon/eaglemon.png",
@@ -22734,6 +23643,10 @@
     "name": "Chronomon HM",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire",
+      "Light"
+    ],
     "type": "Bird Man",
     "personality": "Tolerant",
     "image": "/images/digimon/chronomon-hm.png",
@@ -22813,6 +23726,9 @@
     "name": "Cherubimon (Black)",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Dark"
+    ],
     "type": "Cherub",
     "personality": "Strategic",
     "image": "/images/digimon/cherubimon-black.png",
@@ -22897,6 +23813,9 @@
     "name": "Cherubimon (Good)",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Cherub",
     "personality": "Strategic",
     "image": "/images/digimon/cherubimon-good.png",
@@ -22980,6 +23899,9 @@
     "name": "Goldramon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Dragon",
     "personality": "Enlightened",
     "image": "/images/digimon/goldramon.png",
@@ -23058,6 +23980,10 @@
     "name": "ShineGreymon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Earth",
+      "Light"
+    ],
     "type": "Shining Dragon",
     "personality": "Friendly",
     "image": "/images/digimon/shinegreymon.png",
@@ -23142,6 +24068,9 @@
     "name": "Justimon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Android",
     "personality": "Reckless",
     "image": "/images/digimon/justimon.png",
@@ -23227,6 +24156,9 @@
     "name": "SkullMammothmon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Undead",
     "personality": "Zealous",
     "image": "/images/digimon/skullmammothmon.png",
@@ -23303,6 +24235,10 @@
     "name": "SlashAngemon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light",
+      "Steel"
+    ],
     "type": "Great Angel",
     "personality": "Reckless",
     "image": "/images/digimon/slashangemon.png",
@@ -23386,6 +24322,10 @@
     "name": "Kentaurosmon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire",
+      "Ice"
+    ],
     "type": "Holy Knight",
     "personality": "Strategic",
     "image": "/images/digimon/kentaurosmon.png",
@@ -23473,6 +24413,9 @@
     "name": "Slayerdramon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon Man",
     "personality": "Daring",
     "image": "/images/digimon/slayerdramon.png",
@@ -23567,6 +24510,9 @@
     "name": "Seraphimon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Seraph",
     "personality": "Enlightened",
     "image": "/images/digimon/seraphimon.png",
@@ -23649,6 +24595,9 @@
     "name": "MegaGargomon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Machine",
     "personality": "Tolerant",
     "image": "/images/digimon/megagargomon.png",
@@ -23731,6 +24680,9 @@
     "name": "Durandamon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel"
+    ],
     "type": "Holy Sword",
     "personality": "Zealous",
     "image": "/images/digimon/durandamon.png",
@@ -23816,6 +24768,9 @@
     "name": "Neptunemon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Water"
+    ],
     "type": "Deity",
     "personality": "Daring",
     "image": "/images/digimon/neptunemon.png",
@@ -23904,6 +24859,9 @@
     "name": "HiAndromon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Devoted",
     "image": "/images/digimon/hiandromon.png",
@@ -23982,6 +24940,10 @@
     "name": "BanchoLeomon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire",
+      "Light"
+    ],
     "type": "Beast Man",
     "personality": "Daring",
     "image": "/images/digimon/bancholeomon.png",
@@ -24070,6 +25032,9 @@
     "name": "HerculesKabuterimon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Insectoid",
     "personality": "Sly",
     "image": "/images/digimon/herculeskabuterimon.png",
@@ -24144,6 +25109,9 @@
     "name": "Phoenixmon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Beast",
     "personality": "Tolerant",
     "image": "/images/digimon/phoenixmon.png",
@@ -24220,6 +25188,9 @@
     "name": "Magnadramon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Dragon",
     "personality": "Tolerant",
     "image": "/images/digimon/magnadramon.png",
@@ -24296,6 +25267,11 @@
     "name": "Mastemon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light",
+      "Dark",
+      "Null"
+    ],
     "type": "Angel",
     "personality": "Tolerant",
     "image": "/images/digimon/mastemon.png",
@@ -24385,6 +25361,7 @@
     "name": "MarineAngemon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [],
     "type": "Pixie",
     "personality": "Tolerant",
     "image": "/images/digimon/marineangemon.png",
@@ -24458,6 +25435,9 @@
     "name": "Marsmon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Deity",
     "personality": "Zealous",
     "image": "/images/digimon/marsmon.png",
@@ -24543,6 +25523,9 @@
     "name": "Jupitermon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/jupitermon.png",
@@ -24632,6 +25615,10 @@
     "name": "Ravemon",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind",
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Sociable",
     "image": "/images/digimon/ravemon.png",
@@ -24719,6 +25706,10 @@
     "name": "UltimateBrachiomon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Wind",
+      "Earth"
+    ],
     "type": "Android",
     "personality": "Devoted",
     "image": "/images/digimon/ultimatebrachiomon.png",
@@ -24802,6 +25793,10 @@
     "name": "Vulcanusmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Steel",
+      "Null"
+    ],
     "type": "Deity",
     "personality": "Tolerant",
     "image": "/images/digimon/vulcanusmon.png",
@@ -24887,6 +25882,9 @@
     "name": "Gankoomon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/gankoomon.png",
@@ -24973,6 +25971,9 @@
     "name": "Kuzuhamon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Dark"
+    ],
     "type": "Deity",
     "personality": "Enlightened",
     "image": "/images/digimon/kuzuhamon.png",
@@ -25057,6 +26058,9 @@
     "name": "GroundLocomon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Machine",
     "personality": "Sociable",
     "image": "/images/digimon/groundlocomon.png",
@@ -25131,6 +26135,9 @@
     "name": "Gryphonmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Wind"
+    ],
     "type": "Mythical Beast",
     "personality": "Strategic",
     "image": "/images/digimon/gryphonmon.png",
@@ -25208,6 +26215,10 @@
     "name": "Ceresmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire",
+      "Plant"
+    ],
     "type": "Deity",
     "personality": "Strategic",
     "image": "/images/digimon/ceresmon.png",
@@ -25305,6 +26316,10 @@
     "name": "Ceresmon Medium",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire",
+      "Plant"
+    ],
     "type": "Deity",
     "personality": "Strategic",
     "image": "/images/digimon/ceresmon-medium.png",
@@ -25399,6 +26414,10 @@
     "name": "SaberLeomon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Wind",
+      "Null"
+    ],
     "type": "Ancient Beast",
     "personality": "Zealous",
     "image": "/images/digimon/saberleomon.png",
@@ -25485,6 +26504,10 @@
     "name": "Sakuyamon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Light",
+      "Null"
+    ],
     "type": "Deity",
     "personality": "Enlightened",
     "image": "/images/digimon/sakuyamon.png",
@@ -25568,6 +26591,9 @@
     "name": "Jesmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Holy Knight",
     "personality": "Friendly",
     "image": "/images/digimon/jesmon.png",
@@ -25657,6 +26683,10 @@
     "name": "JumboGamemon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Water",
+      "Null"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/jumbogamemon.png",
@@ -25742,6 +26772,9 @@
     "name": "Dianamon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Ice"
+    ],
     "type": "Deity",
     "personality": "Enlightened",
     "image": "/images/digimon/dianamon.png",
@@ -25829,6 +26862,9 @@
     "name": "Dynasmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire"
+    ],
     "type": "Holy Knight",
     "personality": "Enlightened",
     "image": "/images/digimon/dynasmon.png",
@@ -25916,6 +26952,11 @@
     "name": "Leopardmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Earth",
+      "Light",
+      "Dark"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/leopardmon.png",
@@ -26013,6 +27054,11 @@
     "name": "Leopardmon LM",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Earth",
+      "Light",
+      "Electricity"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/leopardmon-lm.png",
@@ -26106,6 +27152,10 @@
     "name": "Dorugoramon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire",
+      "Steel"
+    ],
     "type": "Beast Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/dorugoramon.png",
@@ -26190,6 +27240,10 @@
     "name": "PileVolcanomon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire",
+      "Earth"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/pilevolcanomon.png",
@@ -26276,6 +27330,9 @@
     "name": "PrinceMamemon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Mutant",
     "personality": "Sly",
     "image": "/images/digimon/princemamemon.png",
@@ -26352,6 +27409,9 @@
     "name": "Plesiomon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Null"
+    ],
     "type": "Plesiosaur",
     "personality": "Reckless",
     "image": "/images/digimon/plesiomon.png",
@@ -26427,6 +27487,9 @@
     "name": "Boltmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Steel"
+    ],
     "type": "Android",
     "personality": "Zealous",
     "image": "/images/digimon/boltmon.png",
@@ -26504,6 +27567,10 @@
     "name": "MirageGaogamon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Light",
+      "Null"
+    ],
     "type": "Beast Knight",
     "personality": "Zealous",
     "image": "/images/digimon/miragegaogamon.png",
@@ -26591,6 +27658,9 @@
     "name": "MetalGarurumon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Ice"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/metalgarurumon.png",
@@ -26678,6 +27748,9 @@
     "name": "MetalSeadramon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Light"
+    ],
     "type": "Android",
     "personality": "Strategic",
     "image": "/images/digimon/metalseadramon.png",
@@ -26758,6 +27831,10 @@
     "name": "MedievalGallantmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire",
+      "Wind"
+    ],
     "type": "Warrior",
     "personality": "Enlightened",
     "image": "/images/digimon/medievalgallantmon.png",
@@ -26838,6 +27915,9 @@
     "name": "Rosemon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Pixie",
     "personality": "Sociable",
     "image": "/images/digimon/rosemon.png",
@@ -26923,6 +28003,9 @@
     "name": "Lotosmon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Light"
+    ],
     "type": "Pixie",
     "personality": "Enlightened",
     "image": "/images/digimon/lotosmon.png",
@@ -27012,6 +28095,10 @@
     "name": "AvengeKidmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Steel"
+    ],
     "type": "Dragon Man",
     "personality": "Daring",
     "image": "/images/digimon/avengekidmon.png",
@@ -27097,6 +28184,9 @@
     "name": "Ebemon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Overprotective",
     "image": "/images/digimon/ebemon.png",
@@ -27180,6 +28270,9 @@
     "name": "VenomMyotismon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Dark Beast",
     "personality": "Enlightened",
     "image": "/images/digimon/venommyotismon.png",
@@ -27256,6 +28349,9 @@
     "name": "AncientWisemon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Null"
+    ],
     "type": "Ancient Mutant",
     "personality": "Enlightened",
     "image": "/images/digimon/ancientwisemon.png",
@@ -27339,6 +28435,9 @@
     "name": "Gaiomon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dragon Man",
     "personality": "Reckless",
     "image": "/images/digimon/gaiomon.png",
@@ -27424,6 +28523,9 @@
     "name": "ChaosGallantmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Dark Knight",
     "personality": "Reckless",
     "image": "/images/digimon/chaosgallantmon.png",
@@ -27509,6 +28611,9 @@
     "name": "Chaosdramon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Machine",
     "personality": "Zealous",
     "image": "/images/digimon/chaosdramon.png",
@@ -27583,6 +28688,9 @@
     "name": "Callismon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Dark Beast",
     "personality": "Reckless",
     "image": "/images/digimon/callismon.png",
@@ -27667,6 +28775,9 @@
     "name": "Gundramon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Machine",
     "personality": "Reckless",
     "image": "/images/digimon/gundramon.png",
@@ -27750,6 +28861,7 @@
     "name": "KingEtemon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [],
     "type": "Puppet",
     "personality": "Daring",
     "image": "/images/digimon/kingetemon.png",
@@ -27826,6 +28938,9 @@
     "name": "GranDracmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Dark Beast",
     "personality": "Zealous",
     "image": "/images/digimon/grandracmon.png",
@@ -27910,6 +29025,10 @@
     "name": "Chronomon DM",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
     "type": "Dragon Man",
     "personality": "Reckless",
     "image": "/images/digimon/chronomon-dm.png",
@@ -27990,6 +29109,10 @@
     "name": "Zanbamon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Steel",
+      "Null"
+    ],
     "type": "Wizard",
     "personality": "Reckless",
     "image": "/images/digimon/zanbamon.png",
@@ -28074,6 +29197,9 @@
     "name": "ZombiePlutomon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Undead",
     "personality": "Daring",
     "image": "/images/digimon/zombieplutomon.png",
@@ -28159,6 +29285,10 @@
     "name": "Darkdramon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Null"
+    ],
     "type": "Android",
     "personality": "Zealous",
     "image": "/images/digimon/darkdramon.png",
@@ -28246,6 +29376,9 @@
     "name": "TigerVespamon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Opportunistic",
     "image": "/images/digimon/tigervespamon.png",
@@ -28324,6 +29457,9 @@
     "name": "Titamon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Earth"
+    ],
     "type": "Deity",
     "personality": "Reckless",
     "image": "/images/digimon/titamon.png",
@@ -28410,6 +29546,9 @@
     "name": "TyrantKabuterimon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Insectoid",
     "personality": "Reckless",
     "image": "/images/digimon/tyrantkabuterimon.png",
@@ -28492,6 +29631,9 @@
     "name": "Creepymon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Evil King",
     "personality": "Enlightened",
     "image": "/images/digimon/creepymon.png",
@@ -28568,6 +29710,9 @@
     "name": "Gallantmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Knight",
     "personality": "Daring",
     "image": "/images/digimon/gallantmon.png",
@@ -28658,6 +29803,10 @@
     "name": "Bacchusmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Water",
+      "Null"
+    ],
     "type": "Deity",
     "personality": "Zealous",
     "image": "/images/digimon/bacchusmon.png",
@@ -28747,6 +29896,9 @@
     "name": "Bacchusmon DM",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Water"
+    ],
     "type": "Deity",
     "personality": "Zealous",
     "image": "/images/digimon/bacchusmon-dm.png",
@@ -28823,6 +29975,9 @@
     "name": "Barbamon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Evil King",
     "personality": "Enlightened",
     "image": "/images/digimon/barbamon.png",
@@ -28907,6 +30062,9 @@
     "name": "Piedmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Wind"
+    ],
     "type": "Wizard",
     "personality": "Strategic",
     "image": "/images/digimon/piedmon.png",
@@ -28985,6 +30143,9 @@
     "name": "Puppetmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Puppet",
     "personality": "Friendly",
     "image": "/images/digimon/puppetmon.png",
@@ -29061,6 +30222,9 @@
     "name": "Pharaohmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Wizard",
     "personality": "Reckless",
     "image": "/images/digimon/pharaohmon.png",
@@ -29138,6 +30302,9 @@
     "name": "Pukumon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Mutant",
     "personality": "Opportunistic",
     "image": "/images/digimon/pukumon.png",
@@ -29213,6 +30380,7 @@
     "name": "PlatinumNumemon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [],
     "type": "Mutant",
     "personality": "Sociable",
     "image": "/images/digimon/platinumnumemon.png",
@@ -29299,6 +30467,9 @@
     "name": "Plutomon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Deity",
     "personality": "Daring",
     "image": "/images/digimon/plutomon.png",
@@ -29385,6 +30556,9 @@
     "name": "Breakdramon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Machine Dragon",
     "personality": "Reckless",
     "image": "/images/digimon/breakdramon.png",
@@ -29471,6 +30645,10 @@
     "name": "MaloMyotismon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
     "type": "Evil King",
     "personality": "Enlightened",
     "image": "/images/digimon/malomyotismon.png",
@@ -29553,6 +30731,9 @@
     "name": "BeelStarmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Wizard",
     "personality": "Daring",
     "image": "/images/digimon/beelstarmon.png",
@@ -29638,6 +30819,10 @@
     "name": "Beelzemon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Steel"
+    ],
     "type": "Evil King",
     "personality": "Zealous",
     "image": "/images/digimon/beelzemon.png",
@@ -29724,6 +30909,10 @@
     "name": "Belphemon SM",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Null"
+    ],
     "type": "Evil King",
     "personality": "Zealous",
     "image": "/images/digimon/belphemon-sm.png",
@@ -29811,6 +31000,10 @@
     "name": "MagnaKidmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Wind",
+      "Steel"
+    ],
     "type": "Dragon Man",
     "personality": "Zealous",
     "image": "/images/digimon/magnakidmon.png",
@@ -29896,6 +31089,10 @@
     "name": "Minervamon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Wind",
+      "Steel"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/minervamon.png",
@@ -29983,6 +31180,9 @@
     "name": "Millenniummon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Composite",
     "personality": "Friendly",
     "image": "/images/digimon/millenniummon.png",
@@ -30057,6 +31257,9 @@
     "name": "Machinedramon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Machine",
     "personality": "Reckless",
     "image": "/images/digimon/machinedramon.png",
@@ -30133,6 +31336,10 @@
     "name": "Megidramon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire",
+      "Null"
+    ],
     "type": "Evil Dragon",
     "personality": "Daring",
     "image": "/images/digimon/megidramon.png",
@@ -30219,6 +31426,7 @@
     "name": "MetalEtemon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [],
     "type": "Android",
     "personality": "Opportunistic",
     "image": "/images/digimon/metaletemon.png",
@@ -30299,6 +31507,10 @@
     "name": "Merukimon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Wind",
+      "Null"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/merukimon.png",
@@ -30384,6 +31596,9 @@
     "name": "Junomon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Deity",
     "personality": "Strategic",
     "image": "/images/digimon/junomon.png",
@@ -30472,6 +31687,9 @@
     "name": "Junomon HM",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Deity",
     "personality": "Strategic",
     "image": "/images/digimon/junomon-hm.png",
@@ -30558,6 +31776,9 @@
     "name": "RustTyrannomon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Zealous",
     "image": "/images/digimon/rusttyrannomon.png",
@@ -30641,6 +31862,9 @@
     "name": "Leviamon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Water"
+    ],
     "type": "Evil King",
     "personality": "Strategic",
     "image": "/images/digimon/leviamon.png",
@@ -30726,6 +31950,9 @@
     "name": "Lilithmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Evil King",
     "personality": "Enlightened",
     "image": "/images/digimon/lilithmon.png",
@@ -30803,6 +32030,10 @@
     "name": "LordKnightmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Fire",
+      "Dark"
+    ],
     "type": "Holy Knight",
     "personality": "Daring",
     "image": "/images/digimon/lordknightmon.png",
@@ -30889,6 +32120,10 @@
     "name": "Imperialdramon DM",
     "stage": "Mega",
     "attribute": "Free",
+    "elements": [
+      "Light",
+      "Dark"
+    ],
     "type": "Ancient Dragon",
     "personality": "Zealous",
     "image": "/images/digimon/imperialdramon-dm.png",
@@ -30984,6 +32219,9 @@
     "name": "Imperialdramon FM",
     "stage": "Mega",
     "attribute": "Free",
+    "elements": [
+      "Light"
+    ],
     "type": "Ancient Dragon Man",
     "personality": "Zealous",
     "image": "/images/digimon/imperialdramon-fm.png",
@@ -31080,6 +32318,10 @@
     "name": "Vikemon",
     "stage": "Mega",
     "attribute": "Free",
+    "elements": [
+      "Ice",
+      "Steel"
+    ],
     "type": "Beast Man",
     "personality": "Reckless",
     "image": "/images/digimon/vikemon.png",
@@ -31165,6 +32407,10 @@
     "name": "Valkyrimon",
     "stage": "Mega",
     "attribute": "Free",
+    "elements": [
+      "Ice",
+      "Light"
+    ],
     "type": "Warrior",
     "personality": "Tolerant",
     "image": "/images/digimon/valkyrimon.png",
@@ -31246,6 +32492,9 @@
     "name": "GranKuwagamon",
     "stage": "Mega",
     "attribute": "Free",
+    "elements": [
+      "Plant"
+    ],
     "type": "Insectoid",
     "personality": "Zealous",
     "image": "/images/digimon/grankuwagamon.png",
@@ -31320,6 +32569,9 @@
     "name": "Diaboromon",
     "stage": "Mega",
     "attribute": "Unknown",
+    "elements": [
+      "Dark"
+    ],
     "type": "Unidentified",
     "personality": "Sly",
     "image": "/images/digimon/diaboromon.png",
@@ -31396,6 +32648,9 @@
     "name": "Rapidmon (Armor)",
     "stage": "Armor",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Holy Knight",
     "personality": "Sociable",
     "image": "/images/digimon/rapidmon-armor.png",
@@ -31471,6 +32726,10 @@
     "name": "Magnamon",
     "stage": "Armor",
     "attribute": "Free",
+    "elements": [
+      "Light",
+      "Electricity"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/magnamon.png",
@@ -31559,6 +32818,10 @@
     "name": "EmperorGreymon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Fire",
+      "Earth"
+    ],
     "type": "Dragon Warrior",
     "personality": "Zealous",
     "image": "/images/digimon/emperorgreymon.png",
@@ -31644,6 +32907,9 @@
     "name": "MagnaGarurumon",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Steel"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/magnagarurumon.png",
@@ -31723,6 +32989,9 @@
     "name": "MagnaGarurumon (Detached)",
     "stage": "Hybrid",
     "attribute": "Variable",
+    "elements": [
+      "Light"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/magnagarurumon-detached.png",
@@ -31800,6 +33069,10 @@
     "name": "Alphamon: Ouryuken",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Steel",
+      "Null"
+    ],
     "type": "No Data",
     "personality": "Friendly",
     "image": "/images/digimon/alphamon-ouryuken.png",
@@ -31882,6 +33155,9 @@
     "name": "Craniamon + Enbarrmon",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Null"
+    ],
     "type": "Holy Knight",
     "personality": "Devoted",
     "image": "/images/digimon/craniamon-plus-enbarrmon.png",
@@ -31960,6 +33236,9 @@
     "name": "Imperialdramon PM",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Ancient Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/imperialdramon-pm.png",
@@ -32038,6 +33317,10 @@
     "name": "Omnimon",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire",
+      "Ice"
+    ],
     "type": "Holy Knight",
     "personality": "Daring",
     "image": "/images/digimon/omnimon.png",
@@ -32130,6 +33413,10 @@
     "name": "Omnimon Zwart",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Ice",
+      "Dark"
+    ],
     "type": "Holy Knight",
     "personality": "Friendly",
     "image": "/images/digimon/omnimon-zwart.png",
@@ -32218,6 +33505,10 @@
     "name": "Chaosmon",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Light",
+      "Dark"
+    ],
     "type": "Unique",
     "personality": "Daring",
     "image": "/images/digimon/chaosmon.png",
@@ -32300,6 +33591,9 @@
     "name": "Chaosmon: Valdur Arm",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Light"
+    ],
     "type": "Unique",
     "personality": "Daring",
     "image": "/images/digimon/chaosmon-valdur-arm.png",
@@ -32382,6 +33676,10 @@
     "name": "GraceNovamon",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire",
+      "Ice"
+    ],
     "type": "Galaxy",
     "personality": "Enlightened",
     "image": "/images/digimon/gracenovamon.png",
@@ -32464,6 +33762,9 @@
     "name": "ShineGreymon BM",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Fire"
+    ],
     "type": "Shining Dragon",
     "personality": "Friendly",
     "image": "/images/digimon/shinegreymon-bm.png",
@@ -32545,6 +33846,10 @@
     "name": "Susanomon",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Light",
+      "Electricity"
+    ],
     "type": "Deity",
     "personality": "Zealous",
     "image": "/images/digimon/susanomon.png",
@@ -32628,6 +33933,9 @@
     "name": "Jupitermon WM",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/jupitermon-wm.png",
@@ -32712,6 +34020,10 @@
     "name": "Ravemon BM",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind",
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Sociable",
     "image": "/images/digimon/ravemon-bm.png",
@@ -32795,6 +34107,10 @@
     "name": "Examon",
     "stage": "Mega +",
     "attribute": "Data",
+    "elements": [
+      "Fire",
+      "Electricity"
+    ],
     "type": "Holy Knight",
     "personality": "Reckless",
     "image": "/images/digimon/examon.png",
@@ -32881,6 +34197,9 @@
     "name": "MirageGaogamon BM",
     "stage": "Mega +",
     "attribute": "Data",
+    "elements": [
+      "Light"
+    ],
     "type": "Beast Knight",
     "personality": "Zealous",
     "image": "/images/digimon/miragegaogamon-bm.png",
@@ -32964,6 +34283,9 @@
     "name": "Rosemon BM",
     "stage": "Mega +",
     "attribute": "Data",
+    "elements": [
+      "Light"
+    ],
     "type": "Pixie",
     "personality": "Sociable",
     "image": "/images/digimon/rosemon-bm.png",
@@ -33044,6 +34366,9 @@
     "name": "Titamon + SkullBaluchimon",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Deity",
     "personality": "Reckless",
     "image": "/images/digimon/titamon-plus-skullbaluchimon.png",
@@ -33121,6 +34446,9 @@
     "name": "Gallantmon CM",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Knight",
     "personality": "Daring",
     "image": "/images/digimon/gallantmon-cm.png",
@@ -33204,6 +34532,9 @@
     "name": "Beelzemon BM",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Evil King",
     "personality": "Zealous",
     "image": "/images/digimon/beelzemon-bm.png",
@@ -33287,6 +34618,9 @@
     "name": "Belphemon RM",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Evil King",
     "personality": "Zealous",
     "image": "/images/digimon/belphemon-rm.png",
@@ -33370,6 +34704,10 @@
     "name": "Mervamon",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Wind",
+      "Null"
+    ],
     "type": "Deity",
     "personality": "Friendly",
     "image": "/images/digimon/mervamon.png",
@@ -33454,6 +34792,10 @@
     "name": "Lucemon SM",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Fire",
+      "Light"
+    ],
     "type": "Demon God",
     "personality": "Enlightened",
     "image": "/images/digimon/lucemon-sm.png",
@@ -33539,6 +34881,9 @@
     "name": "Armageddemon",
     "stage": "Mega +",
     "attribute": "Unknown",
+    "elements": [
+      "Dark"
+    ],
     "type": "Unidentified",
     "personality": "Sly",
     "image": "/images/digimon/armageddemon.png",
@@ -33620,6 +34965,9 @@
     "name": "Agumon (Bond of Bravery)",
     "stage": "Mega +",
     "attribute": "Unknown",
+    "elements": [
+      "Fire"
+    ],
     "type": "Unidentified",
     "personality": "Brave",
     "image": "/images/digimon/agumon-bond-of-bravery.png",
@@ -33701,6 +35049,7 @@
     "name": "Apocalymon",
     "stage": "Mega +",
     "attribute": "Unknown",
+    "elements": [],
     "type": "Unidentified",
     "personality": "Strategic",
     "image": "/images/digimon/apocalymon.png",
@@ -33774,6 +35123,10 @@
     "name": "Gabumon (Bond of Friendship)",
     "stage": "Mega +",
     "attribute": "Unknown",
+    "elements": [
+      "Steel",
+      "Null"
+    ],
     "type": "Unidentified",
     "personality": "Compassionate",
     "image": "/images/digimon/gabumon-bond-of-friendship.png",
@@ -33855,6 +35208,10 @@
     "name": "CresGarurumon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Ice",
+      "Steel"
+    ],
     "type": "Beast Knight",
     "personality": "Zealous",
     "image": "/images/digimon/cresgarurumon.png",
@@ -33942,6 +35299,10 @@
     "name": "Parallelmon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Null"
+    ],
     "type": "Mutant",
     "personality": "Reckless",
     "image": "/images/digimon/parallelmon.png",
@@ -34024,6 +35385,9 @@
     "name": "BlitzGreymon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Electricity"
+    ],
     "type": "Android",
     "personality": "Zealous",
     "image": "/images/digimon/blitzgreymon.png",
@@ -34111,6 +35475,10 @@
     "name": "Omnimon Alter-B",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Electricity"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/omnimon-alter-b.png",
@@ -34199,6 +35567,10 @@
     "name": "Omnimon Alter-S",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Light",
+      "Electricity"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/omnimon-alter-s.png",
@@ -34288,6 +35660,9 @@
     "name": "Omnimon Zwart Defeat",
     "stage": "Mega +",
     "attribute": "Virus",
+    "elements": [
+      "Dark"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/omnimon-zwart-defeat.png",
@@ -34375,6 +35750,10 @@
     "name": "BanchoMamemon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Fire",
+      "Electricity"
+    ],
     "type": "Mutant",
     "personality": "Reckless",
     "image": "/images/digimon/banchomamemon.png",
@@ -34456,6 +35835,9 @@
     "name": "BanchoLillymon",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Plant"
+    ],
     "type": "Pixie",
     "personality": "Daring",
     "image": "/images/digimon/bancholillymon.png",
@@ -34536,6 +35918,9 @@
     "name": "BanchoGolemon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Earth"
+    ],
     "type": "Mineral",
     "personality": "Daring",
     "image": "/images/digimon/banchogolemon.png",
@@ -34616,6 +36001,10 @@
     "name": "BanchoStingmon",
     "stage": "Mega",
     "attribute": "Free",
+    "elements": [
+      "Fire",
+      "Steel"
+    ],
     "type": "Insectoid",
     "personality": "Zealous",
     "image": "/images/digimon/banchostingmon.png",
@@ -34696,6 +36085,10 @@
     "name": "Omnimon MM",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Ice",
+      "Light"
+    ],
     "type": "Holy Knight",
     "personality": "Reckless",
     "image": "/images/digimon/omnimon-mm.png",
@@ -34777,6 +36170,10 @@
     "name": "UlforceVeedramon (X Antibody)",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Wind",
+      "Light"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/ulforceveedramon-x-antibody.png",
@@ -34864,6 +36261,10 @@
     "name": "Magnamon (X Antibody)",
     "stage": "Mega",
     "attribute": "Vaccine",
+    "elements": [
+      "Light",
+      "Electricity"
+    ],
     "type": "Holy Knight",
     "personality": "Zealous",
     "image": "/images/digimon/magnamon-x-antibody.png",
@@ -34951,6 +36352,10 @@
     "name": "Jesmon (X Antibody)",
     "stage": "Mega",
     "attribute": "Data",
+    "elements": [
+      "Light",
+      "Steel"
+    ],
     "type": "Holy Knight",
     "personality": "Friendly",
     "image": "/images/digimon/jesmon-x-antibody.png",
@@ -35038,6 +36443,9 @@
     "name": "Gallantmon (X Antibody)",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Light"
+    ],
     "type": "Holy Knight",
     "personality": "Daring",
     "image": "/images/digimon/gallantmon-x-antibody.png",
@@ -35125,6 +36533,10 @@
     "name": "Omnimon (X Antibody)",
     "stage": "Mega +",
     "attribute": "Vaccine",
+    "elements": [
+      "Ice",
+      "Null"
+    ],
     "type": "Holy Knight",
     "personality": "Daring",
     "image": "/images/digimon/omnimon-x-antibody.png",
@@ -35212,6 +36624,9 @@
     "name": "Agumon (Black)",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Reptile",
     "personality": "Reckless",
     "image": "/images/digimon/agumon-black.png",
@@ -35272,6 +36687,9 @@
     "name": "Gabumon (Black)",
     "stage": "Rookie",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Reptile",
     "personality": "Sly",
     "image": "/images/digimon/gabumon-black.png",
@@ -35333,6 +36751,9 @@
     "name": "Garurumon (Black)",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Beast",
     "personality": "Friendly",
     "image": "/images/digimon/garurumon-black.png",
@@ -35402,6 +36823,9 @@
     "name": "Greymon (Blue)",
     "stage": "Champion",
     "attribute": "Virus",
+    "elements": [
+      "Fire"
+    ],
     "type": "Dinosaur",
     "personality": "Reckless",
     "image": "/images/digimon/greymon-blue.png",
@@ -35471,6 +36895,9 @@
     "name": "MetalGreymon (Blue)",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Steel"
+    ],
     "type": "Android",
     "personality": "Reckless",
     "image": "/images/digimon/metalgreymon-blue.png",
@@ -35552,6 +36979,9 @@
     "name": "WereGarurumon (Black)",
     "stage": "Ultimate",
     "attribute": "Virus",
+    "elements": [
+      "Ice"
+    ],
     "type": "Beast Man",
     "personality": "Friendly",
     "image": "/images/digimon/weregarurumon-black.png",
@@ -35632,6 +37062,10 @@
     "name": "BlackWarGreymon",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Dark",
+      "Null"
+    ],
     "type": "Dragon Man",
     "personality": "Reckless",
     "image": "/images/digimon/blackwargreymon.png",
@@ -35718,6 +37152,10 @@
     "name": "MetalGarurumon (Black)",
     "stage": "Mega",
     "attribute": "Virus",
+    "elements": [
+      "Ice",
+      "Null"
+    ],
     "type": "Android",
     "personality": "Friendly",
     "image": "/images/digimon/metalgarurumon-black.png",

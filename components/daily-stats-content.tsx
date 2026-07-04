@@ -14,10 +14,18 @@ import {
   getMsUntilNextDailyDay,
   getYesterdayDailyAnswerForMode,
 } from "@/lib/classic-game";
-import type { GameMode } from "@/lib/game-session";
+import type { GameMode, GameSessions } from "@/lib/game-session";
 import { getModeLabel } from "@/lib/i18n";
 
 const POLL_MS = 15_000;
+
+function getLocalAttemptCount(mode: GameMode, sessions: GameSessions): number {
+  const session = sessions[mode];
+  if (!session) return 0;
+  return mode === "classic"
+    ? session.guesses.length
+    : session.digivolutionGuesses.length;
+}
 
 function formatAverage(
   average: number | null | undefined,
@@ -55,12 +63,14 @@ function StatRow({
 function ModeStatsBlock({
   mode,
   stats,
+  localAttempts,
   modeLabel,
   labels,
   isStatsLoading,
 }: {
   mode: GameMode;
   stats: PublicClassicStats | null;
+  localAttempts: number;
   modeLabel: string;
   isStatsLoading: boolean;
   labels: {
@@ -77,17 +87,14 @@ function ModeStatsBlock({
       <p className="mb-1 border-b border-white/15 py-2 text-center text-xs font-bold uppercase tracking-wide text-white">
         {modeLabel}
       </p>
-      <StatRow
-        label={labels.players}
-        value={formatLoadedStat(stats?.players, isStatsLoading)}
-      />
-      <StatRow
-        label={labels.attempts}
-        value={formatLoadedStat(stats?.attempts, isStatsLoading)}
-      />
+      <StatRow label={labels.attempts} value={localAttempts} />
       <StatRow
         label={labels.averageGuesses}
         value={formatAverage(stats?.averageAttempts, isStatsLoading)}
+      />
+      <StatRow
+        label={labels.players}
+        value={formatLoadedStat(stats?.players, isStatsLoading)}
       />
       <StatRow label={labels.yesterdaysDigimon} value={yesterdayAnswer.name} />
     </div>
@@ -99,7 +106,7 @@ type DailyStatsContentProps = {
 };
 
 export function DailyStatsContent({ mode }: DailyStatsContentProps) {
-  const { settings } = useGameSettings();
+  const { settings, sessions } = useGameSettings();
   const t = useTranslations();
   const modes = useMemo(
     (): GameMode[] =>
@@ -174,6 +181,7 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
           key={m}
           mode={m}
           stats={statsByMode[m] ?? null}
+          localAttempts={getLocalAttemptCount(m, sessions)}
           isStatsLoading={!loadedModes.has(m)}
           modeLabel={getModeLabel(settings.language, m)}
           labels={statLabels}
