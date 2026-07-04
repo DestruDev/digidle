@@ -22,10 +22,7 @@ const fredoka = Fredoka({
 const siteDescription =
   "A daily Digimon guessing game. Guess the Digimon in Classic or Digivolution Path mode.";
 
-const ogImagePath = "/images/other/demidevimondot%20180x180.PNG";
-
-const faviconPath = "/images/other/demidevimondot%2048x48.PNG";
-const appleIconPath = "/images/other/demidevimondot%20180x180.PNG";
+const ogImagePath = "/icon-180.png";
 
 export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
@@ -46,15 +43,19 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: "Digiguessr",
     description: siteDescription,
     images: [ogImagePath],
   },
   icons: {
-    icon: faviconPath,
-    shortcut: faviconPath,
-    apple: appleIconPath,
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-180.png", type: "image/png", sizes: "180x180" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/icon-180.png",
   },
 };
 
@@ -63,12 +64,36 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const siteUrl = getSiteUrl();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Digiguessr",
+    url: siteUrl.origin,
+    description: siteDescription,
+  };
+  const organizationData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Digiguessr",
+    url: siteUrl.origin,
+    logo: new URL("/icon-180.png", siteUrl).toString(),
+  };
+
   return (
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${fredoka.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([structuredData, organizationData]),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
