@@ -1,3 +1,4 @@
+import type { DigimonElement } from "@/lib/digimon";
 import { STAGE_ORDER } from "@/lib/classic-game";
 import { digimonList, getTraitsWithoutType } from "@/lib/digimon";
 
@@ -22,3 +23,17 @@ export const HOW_TO_PLAY_PERSONALITIES = uniqueSorted(
 export const HOW_TO_PLAY_TRAITS = uniqueSorted(
   digimonList.flatMap((d) => getTraitsWithoutType(d)),
 );
+
+export const HOW_TO_PLAY_COMBAT_ELEMENTS: DigimonElement[] = [
+  "Dark",
+  "Earth",
+  "Electricity",
+  "Fire",
+  "Ice",
+  "Light",
+  "Null",
+  "Plant",
+  "Steel",
+  "Water",
+  "Wind",
+];

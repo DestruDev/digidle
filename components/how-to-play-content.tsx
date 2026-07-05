@@ -6,6 +6,7 @@ import type { GameModeId } from "@/lib/game-modes";
 import { translateGameValues } from "@/lib/game-values-i18n";
 import {
   HOW_TO_PLAY_ATTRIBUTES,
+  HOW_TO_PLAY_COMBAT_ELEMENTS,
   HOW_TO_PLAY_GENERATIONS,
   HOW_TO_PLAY_PERSONALITIES,
   HOW_TO_PLAY_TRAITS,
@@ -75,6 +76,11 @@ function ClassicElementsSection() {
           locale={locale}
         />
         <ElementGroup
+          label={t.columns.elements}
+          values={HOW_TO_PLAY_COMBAT_ELEMENTS}
+          locale={locale}
+        />
+        <ElementGroup
           label={t.howToPlay.type}
           values={HOW_TO_PLAY_TYPES}
           locale={locale}
@@ -110,6 +116,10 @@ function ClassicColorHints() {
       <li>
         <span className="font-bold text-[#b83a3a]">{t.howToPlay.colors.red}</span>{" "}
         {t.howToPlay.redMiss}
+      </li>
+      <li>
+        <span className="font-bold text-[#e6b800]">{t.howToPlay.colors.yellow}</span>{" "}
+        {t.howToPlay.elementsYellowPartial}
       </li>
       <li>{t.howToPlay.generationArrows}</li>
     </ul>

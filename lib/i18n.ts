@@ -140,6 +140,7 @@ export type Messages = {
     greenExact: string;
     orangePartial: string;
     redMiss: string;
+    elementsYellowPartial: string;
     generationArrows: string;
     digipathIntro1: string;
     digipathIntro2: string;
@@ -288,7 +289,7 @@ const en: Messages = {
     classicIntro1:
       "One Digimon is chosen each day in Classic mode. Enter a name and submit guesses until you land on the answer.",
     classicIntro2:
-      "Every guess fills in a row of feedback across Digimon, Generation, Attribute, Type, Base Personality, and Traits. Use those hints to narrow the field.",
+      "Every guess fills in a row of feedback across Digimon, Generation, Attribute, Elements, Type, Base Personality, and Traits. Use those hints to narrow the field.",
     classicReset:
       "Solve the puzzle in as few guesses as possible. A new challenge unlocks at midnight Mountain Time (MDT).",
     classicCluesIntro:
@@ -304,6 +305,8 @@ const en: Messages = {
     orangePartial:
       "means a partial match—for example, one shared trait when the full trait list does not match.",
     redMiss: "means your guess and the answer share nothing for that element.",
+    elementsYellowPartial:
+      "on Elements means your guess shares at least one combat element with the answer, but not the full set.",
     generationArrows:
       "On Generation, arrows can appear when the stage is wrong, pointing up if the answer evolves further along the line or down if it sits earlier.",
     digipathIntro1:
@@ -463,7 +466,7 @@ const es: Messages = {
     classicIntro1:
       "Cada día se elige un Digimon en el modo Clásico. Escribe un nombre y envía intentos hasta acertar la respuesta.",
     classicIntro2:
-      "Cada intento llena una fila de retroalimentación sobre Digimon, Generación, Atributo, Tipo, Personalidad base y Rasgos. Usa esas pistas para acotar el campo.",
+      "Cada intento llena una fila de retroalimentación sobre Digimon, Generación, Atributo, Elementos, Tipo, Personalidad base y Rasgos. Usa esas pistas para acotar el campo.",
     classicReset:
       "Resuelve el puzzle con la menor cantidad de intentos posible. Un nuevo reto se desbloquea a medianoche, hora de las Montañas (MDT).",
     classicCluesIntro:
@@ -479,6 +482,8 @@ const es: Messages = {
     orangePartial:
       "significa coincidencia parcial; por ejemplo, un rasgo compartido cuando la lista completa no coincide.",
     redMiss: "significa que tu intento y la respuesta no comparten nada en ese elemento.",
+    elementsYellowPartial:
+      "en Elementos significa que tu intento comparte al menos un elemento de combate con la respuesta, pero no el conjunto completo.",
     generationArrows:
       "En Generación, pueden aparecer flechas cuando la etapa es incorrecta: hacia arriba si la respuesta evoluciona más adelante en la línea, o hacia abajo si está antes.",
     digipathIntro1:
