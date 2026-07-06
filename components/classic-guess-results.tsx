@@ -357,12 +357,12 @@ export function ClassicGuessResults({
   guesses,
   answer,
   revealGuessId = null,
-  onWinRevealComplete,
+  onRevealComplete,
 }: {
   guesses: GuessResult[];
   answer: Digimon;
   revealGuessId?: number | null;
-  onWinRevealComplete?: () => void;
+  onRevealComplete?: (correct: boolean) => void;
 }) {
   const { settings } = useGameSettings();
   const t = useTranslations();
@@ -393,10 +393,8 @@ export function ClassicGuessResults({
             }
             colorBlindMode={settings.colorBlindMode}
             onRevealComplete={
-              index === 0 &&
-              result.guess.id === revealGuessId &&
-              result.correct.name
-                ? onWinRevealComplete
+              index === 0 && result.guess.id === revealGuessId
+                ? () => onRevealComplete?.(result.correct.name)
                 : undefined
             }
           />

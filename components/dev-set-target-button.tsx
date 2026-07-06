@@ -7,12 +7,14 @@ import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { GameModal } from "@/components/game-modal";
 import {
   useGameSettings,
+  usePlayType,
   useTranslations,
 } from "@/components/game-settings-provider";
 import { findDigimonByName } from "@/lib/classic-game";
 import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
 import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import { resetClassicStats } from "@/lib/classic-stats-client";
+import { isDailyPlayType } from "@/lib/play-type";
 import type { GameMode } from "@/lib/game-session";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 
@@ -21,6 +23,7 @@ const devButtonClass =
 
 export function DevSetTargetButton({ mode }: { mode: GameMode }) {
   const { updateSession } = useGameSettings();
+  const playType = usePlayType(mode);
   const t = useTranslations();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -59,9 +62,11 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
           answer: digimon,
           guesses: [],
         }));
-        void resetClassicStats("classic").then(() => {
-          notifyStatsUpdated();
-        });
+        void (isDailyPlayType(playType)
+          ? resetClassicStats("classic").then(() => {
+              notifyStatsUpdated();
+            })
+          : Promise.resolve());
       } else {
         const { evolvesFrom, evolvesTo } =
           createDigivolutionPathSessionFields(digimon);
@@ -72,13 +77,15 @@ export function DevSetTargetButton({ mode }: { mode: GameMode }) {
           evolvesTo,
           digivolutionGuesses: [],
         }));
-        void resetClassicStats("digivolutionpath").then(() => {
-          notifyStatsUpdated();
-        });
+        void (isDailyPlayType(playType)
+          ? resetClassicStats("digivolutionpath").then(() => {
+              notifyStatsUpdated();
+            })
+          : Promise.resolve());
       }
       closeModal();
     },
-    [mode, updateSession, closeModal],
+    [mode, playType, updateSession, closeModal],
   );
 
   const submitTarget = useCallback(

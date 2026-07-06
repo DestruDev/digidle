@@ -1,0 +1,22 @@
+import type { GameMode } from "@/lib/game-session";
+
+export type PlayType = "daily" | "unlimited";
+
+export const PLAY_TYPES: PlayType[] = ["daily", "unlimited"];
+
+export const UNLIMITED_DAY_KEY = "unlimited";
+
+export type PlayTypeByMode = Record<GameMode, PlayType>;
+
+export const defaultPlayTypeByMode = (): PlayTypeByMode => ({
+  classic: "daily",
+  digivolutionpath: "daily",
+});
+
+export function isDailyPlayType(playType: PlayType): boolean {
+  return playType === "daily";
+}
+
+export function togglePlayType(playType: PlayType): PlayType {
+  return playType === "daily" ? "unlimited" : "daily";
+}

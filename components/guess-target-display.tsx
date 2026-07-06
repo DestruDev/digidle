@@ -6,12 +6,13 @@ import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 
 export function GuessTargetDisplay() {
   const pathname = usePathname();
-  const { sessions } = useGameSettings();
+  const { sessions, settings } = useGameSettings();
   const answer =
     pathname === "/classic"
-      ? sessions.classic?.answer
+      ? sessions.classic[settings.playTypeByMode.classic]?.answer
       : pathname === "/digivolutionpath"
-        ? sessions.digivolutionpath?.answer
+        ? sessions.digivolutionpath[settings.playTypeByMode.digivolutionpath]
+            ?.answer
         : undefined;
 
   if (

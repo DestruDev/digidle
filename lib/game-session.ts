@@ -1,12 +1,14 @@
 import type { GuessResult } from "@/lib/classic-game";
 import type { DigivolutionPathGuess } from "@/lib/digivolution-path-game";
 import type { Digimon } from "@/lib/digimon";
+import type { PlayType } from "@/lib/play-type";
 
 export type GameMode = "classic" | "digivolutionpath";
 
 export type GameSession = {
-  /** Daily timezone day this session belongs to; stale sessions reset at day rollover. */
+  /** Daily timezone day for daily puzzles; `"unlimited"` for practice mode. */
   dayKey: string;
+  playType: PlayType;
   answer: Digimon;
   /** Classic mode guesses. */
   guesses: GuessResult[];
@@ -17,9 +19,16 @@ export type GameSession = {
   digivolutionGuesses: DigivolutionPathGuess[];
 };
 
-export type GameSessions = Record<GameMode, GameSession | null>;
+export type ModeSessions = Record<PlayType, GameSession | null>;
+
+export type GameSessions = Record<GameMode, ModeSessions>;
+
+export const emptyModeSessions = (): ModeSessions => ({
+  daily: null,
+  unlimited: null,
+});
 
 export const emptyGameSessions = (): GameSessions => ({
-  classic: null,
-  digivolutionpath: null,
+  classic: emptyModeSessions(),
+  digivolutionpath: emptyModeSessions(),
 });

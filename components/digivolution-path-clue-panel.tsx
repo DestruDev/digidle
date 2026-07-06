@@ -60,7 +60,7 @@ export function DigivolutionPathCluePanel({
   }
 
   return (
-    <div className="mt-3 border-t border-white/10 pt-3" aria-label={t.game.bonusClues}>
+    <div aria-label={t.game.bonusClues}>
       <ul className="grid grid-cols-3 gap-2 sm:gap-3">
         {DIGIVOLUTION_PATH_CLUES.map((clue) => {
           const unlocked = isDigivolutionPathClueUnlocked(

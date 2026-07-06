@@ -43,6 +43,7 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
       className="mb-5 w-full rounded border border-[#c9a86a]/80 bg-[#2b2b2b] px-4 py-4 shadow-lg"
       aria-label={t.game.bonusClues}
     >
+      {/* Info bar */}
       <GamePanelActions mode="classic" />
       <ul className="grid grid-cols-3 gap-2 sm:gap-3">
         {CLASSIC_CLUES.map((clue) => {

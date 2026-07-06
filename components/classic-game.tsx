@@ -4,15 +4,16 @@ import { DigimonPortrait } from "@/components/digimon-portrait";
 import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { ClassicCluePanel } from "@/components/classic-clue-panel";
-import { notifyStatsUpdated } from "@/components/daily-stats-content";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
+import { UnlimitedNewRandomButton } from "@/components/unlimited-new-random-button";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
 import { useDailyStreakSync } from "@/components/use-daily-streak";
 import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
   useGameSettings,
+  usePlayType,
   useTranslations,
 } from "@/components/game-settings-provider";
 import {
@@ -22,7 +23,7 @@ import {
   isIdenticalElementsGuess,
 } from "@/lib/classic-game";
 import { getClassicFeedbackColors } from "@/lib/classic-feedback-colors";
-import { resetClassicStats, shouldTrackDailyStats } from "@/lib/classic-stats-client";
+import { shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
@@ -30,6 +31,7 @@ import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
 export function ClassicGame() {
   const { settings, updateSession } = useGameSettings();
   const t = useTranslations();
+  const playType = usePlayType("classic");
   const { triggerSpriteRain } = useSpriteRain();
   const { answer, guesses } = useGameSession("classic");
   const listboxId = useId();
@@ -45,7 +47,7 @@ export function ClassicGame() {
   const won = guesses.some((g) => g.correct.name);
   const showIdenticalElementsMessage =
     !won && guesses.length > 0 && isIdenticalElementsGuess(guesses[0]);
-  const trackStats = shouldTrackDailyStats("classic", answer.id);
+  const trackStats = shouldTrackDailyStats("classic", answer.id, playType);
   const feedbackColors = getClassicFeedbackColors(settings.colorBlindMode);
   const guessedIds = useMemo(
     () => new Set(guesses.map((g) => g.guess.id)),
@@ -59,7 +61,7 @@ export function ClassicGame() {
   const showDropdown = open && query.trim().length > 0 && !won;
 
   useDailyStatsSync("classic", guesses.length, won, trackStats);
-  useDailyStreakSync("classic", won, answer.id);
+  useDailyStreakSync("classic", won, answer.id, playType);
 
   const submitGuess = useCallback(
     (name?: string) => {
@@ -94,9 +96,19 @@ export function ClassicGame() {
     [query, won, guessedIds, updateSession, answer, t],
   );
 
-  const handleWinRevealComplete = useCallback(() => {
-    triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
-  }, [triggerSpriteRain]);
+  const handleRevealComplete = useCallback(
+    (correct: boolean) => {
+      setRevealGuessId(null);
+      if (correct) {
+        triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
+      }
+    },
+    [triggerSpriteRain],
+  );
+
+  useEffect(() => {
+    setRevealGuessId(null);
+  }, [playType]);
 
   const submitFromDropdown = useCallback(
     (digimon: Digimon) => {
@@ -135,9 +147,6 @@ export function ClassicGame() {
     setOpen(false);
     setHighlightIndex(-1);
     inputRef.current?.focus();
-    void resetClassicStats("classic").then(() => {
-      notifyStatsUpdated();
-    });
   }, [updateSession]);
 
   useEffect(() => {
@@ -206,13 +215,6 @@ export function ClassicGame() {
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={newRandomPuzzle}
-              className="rounded border border-foreground/25 bg-[#2b2b2b]/95 px-3 py-1.5 text-[10px] font-bold text-white shadow-lg backdrop-blur-sm hover:bg-foreground/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c72b6] focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-xs"
-            >
-              {t.game.newRandom}
-            </button>
             <DevSetTargetButton mode="classic" />
           </div>
         </div>
@@ -220,8 +222,23 @@ export function ClassicGame() {
 
       <ClassicCluePanel answer={answer} guessCount={guesses.length} />
 
-      {!won ? (
-      <div ref={containerRef} className="relative w-full max-w-sm">
+      {!won || playType === "unlimited" ? (
+      <div className="flex w-full justify-center">
+        <div
+          ref={containerRef}
+          className={`relative w-full max-w-sm${
+            playType === "unlimited" && won ? " min-h-[2.875rem]" : ""
+          }`}
+        >
+          {playType === "unlimited" ? (
+            <div className="absolute right-full top-0 mr-2 flex h-full min-h-[inherit] items-stretch">
+              <UnlimitedNewRandomButton
+                onClick={newRandomPuzzle}
+                label={t.game.newRandom}
+              />
+            </div>
+          ) : null}
+        {!won ? (
         <form
           className="flex items-stretch gap-2"
           onSubmit={(e) => {
@@ -274,8 +291,9 @@ export function ClassicGame() {
             />
           </button>
         </form>
+        ) : null}
 
-        {error ? (
+        {!won && error ? (
           <p
             className="mt-2 text-center text-base font-semibold"
             style={{ color: feedbackColors.miss }}
@@ -285,13 +303,13 @@ export function ClassicGame() {
           </p>
         ) : null}
 
-        {showIdenticalElementsMessage ? (
+        {!won && showIdenticalElementsMessage ? (
           <p className="mt-2 text-center text-sm font-semibold text-[#ffcb05]">
             {t.game.identicalElements}
           </p>
         ) : null}
 
-        {showDropdown ? (
+        {!won && showDropdown ? (
           <ul
             id={listboxId}
             role="listbox"
@@ -336,12 +354,13 @@ export function ClassicGame() {
             )}
           </ul>
         ) : null}
+        </div>
       </div>
       ) : null}
 
       {won ? (
         <p className="mt-4 text-center text-base font-bold text-[#ffcb05]">
-          {t.game.winMessage}
+          {playType === "daily" ? t.game.winMessage : t.game.winMessageUnlimited}
         </p>
       ) : null}
 
@@ -349,7 +368,7 @@ export function ClassicGame() {
         guesses={guesses}
         answer={answer}
         revealGuessId={revealGuessId}
-        onWinRevealComplete={handleWinRevealComplete}
+        onRevealComplete={handleRevealComplete}
       />
     </div>
   );

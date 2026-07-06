@@ -282,6 +282,7 @@ export function DigivolutionPathPanel({
       className="mb-6 w-full rounded border border-[#c9a86a]/80 bg-[#2b2b2b] px-4 py-5 shadow-lg"
       aria-label={t.game.evolutionPath}
     >
+      {/* Info bar */}
       <GamePanelActions mode="digivolutionpath" />
       <DigivolutionPathCluePanel
         answer={answer}

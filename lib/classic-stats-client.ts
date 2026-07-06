@@ -1,6 +1,8 @@
 import { getDailyAnswerForMode, getDailyDayKey } from "@/lib/classic-game";
 import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import type { GameMode } from "@/lib/game-session";
+import type { PlayType } from "@/lib/play-type";
+import { isDailyPlayType } from "@/lib/play-type";
 import { getPlayerId } from "@/lib/player-id";
 
 export type PublicClassicStats = {
@@ -15,7 +17,10 @@ export type PublicClassicStats = {
 export function shouldTrackDailyStats(
   mode: GameMode,
   answerId: number,
+  playType: PlayType,
 ): boolean {
+  if (!isDailyPlayType(playType)) return false;
+
   return (
     answerId === getDailyAnswerForMode(mode).id || DEV_OPTIONS_ENABLED
   );

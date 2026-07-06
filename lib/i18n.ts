@@ -59,6 +59,7 @@ export type Messages = {
     guessPathLabel: string;
     submitGuess: string;
     winMessage: string;
+    winMessageUnlimited: string;
     identicalElements: string;
     identicalParameters: string;
     errorPickName: string;
@@ -96,6 +97,9 @@ export type Messages = {
     howToPlayTitle: string;
     stats: string;
     statsTitle: string;
+    playTypeDaily: string;
+    playTypeUnlimited: string;
+    playTypeSwitchTo: (label: string) => string;
     streakDays: (count: number) => string;
   };
   stats: {
@@ -215,6 +219,7 @@ const en: Messages = {
     guessPathLabel: "Guess a Digimon on the path",
     submitGuess: "Submit guess",
     winMessage: "Correct! Come back tomorrow for a new Digimon!",
+    winMessageUnlimited: "Correct! Press New Digimon to play again.",
     identicalElements: "You found a Digimon with identical elements!",
     identicalParameters: "You guessed a Digimon with the exact parameters!",
     errorPickName: "Pick a Digimon name.",
@@ -222,7 +227,7 @@ const en: Messages = {
     errorAlreadyGuessed: "Already guessed.",
     target: "Target",
     targetDevTitle: "Current guess target (dev)",
-    newRandom: "New random",
+    newRandom: "New Digimon",
     bonusClues: "Bonus clues",
     tapToHide: "Tap to hide",
     tapToView: "Tap to view",
@@ -252,6 +257,9 @@ const en: Messages = {
     howToPlayTitle: "How to play",
     stats: "Stats",
     statsTitle: "Stats",
+    playTypeDaily: "Daily",
+    playTypeUnlimited: "Unlimited",
+    playTypeSwitchTo: (label) => `Switch to ${label}`,
     streakDays: (count) =>
       count === 1 ? "1 day streak" : `${count} day streak`,
   },
@@ -392,6 +400,7 @@ const es: Messages = {
     guessPathLabel: "Adivina un Digimon en la ruta",
     submitGuess: "Enviar intento",
     winMessage: "¡Correcto! ¡Vuelve mañana por un nuevo Digimon!",
+    winMessageUnlimited: "¡Correcto! Pulsa Nuevo Digimon para jugar otra vez.",
     identicalElements: "¡Encontraste un Digimon con elementos idénticos!",
     identicalParameters: "¡Adivinaste un Digimon con los mismos parámetros exactos!",
     errorPickName: "Elige un nombre de Digimon.",
@@ -399,7 +408,7 @@ const es: Messages = {
     errorAlreadyGuessed: "Ya lo adivinaste.",
     target: "Objetivo",
     targetDevTitle: "Objetivo actual de adivinanza (dev)",
-    newRandom: "Nuevo aleatorio",
+    newRandom: "Nuevo Digimon",
     bonusClues: "Pistas extra",
     tapToHide: "Toca para ocultar",
     tapToView: "Toca para ver",
@@ -429,6 +438,9 @@ const es: Messages = {
     howToPlayTitle: "Cómo jugar",
     stats: "Estadísticas",
     statsTitle: "Estadísticas",
+    playTypeDaily: "Diario",
+    playTypeUnlimited: "Ilimitado",
+    playTypeSwitchTo: (label) => `Cambiar a ${label}`,
     streakDays: (count) =>
       count === 1 ? "Racha de 1 día" : `Racha de ${count} días`,
   },

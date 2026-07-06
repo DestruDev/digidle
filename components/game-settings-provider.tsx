@@ -8,7 +8,13 @@ import {
   useMemo,
   useState,
 } from "react";
-import { getDailyAnswerForMode, getDailyDayKey } from "@/lib/classic-game";
+import { usePathname } from "next/navigation";
+import {
+  getDailyAnswerForMode,
+  getDailyDayKey,
+  getMsUntilNextDailyDay,
+  getRandomAnswer,
+} from "@/lib/classic-game";
 import { createDigivolutionPathSessionFields } from "@/lib/digivolution-path-game";
 import {
   emptyGameSessions,
@@ -27,6 +33,11 @@ import {
   type GameSettings,
 } from "@/lib/game-settings";
 import { getMessages, type Messages } from "@/lib/i18n";
+import {
+  UNLIMITED_DAY_KEY,
+  defaultPlayTypeByMode,
+  type PlayType,
+} from "@/lib/play-type";
 
 const GAME_MODES: GameMode[] = ["classic", "digivolutionpath"];
 
@@ -48,11 +59,15 @@ const GameSettingsContext = createContext<GameSettingsContextValue | null>(
   null,
 );
 
-function createSession(mode: GameMode): GameSession {
-  const answer = getDailyAnswerForMode(mode);
+function createSession(mode: GameMode, playType: PlayType): GameSession {
+  const answer =
+    playType === "daily"
+      ? getDailyAnswerForMode(mode)
+      : getRandomAnswer();
   const { evolvesFrom, evolvesTo } = createDigivolutionPathSessionFields(answer);
   return {
-    dayKey: getDailyDayKey(),
+    dayKey: playType === "daily" ? getDailyDayKey() : UNLIMITED_DAY_KEY,
+    playType,
     answer,
     guesses: [],
     evolvesFrom: mode === "digivolutionpath" ? evolvesFrom : [],
@@ -61,17 +76,41 @@ function createSession(mode: GameMode): GameSession {
   };
 }
 
-function isSessionCurrent(session: GameSession): boolean {
+function isDailySessionCurrent(session: GameSession): boolean {
   return session.dayKey === getDailyDayKey();
 }
 
-function ensureCurrentSessions(loaded: GameSessions): GameSessions {
-  const next: GameSessions = { ...loaded };
+function refreshDailySessions(
+  prev: GameSessions,
+  dayKey = getDailyDayKey(),
+): GameSessions | null {
+  let changed = false;
+  const next: GameSessions = {
+    classic: { ...prev.classic },
+    digivolutionpath: { ...prev.digivolutionpath },
+  };
 
   for (const mode of GAME_MODES) {
-    const existing = next[mode];
-    if (!existing || !isSessionCurrent(existing)) {
-      next[mode] = createSession(mode);
+    const dailySession = next[mode].daily;
+    if (!dailySession || dailySession.dayKey !== dayKey) {
+      next[mode].daily = createSession(mode, "daily");
+      changed = true;
+    }
+  }
+
+  return changed ? next : null;
+}
+
+function ensureCurrentSessions(loaded: GameSessions): GameSessions {
+  const next: GameSessions = {
+    classic: { ...loaded.classic },
+    digivolutionpath: { ...loaded.digivolutionpath },
+  };
+
+  for (const mode of GAME_MODES) {
+    const dailySession = next[mode].daily;
+    if (!dailySession || !isDailySessionCurrent(dailySession)) {
+      next[mode].daily = createSession(mode, "daily");
     }
   }
 
@@ -83,6 +122,7 @@ export function GameSettingsProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
   const [settings, setSettings] = useState(defaultGameSettings);
   const [sessions, setSessions] = useState<GameSessions>(() => emptyGameSessions());
   const [hydrated, setHydrated] = useState(false);
@@ -96,22 +136,65 @@ export function GameSettingsProvider({
   useEffect(() => {
     if (!hydrated) return;
 
-    const dayKey = getDailyDayKey();
+    setSessions((prev) => refreshDailySessions(prev) ?? prev);
+  }, [hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+
+    let timeoutId = 0;
+
+    const scheduleDailyRefresh = () => {
+      timeoutId = window.setTimeout(() => {
+        setSessions((prev) => refreshDailySessions(prev) ?? prev);
+        scheduleDailyRefresh();
+      }, getMsUntilNextDailyDay() + 50);
+    };
+
+    scheduleDailyRefresh();
+
+    return () => window.clearTimeout(timeoutId);
+  }, [hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+
     setSessions((prev) => {
       let changed = false;
-      const next: GameSessions = { ...prev };
+      const next: GameSessions = {
+        classic: { ...prev.classic },
+        digivolutionpath: { ...prev.digivolutionpath },
+      };
 
       for (const mode of GAME_MODES) {
-        const existing = next[mode];
-        if (!existing || existing.dayKey !== dayKey) {
-          next[mode] = createSession(mode);
+        const playType = settings.playTypeByMode[mode];
+        if (!next[mode][playType]) {
+          next[mode][playType] = createSession(mode, playType);
           changed = true;
         }
       }
 
       return changed ? next : prev;
     });
-  }, [hydrated]);
+  }, [hydrated, settings.playTypeByMode]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (pathname !== "/") return;
+
+    setSettings((prev) => {
+      if (
+        prev.playTypeByMode.classic === "daily" &&
+        prev.playTypeByMode.digivolutionpath === "daily"
+      ) {
+        return prev;
+      }
+      return {
+        ...prev,
+        playTypeByMode: defaultPlayTypeByMode(),
+      };
+    });
+  }, [pathname, hydrated]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -133,14 +216,24 @@ export function GameSettingsProvider({
   const updateSession = useCallback(
     (mode: GameMode, updater: (session: GameSession) => GameSession) => {
       setSessions((prev) => {
+        const playType = settings.playTypeByMode[mode];
         const current =
-          prev[mode] && isSessionCurrent(prev[mode]!)
-            ? prev[mode]!
-            : createSession(mode);
-        return { ...prev, [mode]: updater(current) };
+          prev[mode][playType] &&
+          (playType === "unlimited" ||
+            isDailySessionCurrent(prev[mode][playType]!))
+            ? prev[mode][playType]!
+            : createSession(mode, playType);
+
+        return {
+          ...prev,
+          [mode]: {
+            ...prev[mode],
+            [playType]: updater(current),
+          },
+        };
       });
     },
-    [],
+    [settings.playTypeByMode],
   );
 
   const value = useMemo(
@@ -172,7 +265,19 @@ export function useTranslations(): Messages {
   return getMessages(settings.language);
 }
 
+export function usePlayType(mode: GameMode): PlayType {
+  const { settings } = useGameSettings();
+  return settings.playTypeByMode[mode];
+}
+
 export function useGameSession(mode: GameMode): GameSession {
-  const { sessions } = useGameSettings();
-  return sessions[mode] ?? createSession(mode);
+  const { sessions, settings } = useGameSettings();
+  const playType = settings.playTypeByMode[mode];
+  const session = sessions[mode][playType];
+  if (!session) {
+    throw new Error(
+      `Missing ${playType} session for ${mode}; provider should materialize it`,
+    );
+  }
+  return session;
 }

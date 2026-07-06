@@ -20,8 +20,11 @@ import { getModeLabel } from "@/lib/i18n";
 
 const POLL_MS = 15_000;
 
-function getLocalAttemptCount(mode: GameMode, sessions: GameSessions): number {
-  const session = sessions[mode];
+function getLocalAttemptCount(
+  mode: GameMode,
+  sessions: GameSessions,
+): number {
+  const session = sessions[mode].daily;
   if (!session) return 0;
   return mode === "classic"
     ? session.guesses.length

@@ -2,7 +2,19 @@ import type { GuessResult } from "@/lib/classic-game";
 import { getDailyDayKey } from "@/lib/classic-game";
 import type { DigivolutionPathGuess } from "@/lib/digivolution-path-game";
 import { digimonList, type Digimon } from "@/lib/digimon";
-import type { GameMode, GameSession, GameSessions } from "@/lib/game-session";
+import {
+  emptyGameSessions,
+  emptyModeSessions,
+  type GameMode,
+  type GameSession,
+  type GameSessions,
+  type ModeSessions,
+} from "@/lib/game-session";
+import {
+  PLAY_TYPES,
+  UNLIMITED_DAY_KEY,
+  type PlayType,
+} from "@/lib/play-type";
 
 const STORAGE_KEY = "digidle-sessions";
 
@@ -13,6 +25,7 @@ type StoredDigivolutionPathGuess = Omit<DigivolutionPathGuess, "guess"> & {
 
 type StoredGameSession = {
   dayKey: string;
+  playType?: PlayType;
   answerId: number;
   guesses: StoredGuessResult[];
   evolvesFrom: string[];
@@ -20,7 +33,9 @@ type StoredGameSession = {
   digivolutionGuesses: StoredDigivolutionPathGuess[];
 };
 
-type StoredGameSessions = Record<GameMode, StoredGameSession | null>;
+type StoredModeSessions = Record<PlayType, StoredGameSession | null>;
+
+type StoredGameSessions = Record<GameMode, StoredModeSessions | StoredGameSession | null>;
 
 function getDigimonById(id: number): Digimon | undefined {
   return digimonList.find((digimon) => digimon.id === id);
@@ -49,6 +64,7 @@ function serializeDigivolutionGuess(
 function serializeSession(session: GameSession): StoredGameSession {
   return {
     dayKey: session.dayKey,
+    playType: session.playType,
     answerId: session.answer.id,
     guesses: session.guesses
       .map(serializeGuess)
@@ -89,14 +105,32 @@ function deserializeDigivolutionGuess(
   };
 }
 
-function deserializeSession(stored: StoredGameSession): GameSession | null {
+function inferStoredPlayType(stored: StoredGameSession): PlayType {
+  if (stored.playType === "daily" || stored.playType === "unlimited") {
+    return stored.playType;
+  }
+  return stored.dayKey === UNLIMITED_DAY_KEY ? "unlimited" : "daily";
+}
+
+function deserializeSession(
+  stored: StoredGameSession,
+  playType: PlayType,
+): GameSession | null {
   const answer = getDigimonById(stored.answerId);
-  if (!answer || stored.dayKey !== getDailyDayKey()) {
+  if (!answer) return null;
+
+  const storedPlayType = inferStoredPlayType(stored);
+
+  if (playType === "daily") {
+    if (storedPlayType === "unlimited") return null;
+    if (stored.dayKey !== getDailyDayKey()) return null;
+  } else if (storedPlayType !== "unlimited") {
     return null;
   }
 
   return {
-    dayKey: stored.dayKey,
+    dayKey: playType === "unlimited" ? UNLIMITED_DAY_KEY : stored.dayKey,
+    playType,
     answer,
     guesses: stored.guesses
       .map(deserializeGuess)
@@ -109,37 +143,93 @@ function deserializeSession(stored: StoredGameSession): GameSession | null {
   };
 }
 
+function isLegacyStoredSession(
+  value: StoredGameSessions[GameMode],
+): value is StoredGameSession | null {
+  return (
+    value === null ||
+    (typeof value === "object" && "answerId" in value && !("daily" in value))
+  );
+}
+
+function normalizeStoredModeSessions(
+  value: StoredGameSessions[GameMode],
+): StoredModeSessions {
+  if (isLegacyStoredSession(value)) {
+    if (value && inferStoredPlayType(value) === "unlimited") {
+      return { daily: null, unlimited: value };
+    }
+    return { daily: value, unlimited: null };
+  }
+
+  const stored = value as StoredModeSessions;
+  const daily = stored?.daily ?? null;
+  const unlimited = stored?.unlimited ?? null;
+
+  if (daily && inferStoredPlayType(daily) === "unlimited") {
+    return {
+      daily: null,
+      unlimited: unlimited ?? daily,
+    };
+  }
+
+  if (unlimited && inferStoredPlayType(unlimited) === "daily") {
+    return {
+      daily: daily ?? unlimited,
+      unlimited: null,
+    };
+  }
+
+  return { daily, unlimited };
+}
+
+function deserializeModeSessions(stored: StoredModeSessions): ModeSessions {
+  const next = emptyModeSessions();
+
+  for (const playType of PLAY_TYPES) {
+    const session = stored[playType];
+    next[playType] = session ? deserializeSession(session, playType) : null;
+  }
+
+  return next;
+}
+
 export function loadGameSessions(): GameSessions {
   if (typeof window === "undefined") {
-    return { classic: null, digivolutionpath: null };
+    return emptyGameSessions();
   }
 
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return { classic: null, digivolutionpath: null };
+      return emptyGameSessions();
     }
 
     const parsed = JSON.parse(raw) as Partial<StoredGameSessions>;
     return {
-      classic: parsed.classic ? deserializeSession(parsed.classic) : null,
-      digivolutionpath: parsed.digivolutionpath
-        ? deserializeSession(parsed.digivolutionpath)
-        : null,
+      classic: deserializeModeSessions(normalizeStoredModeSessions(parsed.classic ?? null)),
+      digivolutionpath: deserializeModeSessions(
+        normalizeStoredModeSessions(parsed.digivolutionpath ?? null),
+      ),
     };
   } catch {
-    return { classic: null, digivolutionpath: null };
+    return emptyGameSessions();
   }
 }
 
 export function saveGameSessions(sessions: GameSessions): void {
   if (typeof window === "undefined") return;
 
-  const payload: StoredGameSessions = {
-    classic: sessions.classic ? serializeSession(sessions.classic) : null,
-    digivolutionpath: sessions.digivolutionpath
-      ? serializeSession(sessions.digivolutionpath)
+  const serializeModeSessions = (modeSessions: ModeSessions): StoredModeSessions => ({
+    daily: modeSessions.daily ? serializeSession(modeSessions.daily) : null,
+    unlimited: modeSessions.unlimited
+      ? serializeSession(modeSessions.unlimited)
       : null,
+  });
+
+  const payload: StoredGameSessions = {
+    classic: serializeModeSessions(sessions.classic),
+    digivolutionpath: serializeModeSessions(sessions.digivolutionpath),
   };
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
