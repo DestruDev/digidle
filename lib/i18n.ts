@@ -99,6 +99,8 @@ export type Messages = {
     statsTitle: string;
     playTypeDaily: string;
     playTypeUnlimited: string;
+    playTypeComingSoon: string;
+    playTypeUnlimitedComingSoon: string;
     playTypeSwitchTo: (label: string) => string;
     streakDays: (count: number) => string;
   };
@@ -259,6 +261,8 @@ const en: Messages = {
     statsTitle: "Stats",
     playTypeDaily: "Daily",
     playTypeUnlimited: "Unlimited",
+    playTypeComingSoon: "Coming soon",
+    playTypeUnlimitedComingSoon: "Unlimited — Coming Soon",
     playTypeSwitchTo: (label) => `Switch to ${label}`,
     streakDays: (count) =>
       count === 1 ? "1 day streak" : `${count} day streak`,
@@ -440,6 +444,8 @@ const es: Messages = {
     statsTitle: "Estadísticas",
     playTypeDaily: "Diario",
     playTypeUnlimited: "Ilimitado",
+    playTypeComingSoon: "Próximamente",
+    playTypeUnlimitedComingSoon: "Ilimitado — Próximamente",
     playTypeSwitchTo: (label) => `Cambiar a ${label}`,
     streakDays: (count) =>
       count === 1 ? "Racha de 1 día" : `Racha de ${count} días`,

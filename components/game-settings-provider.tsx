@@ -34,6 +34,7 @@ import {
 } from "@/lib/game-settings";
 import { getMessages, type Messages } from "@/lib/i18n";
 import {
+  getEffectivePlayType,
   UNLIMITED_DAY_KEY,
   defaultPlayTypeByMode,
   type PlayType,
@@ -167,7 +168,7 @@ export function GameSettingsProvider({
       };
 
       for (const mode of GAME_MODES) {
-        const playType = settings.playTypeByMode[mode];
+        const playType = getEffectivePlayType(settings.playTypeByMode, mode);
         if (!next[mode][playType]) {
           next[mode][playType] = createSession(mode, playType);
           changed = true;
@@ -216,7 +217,7 @@ export function GameSettingsProvider({
   const updateSession = useCallback(
     (mode: GameMode, updater: (session: GameSession) => GameSession) => {
       setSessions((prev) => {
-        const playType = settings.playTypeByMode[mode];
+        const playType = getEffectivePlayType(settings.playTypeByMode, mode);
         const current =
           prev[mode][playType] &&
           (playType === "unlimited" ||
@@ -267,12 +268,12 @@ export function useTranslations(): Messages {
 
 export function usePlayType(mode: GameMode): PlayType {
   const { settings } = useGameSettings();
-  return settings.playTypeByMode[mode];
+  return getEffectivePlayType(settings.playTypeByMode, mode);
 }
 
 export function useGameSession(mode: GameMode): GameSession {
   const { sessions, settings } = useGameSettings();
-  const playType = settings.playTypeByMode[mode];
+  const playType = getEffectivePlayType(settings.playTypeByMode, mode);
   const session = sessions[mode][playType];
   if (!session) {
     throw new Error(

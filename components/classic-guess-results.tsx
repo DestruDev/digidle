@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { DigimonPortrait } from "@/components/digimon-portrait";
+import { GuessDigimonPortrait } from "@/components/guess-digimon-portrait";
 import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
 import type { GuessResult, StageHint } from "@/lib/classic-game";
 import {
@@ -95,24 +95,48 @@ function TraitLine({
   );
 }
 
-function ElementsFeedbackIcons({ digimon }: { digimon: Digimon }) {
+function ElementsFeedbackIcons({
+  digimon,
+  locale,
+}: {
+  digimon: Digimon;
+  locale: "en" | "es";
+}) {
   const elements = getDigimonElements(digimon);
+  const label =
+    elements.length === 0
+      ? "None"
+      : elements.map((element) => translateGameValue(locale, element)).join(", ");
+
+  const overlayClass =
+    "pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-[#2b2b2b]/70 px-0.5 py-0.5 text-center text-[8px] font-bold leading-tight text-white opacity-0 shadow-[0_-2px_6px_rgba(0,0,0,0.35)] transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100 [overflow-wrap:anywhere] sm:text-[10px]";
 
   if (elements.length === 0) {
     return (
-      <Image
-        src={NONE_ELEMENT_ICON_SRC}
-        alt=""
-        width={40}
-        height={40}
-        aria-hidden
-        className="relative z-10 h-[58%] w-[58%] object-contain"
-      />
+      <span
+        className="group relative flex h-full w-full items-center justify-center"
+        aria-label={label}
+      >
+        <Image
+          src={NONE_ELEMENT_ICON_SRC}
+          alt=""
+          width={40}
+          height={40}
+          aria-hidden
+          className="relative z-10 h-[58%] w-[58%] object-contain"
+        />
+        <span aria-hidden className={overlayClass}>
+          {label}
+        </span>
+      </span>
     );
   }
 
   return (
-    <div className="relative z-10 flex h-full w-full flex-wrap items-center justify-center gap-0.5 p-1">
+    <div
+      className="group relative z-10 flex h-full w-full flex-wrap items-center justify-center gap-0.5 p-1"
+      aria-label={label}
+    >
       {elements.map((element) => (
         <Image
           key={element}
@@ -130,6 +154,9 @@ function ElementsFeedbackIcons({ digimon }: { digimon: Digimon }) {
           }`}
         />
       ))}
+      <span aria-hidden className={overlayClass}>
+        {label}
+      </span>
     </div>
   );
 }
@@ -297,9 +324,8 @@ function ClassicGuessRow({
         variant="image"
         revealed={isRevealed(0)}
       >
-        <DigimonPortrait
-          src={result.guess.image}
-          alt={result.guess.name}
+        <GuessDigimonPortrait
+          digimon={result.guess}
           sizes="(max-width: 576px) 20vw, 115px"
           className="relative z-10 object-cover"
         />
@@ -325,7 +351,7 @@ function ClassicGuessRow({
         variant="image"
         revealed={isRevealed(3)}
       >
-        <ElementsFeedbackIcons digimon={result.guess} />
+        <ElementsFeedbackIcons digimon={result.guess} locale={locale} />
       </FeedbackCell>
       <FeedbackCell
         backgroundColor={cellColor(result.correct.type)}

@@ -8,6 +8,17 @@ export type ChangelogRelease = {
 /** Newest first. */
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-07-06",
+    items: {
+      en: [
+        "Classic guess results: hover a Digimon portrait or Elements icons to see the name or element list in a banner overlay.",
+      ],
+      es: [
+        "Resultados del Clásico: pasa el cursor sobre un retrato de Digimon o los iconos de Elementos para ver el nombre o la lista de elementos en una banda superpuesta.",
+      ],
+    },
+  },
+  {
     date: "2026-07-04",
     items: {
       en: [
