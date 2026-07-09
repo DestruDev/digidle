@@ -1,6 +1,7 @@
 "use client";
 
 import { DigimonPortrait } from "@/components/digimon-portrait";
+import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -10,6 +11,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { createPortal } from "react-dom";
 import { findDigimonByName } from "@/lib/classic-game";
 import { getDigivolutionPathDisplayNeighbors } from "@/lib/digivolution-path-game";
 import { isDigivolutionPathSilhouetteUnlocked } from "@/lib/digivolution-path-clues";
@@ -51,6 +53,65 @@ const NODE_NAME_BUBBLE =
   "relative z-20 max-w-[5.5rem] rounded-full border border-white/15 bg-[#232323] px-2 py-0.5 text-center text-[8px] font-bold leading-tight text-white/90 shadow-[0_1px_0_rgba(0,0,0,0.35)] sm:max-w-[6rem] sm:text-[9px]";
 const MYSTERY_NAME_BUBBLE =
   "relative z-20 max-w-[6.5rem] rounded-full border border-[#3d9c46]/50 bg-[#232323] px-2.5 py-0.5 text-center text-[9px] font-bold leading-tight text-[#ffcb05] sm:text-[10px]";
+
+const ENLARGE_BUTTON_CLASS =
+  "flex h-4 w-4 shrink-0 items-center justify-center rounded border border-[#c9a86a]/80 bg-[#2b2b2b] shadow-md outline-none transition hover:bg-[#383838] focus-visible:ring-2 focus-visible:ring-[#ffcb05] sm:h-5 sm:w-5";
+
+const SEARCH_ICON_SRC = "/images/other/search-icon.png";
+
+function EnlargedDigimonPreview({
+  open,
+  onClose,
+  src,
+  label,
+}: {
+  open: boolean;
+  onClose: () => void;
+  src: string;
+  label: string;
+}) {
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-6 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div
+        className="relative aspect-square w-[min(80vw,16rem)] overflow-hidden rounded-md border-2 border-[#c9a86a]/80 bg-[#1a1a1a] shadow-[0_3px_0_rgba(0,0,0,0.4)] sm:w-[min(70vw,18rem)]"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label={label}
+      >
+        <DigimonPortrait
+          src={src}
+          alt=""
+          sizes="288px"
+          className="object-contain object-center"
+        />
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
 function gridColsClass(count: number): string {
   if (count <= 1) return "grid-cols-1";
   if (count === 2) return "grid-cols-2";
@@ -104,44 +165,83 @@ function MysteryNode({
   won: boolean;
   showSilhouette: boolean;
 }) {
+  const t = useTranslations();
+  const [enlargeOpen, setEnlargeOpen] = useState(false);
+  const previewSrc = getDigimonSilhouetteImage(answer.image);
+
+  const closeEnlarge = useCallback(() => setEnlargeOpen(false), []);
+
+  useEffect(() => {
+    setEnlargeOpen(false);
+  }, [answer.id]);
+
+  useEffect(() => {
+    if (!showSilhouette) setEnlargeOpen(false);
+  }, [showSilhouette]);
+
   return (
     <div className="relative isolate flex flex-col items-center gap-1">
-      <div
-        data-path-image
-        data-path-tier="mystery"
-        className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} border-2 ${
-          won
-            ? "border-[#3d9c46] bg-[#1a1a1a]"
-            : showSilhouette
-              ? "border-[#ffcb05]/80 bg-[#1a1a1a]"
-              : "border-[#ffcb05]/80 bg-[#2b2b2b]"
-        } shadow-[0_3px_0_rgba(0,0,0,0.4)]`}
-      >
-        {won ? (
-          <DigimonPortrait
-            src={answer.image}
-            alt={answer.name}
-            sizes="68px"
-            className="object-cover object-center"
-          />
-        ) : showSilhouette ? (
-          <DigimonPortrait
-            src={getDigimonSilhouetteImage(answer.image)}
-            sizes="68px"
-            className="object-cover object-center"
-          />
-        ) : (
-          <span
-            className="flex h-full w-full items-center justify-center font-[family-name:var(--font-logo)] text-2xl font-bold text-[#ffcb05] sm:text-3xl"
-            aria-hidden
+      <div className="relative w-fit">
+        <div
+          data-path-image
+          data-path-tier="mystery"
+          className={`${NODE_SIZE} ${NODE_IMAGE_LAYER} border-2 ${
+            won
+              ? "border-[#3d9c46] bg-[#1a1a1a]"
+              : showSilhouette
+                ? "border-[#ffcb05]/80 bg-[#1a1a1a]"
+                : "border-[#ffcb05]/80 bg-[#2b2b2b]"
+          } shadow-[0_3px_0_rgba(0,0,0,0.4)]`}
+        >
+          {won ? (
+            <DigimonPortrait
+              src={answer.image}
+              alt={answer.name}
+              sizes="68px"
+              className="object-cover object-center"
+            />
+          ) : showSilhouette ? (
+            <DigimonPortrait
+              src={getDigimonSilhouetteImage(answer.image)}
+              sizes="68px"
+              className="object-cover object-center"
+            />
+          ) : (
+            <span
+              className="flex h-full w-full items-center justify-center font-[family-name:var(--font-logo)] text-2xl font-bold text-[#ffcb05] sm:text-3xl"
+              aria-hidden
+            >
+              ?
+            </span>
+          )}
+        </div>
+        {showSilhouette ? (
+          <button
+            type="button"
+            onClick={() => setEnlargeOpen(true)}
+            className={`${ENLARGE_BUTTON_CLASS} absolute left-full top-0 -ml-0.5 sm:ml-0`}
+            aria-label={t.game.enlargeImage}
           >
-            ?
-          </span>
-        )}
+            <Image
+              src={SEARCH_ICON_SRC}
+              alt=""
+              width={16}
+              height={16}
+              aria-hidden
+              className="h-2.5 w-2.5 object-contain brightness-0 invert sm:h-3 sm:w-3"
+            />
+          </button>
+        ) : null}
       </div>
       {won ? (
         <span className={MYSTERY_NAME_BUBBLE}>{answer.name}</span>
       ) : null}
+      <EnlargedDigimonPreview
+        open={enlargeOpen}
+        onClose={closeEnlarge}
+        src={previewSrc}
+        label={t.game.enlargeImage}
+      />
     </div>
   );
 }

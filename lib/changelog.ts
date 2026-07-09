@@ -8,6 +8,17 @@ export type ChangelogRelease = {
 /** Newest first. */
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-07-09",
+    items: {
+      en: [
+        "Digipath: when the silhouette hint is active on the mystery box, a search button opens a larger bordered preview; click outside the image or press Escape to close.",
+      ],
+      es: [
+        "Digipath: con la pista de silueta activa en la casilla misteriosa, un botón de búsqueda abre una vista ampliada con borde; haz clic fuera de la imagen o pulsa Escape para cerrar.",
+      ],
+    },
+  },
+  {
     date: "2026-07-06",
     items: {
       en: [

@@ -74,6 +74,7 @@ export type Messages = {
     inOneTry: string;
     inNTries: (count: number) => string;
     evolutionPath: string;
+    enlargeImage: string;
   };
   clues: {
     signatureMove: string;
@@ -236,6 +237,7 @@ const en: Messages = {
     inOneTry: "In 1 try",
     inNTries: (count) => `In ${count} tries`,
     evolutionPath: "Evolution path for today's answer",
+    enlargeImage: "View larger image",
   },
   clues: {
     signatureMove: "Signature Move Hint",
@@ -419,6 +421,7 @@ const es: Messages = {
     inOneTry: "En 1 intento",
     inNTries: (count) => `En ${count} intentos`,
     evolutionPath: "Ruta de evolución de la respuesta de hoy",
+    enlargeImage: "Ver imagen ampliada",
   },
   clues: {
     signatureMove: "Pista de movimiento especial",
