@@ -363,8 +363,8 @@ export async function resetStoredDayStats(
   return day;
 }
 
-function unlimitedPlayersKey(mode: GameMode): string {
-  return `digidle:stats:unlimited:${mode}:players`;
+function unlimitedPlayersKey(dayKey: string, mode: GameMode): string {
+  return `digidle:stats:unlimited:${dayKey}:${mode}:players`;
 }
 
 const UNLIMITED_STATS_FILE = path.join(
@@ -373,35 +373,55 @@ const UNLIMITED_STATS_FILE = path.join(
   "unlimited-stats.json",
 );
 
-type UnlimitedFileStats = Record<GameMode, { players: string[] }>;
+type UnlimitedDayPlayers = Record<GameMode, { players: string[] }>;
+type UnlimitedFileStats = Record<string, UnlimitedDayPlayers>;
 
-function emptyUnlimitedFileStats(): UnlimitedFileStats {
+function emptyUnlimitedDayPlayers(): UnlimitedDayPlayers {
   return {
     classic: { players: [] },
     digivolutionpath: { players: [] },
   };
 }
 
+function readUnlimitedDayPlayers(
+  all: UnlimitedFileStats,
+  dayKey: string,
+): UnlimitedDayPlayers {
+  const stored = all[dayKey];
+  if (!stored || typeof stored !== "object") {
+    return emptyUnlimitedDayPlayers();
+  }
+
+  return {
+    classic: {
+      players: Array.isArray(stored.classic?.players)
+        ? stored.classic.players.filter((id) => typeof id === "string")
+        : [],
+    },
+    digivolutionpath: {
+      players: Array.isArray(stored.digivolutionpath?.players)
+        ? stored.digivolutionpath.players.filter((id) => typeof id === "string")
+        : [],
+    },
+  };
+}
+
 async function readUnlimitedFileStats(): Promise<UnlimitedFileStats> {
   try {
     const raw = await fs.readFile(UNLIMITED_STATS_FILE, "utf8");
-    const parsed = JSON.parse(raw) as Partial<UnlimitedFileStats>;
-    return {
-      classic: {
-        players: Array.isArray(parsed.classic?.players)
-          ? parsed.classic.players.filter((id) => typeof id === "string")
-          : [],
-      },
-      digivolutionpath: {
-        players: Array.isArray(parsed.digivolutionpath?.players)
-          ? parsed.digivolutionpath.players.filter(
-              (id) => typeof id === "string",
-            )
-          : [],
-      },
-    };
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    // Ignore legacy cumulative (non-day-keyed) files; counts restart per day.
+    if (
+      parsed &&
+      typeof parsed === "object" &&
+      ("classic" in parsed || "digivolutionpath" in parsed) &&
+      !Object.keys(parsed).some((key) => /^\d{4}-\d{2}-\d{2}$/.test(key))
+    ) {
+      return {};
+    }
+    return parsed as UnlimitedFileStats;
   } catch {
-    return emptyUnlimitedFileStats();
+    return {};
   }
 }
 
@@ -410,8 +430,11 @@ async function writeUnlimitedFileStats(data: UnlimitedFileStats): Promise<void> 
   await fs.writeFile(UNLIMITED_STATS_FILE, JSON.stringify(data, null, 2), "utf8");
 }
 
-async function getRemoteUnlimitedPlayerCount(mode: GameMode): Promise<number> {
-  const key = unlimitedPlayersKey(mode);
+async function getRemoteUnlimitedPlayerCount(
+  dayKey: string,
+  mode: GameMode,
+): Promise<number> {
+  const key = unlimitedPlayersKey(dayKey, mode);
   const backend = getRemoteStatsBackend();
 
   if (backend === "upstash") {
@@ -424,10 +447,11 @@ async function getRemoteUnlimitedPlayerCount(mode: GameMode): Promise<number> {
 }
 
 async function recordRemoteUnlimitedPlayer(
+  dayKey: string,
   mode: GameMode,
   playerId: string,
 ): Promise<number> {
-  const key = unlimitedPlayersKey(mode);
+  const key = unlimitedPlayersKey(dayKey, mode);
   const backend = getRemoteStatsBackend();
 
   if (backend === "upstash") {
@@ -442,30 +466,34 @@ async function recordRemoteUnlimitedPlayer(
 }
 
 export async function getStoredUnlimitedPlayerCount(
+  dayKey: string,
   mode: GameMode,
 ): Promise<number> {
   assertStatsStorageAvailable();
   if (getRemoteStatsBackend()) {
-    return getRemoteUnlimitedPlayerCount(mode);
+    return getRemoteUnlimitedPlayerCount(dayKey, mode);
   }
 
-  const data = await readUnlimitedFileStats();
-  return data[mode].players.length;
+  const all = await readUnlimitedFileStats();
+  return readUnlimitedDayPlayers(all, dayKey)[mode].players.length;
 }
 
 export async function recordStoredUnlimitedPlayer(
+  dayKey: string,
   mode: GameMode,
   playerId: string,
 ): Promise<number> {
   assertStatsStorageAvailable();
   if (getRemoteStatsBackend()) {
-    return recordRemoteUnlimitedPlayer(mode, playerId);
+    return recordRemoteUnlimitedPlayer(dayKey, mode, playerId);
   }
 
-  const data = await readUnlimitedFileStats();
-  if (!data[mode].players.includes(playerId)) {
-    data[mode].players.push(playerId);
-    await writeUnlimitedFileStats(data);
+  const all = await readUnlimitedFileStats();
+  const day = readUnlimitedDayPlayers(all, dayKey);
+  if (!day[mode].players.includes(playerId)) {
+    day[mode].players.push(playerId);
+    all[dayKey] = day;
+    await writeUnlimitedFileStats(all);
   }
-  return data[mode].players.length;
+  return day[mode].players.length;
 }

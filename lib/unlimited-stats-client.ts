@@ -1,9 +1,32 @@
+import { getDailyDayKey } from "@/lib/classic-game";
 import type { GameMode } from "@/lib/game-session";
 import { getPlayerId } from "@/lib/player-id";
 import type { PublicUnlimitedPlayers } from "@/lib/unlimited-players";
 
 function registeredKey(mode: GameMode): string {
   return `digidle-unlimited-player-registered-${mode}`;
+}
+
+type RegisteredState = {
+  dayKey: string;
+};
+
+function readRegisteredDay(mode: GameMode): string | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(registeredKey(mode));
+    if (!raw) return null;
+    // Legacy: plain "1" meant forever — treat as not registered for today.
+    if (raw === "1") return null;
+    const parsed = JSON.parse(raw) as RegisteredState;
+    return typeof parsed.dayKey === "string" ? parsed.dayKey : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeRegisteredDay(mode: GameMode, dayKey: string): void {
+  localStorage.setItem(registeredKey(mode), JSON.stringify({ dayKey }));
 }
 
 export async function fetchUnlimitedPlayers(
@@ -17,14 +40,14 @@ export async function fetchUnlimitedPlayers(
   return (await response.json()) as PublicUnlimitedPlayers;
 }
 
-/** Register this browser as an Unlimited player once per mode, then return latest count. */
+/** Register this browser as an Unlimited player once per day per mode. */
 export async function syncUnlimitedPlayer(
   mode: GameMode,
 ): Promise<PublicUnlimitedPlayers | null> {
   if (typeof window === "undefined") return null;
 
-  const alreadyRegistered = localStorage.getItem(registeredKey(mode)) === "1";
-  if (alreadyRegistered) {
+  const dayKey = getDailyDayKey();
+  if (readRegisteredDay(mode) === dayKey) {
     return fetchUnlimitedPlayers(mode);
   }
 
@@ -40,6 +63,6 @@ export async function syncUnlimitedPlayer(
 
   if (!response.ok) return null;
 
-  localStorage.setItem(registeredKey(mode), "1");
+  writeRegisteredDay(mode, dayKey);
   return (await response.json()) as PublicUnlimitedPlayers;
 }

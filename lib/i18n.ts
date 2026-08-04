@@ -328,7 +328,7 @@ const en: Messages = {
     highestStreak: "Highest streak achieved",
     highestScore: "Highest score achieved",
     totalDigimonGuessed: "Total Digimon guessed",
-    unlimitedNote: "Stats are for Unlimited mode in this game mode.",
+    unlimitedNote: "Players count resets daily. Other stats are for Unlimited in this mode.",
   },
   dev: {
     setTarget: "Set target Digimon",
@@ -534,7 +534,7 @@ const es: Messages = {
     highestStreak: "Mejor racha alcanzada",
     highestScore: "Mejor puntuación alcanzada",
     totalDigimonGuessed: "Total de Digimon adivinados",
-    unlimitedNote: "Las estadísticas corresponden al modo Ilimitado en este modo de juego.",
+    unlimitedNote: "El contador de jugadores se reinicia a diario. Las demás estadísticas son del modo Ilimitado en este modo de juego.",
   },
   dev: {
     setTarget: "Fijar Digimon objetivo",
