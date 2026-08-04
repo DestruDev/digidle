@@ -362,3 +362,110 @@ export async function resetStoredDayStats(
   await writeFileDayStats(dayKey, mode, day);
   return day;
 }
+
+function unlimitedPlayersKey(mode: GameMode): string {
+  return `digidle:stats:unlimited:${mode}:players`;
+}
+
+const UNLIMITED_STATS_FILE = path.join(
+  process.cwd(),
+  "data",
+  "unlimited-stats.json",
+);
+
+type UnlimitedFileStats = Record<GameMode, { players: string[] }>;
+
+function emptyUnlimitedFileStats(): UnlimitedFileStats {
+  return {
+    classic: { players: [] },
+    digivolutionpath: { players: [] },
+  };
+}
+
+async function readUnlimitedFileStats(): Promise<UnlimitedFileStats> {
+  try {
+    const raw = await fs.readFile(UNLIMITED_STATS_FILE, "utf8");
+    const parsed = JSON.parse(raw) as Partial<UnlimitedFileStats>;
+    return {
+      classic: {
+        players: Array.isArray(parsed.classic?.players)
+          ? parsed.classic.players.filter((id) => typeof id === "string")
+          : [],
+      },
+      digivolutionpath: {
+        players: Array.isArray(parsed.digivolutionpath?.players)
+          ? parsed.digivolutionpath.players.filter(
+              (id) => typeof id === "string",
+            )
+          : [],
+      },
+    };
+  } catch {
+    return emptyUnlimitedFileStats();
+  }
+}
+
+async function writeUnlimitedFileStats(data: UnlimitedFileStats): Promise<void> {
+  await fs.mkdir(path.dirname(UNLIMITED_STATS_FILE), { recursive: true });
+  await fs.writeFile(UNLIMITED_STATS_FILE, JSON.stringify(data, null, 2), "utf8");
+}
+
+async function getRemoteUnlimitedPlayerCount(mode: GameMode): Promise<number> {
+  const key = unlimitedPlayersKey(mode);
+  const backend = getRemoteStatsBackend();
+
+  if (backend === "upstash") {
+    const redis = getUpstashClient();
+    return (await redis.scard(key)) ?? 0;
+  }
+
+  const redis = await getRedisUrlClient();
+  return redis.sCard(key);
+}
+
+async function recordRemoteUnlimitedPlayer(
+  mode: GameMode,
+  playerId: string,
+): Promise<number> {
+  const key = unlimitedPlayersKey(mode);
+  const backend = getRemoteStatsBackend();
+
+  if (backend === "upstash") {
+    const redis = getUpstashClient();
+    await redis.sadd(key, playerId);
+    return (await redis.scard(key)) ?? 0;
+  }
+
+  const redis = await getRedisUrlClient();
+  await redis.sAdd(key, playerId);
+  return redis.sCard(key);
+}
+
+export async function getStoredUnlimitedPlayerCount(
+  mode: GameMode,
+): Promise<number> {
+  assertStatsStorageAvailable();
+  if (getRemoteStatsBackend()) {
+    return getRemoteUnlimitedPlayerCount(mode);
+  }
+
+  const data = await readUnlimitedFileStats();
+  return data[mode].players.length;
+}
+
+export async function recordStoredUnlimitedPlayer(
+  mode: GameMode,
+  playerId: string,
+): Promise<number> {
+  assertStatsStorageAvailable();
+  if (getRemoteStatsBackend()) {
+    return recordRemoteUnlimitedPlayer(mode, playerId);
+  }
+
+  const data = await readUnlimitedFileStats();
+  if (!data[mode].players.includes(playerId)) {
+    data[mode].players.push(playerId);
+    await writeUnlimitedFileStats(data);
+  }
+  return data[mode].players.length;
+}

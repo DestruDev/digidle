@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import { ClueButtonIcon } from "@/components/clue-button-icon";
 import { GamePanelActions } from "@/components/game-panel-actions";
-import { useGameSettings, useTranslations } from "@/components/game-settings-provider";
+import {
+  useGameSettings,
+  useTranslations,
+} from "@/components/game-settings-provider";
 import {
   CLASSIC_CLUES,
   getClassicClueContent,
@@ -13,30 +16,68 @@ import {
 } from "@/lib/classic-clues";
 import { getClueLabel } from "@/lib/i18n";
 import type { Digimon } from "@/lib/digimon";
+import type { PlayType } from "@/lib/play-type";
+import {
+  canAffordUnlimitedHint,
+  getUnlimitedHintCost,
+  hasPurchasedUnlimitedHint,
+  type UnlimitedEconomy,
+} from "@/lib/unlimited-points";
 
 type ClassicCluePanelProps = {
   answer: Digimon;
   guessCount: number;
+  playType: PlayType;
+  unlimitedEconomy?: UnlimitedEconomy | null;
+  onPurchaseHint?: (clueId: ClassicClueId) => void;
 };
 
-export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) {
+export function ClassicCluePanel({
+  answer,
+  guessCount,
+  playType,
+  unlimitedEconomy = null,
+  onPurchaseHint,
+}: ClassicCluePanelProps) {
   const { settings } = useGameSettings();
   const t = useTranslations();
   const [activeClueId, setActiveClueId] = useState<ClassicClueId | null>(null);
+  const isUnlimited = playType === "unlimited";
 
   useEffect(() => {
     setActiveClueId(null);
   }, [answer.id]);
 
+  function isUnlocked(clueId: ClassicClueId, unlockAt: number): boolean {
+    if (isUnlimited && unlimitedEconomy) {
+      return hasPurchasedUnlimitedHint(unlimitedEconomy, clueId);
+    }
+    return isClassicClueUnlocked(guessCount, unlockAt);
+  }
+
   const displayedClueId =
     activeClueId &&
     CLASSIC_CLUES.some(
-      (clue) =>
-        clue.id === activeClueId &&
-        isClassicClueUnlocked(guessCount, clue.unlockAt),
+      (clue) => clue.id === activeClueId && isUnlocked(clue.id, clue.unlockAt),
     )
       ? activeClueId
       : null;
+
+  function onClueClick(clueId: ClassicClueId, unlockAt: number): void {
+    if (isUnlimited && unlimitedEconomy) {
+      if (!hasPurchasedUnlimitedHint(unlimitedEconomy, clueId)) {
+        if (unlimitedEconomy.gameOver) return;
+        if (!canAffordUnlimitedHint(unlimitedEconomy, clueId)) return;
+        onPurchaseHint?.(clueId);
+        setActiveClueId(clueId);
+        return;
+      }
+    } else if (!isClassicClueUnlocked(guessCount, unlockAt)) {
+      return;
+    }
+
+    setActiveClueId((current) => (current === clueId ? null : clueId));
+  }
 
   return (
     <section
@@ -47,22 +88,29 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
       <GamePanelActions mode="classic" />
       <ul className="grid grid-cols-3 gap-2 sm:gap-3">
         {CLASSIC_CLUES.map((clue) => {
-          const unlocked = isClassicClueUnlocked(guessCount, clue.unlockAt);
+          const unlocked = isUnlocked(clue.id, clue.unlockAt);
           const remaining = triesUntilUnlock(guessCount, clue.unlockAt);
           const isActive = displayedClueId === clue.id;
+          const cost = getUnlimitedHintCost(clue.id);
+          const canAfford =
+            !isUnlimited ||
+            !unlimitedEconomy ||
+            canAffordUnlimitedHint(unlimitedEconomy, clue.id);
+          const disabled =
+            isUnlimited && unlimitedEconomy
+              ? !unlocked &&
+                (unlimitedEconomy.gameOver || !canAfford)
+              : !unlocked;
+          const interactive = !disabled;
 
           return (
             <li key={clue.id} className="min-w-0">
               <button
                 type="button"
-                disabled={!unlocked}
-                onClick={() =>
-                  setActiveClueId((current) =>
-                    current === clue.id ? null : clue.id,
-                  )
-                }
+                disabled={disabled}
+                onClick={() => onClueClick(clue.id, clue.unlockAt)}
                 className={`flex w-full flex-col items-center text-center outline-none transition-transform duration-200 ease-out ${
-                  unlocked
+                  interactive
                     ? "cursor-pointer hover:z-10 hover:scale-[1.06] active:scale-[1.03] focus-visible:ring-2 focus-visible:ring-[#ffcb05] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2b2b2b]"
                     : "cursor-default"
                 }`}
@@ -74,31 +122,41 @@ export function ClassicCluePanel({ answer, guessCount }: ClassicCluePanelProps) 
                       ? isActive
                         ? "border-[#ffcb05] bg-[#ffcb05]/15 text-[#ffcb05] shadow-[0_0_10px_rgba(255,203,5,0.35)]"
                         : "border-[#ffcb05]/70 bg-[#ffcb05]/10 text-[#ffcb05]"
-                      : "border-white/25 bg-white/5 text-white/45"
+                      : interactive
+                        ? "border-[#c9a86a]/60 bg-[#2b2b2b] text-white/70"
+                        : "border-white/25 bg-white/5 text-white/45"
                   }`}
                   aria-hidden
                 >
                   <ClueButtonIcon
                     icon={"icon" in clue ? clue.icon : undefined}
                     iconSrc={"iconSrc" in clue ? clue.iconSrc : undefined}
-                    unlocked={unlocked}
+                    unlocked={unlocked || interactive}
                   />
                 </span>
                 <span
                   className={`mt-2 text-[10px] leading-tight sm:text-[11px] ${
-                    unlocked ? "text-white/90" : "text-white/55"
+                    unlocked || interactive ? "text-white/90" : "text-white/55"
                   }`}
                 >
                   {getClueLabel(settings.language, clue.id)}
                 </span>
                 <span className="mt-0.5 text-[9px] text-white/45 sm:text-[10px]">
-                  {unlocked
-                    ? isActive
-                      ? t.game.tapToHide
-                      : t.game.tapToView
-                    : remaining === 1
-                      ? t.game.inOneTry
-                      : t.game.inNTries(remaining)}
+                  {isUnlimited
+                    ? unlocked
+                      ? isActive
+                        ? t.game.tapToHide
+                        : t.game.tapToView
+                      : canAfford && !unlimitedEconomy?.gameOver
+                        ? `${t.game.pointsCost(cost)} · ${t.game.buyHint}`
+                        : `${t.game.pointsCost(cost)} · ${t.game.cannotAffordHint}`
+                    : unlocked
+                      ? isActive
+                        ? t.game.tapToHide
+                        : t.game.tapToView
+                      : remaining === 1
+                        ? t.game.inOneTry
+                        : t.game.inNTries(remaining)}
                 </span>
               </button>
             </li>

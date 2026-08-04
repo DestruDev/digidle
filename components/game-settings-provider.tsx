@@ -39,6 +39,7 @@ import {
   defaultPlayTypeByMode,
   type PlayType,
 } from "@/lib/play-type";
+import { createUnlimitedEconomy } from "@/lib/unlimited-points";
 
 const GAME_MODES: GameMode[] = ["classic", "digivolutionpath"];
 
@@ -74,6 +75,7 @@ function createSession(mode: GameMode, playType: PlayType): GameSession {
     evolvesFrom: mode === "digivolutionpath" ? evolvesFrom : [],
     evolvesTo: mode === "digivolutionpath" ? evolvesTo : [],
     digivolutionGuesses: [],
+    unlimitedEconomy: playType === "unlimited" ? createUnlimitedEconomy() : null,
   };
 }
 

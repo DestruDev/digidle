@@ -15,6 +15,7 @@ import {
   getYesterdayDailyAnswerForMode,
   getYesterdayDailyPuzzleNumber,
 } from "@/lib/classic-game";
+import { getHighestStreak } from "@/lib/daily-streak";
 import type { GameMode, GameSessions } from "@/lib/game-session";
 import { getModeLabel } from "@/lib/i18n";
 
@@ -87,6 +88,7 @@ function ModeStatsBlock({
   mode,
   stats,
   localAttempts,
+  highestStreak,
   modeLabel,
   labels,
   isStatsLoading,
@@ -94,12 +96,14 @@ function ModeStatsBlock({
   mode: GameMode;
   stats: PublicClassicStats | null;
   localAttempts: number;
+  highestStreak: number;
   modeLabel: string;
   isStatsLoading: boolean;
   labels: {
     players: string;
     attempts: string;
     averageGuesses: string;
+    highestStreak: string;
     yesterdaysDigimon: string;
   };
 }) {
@@ -120,6 +124,7 @@ function ModeStatsBlock({
         label={labels.players}
         value={formatLoadedStat(stats?.players, isStatsLoading)}
       />
+      <StatRow label={labels.highestStreak} value={highestStreak} />
       <StatRow
         label={labels.yesterdaysDigimon}
         value={
@@ -146,22 +151,40 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
     [mode],
   );
   const statLabels = {
-    players: t.stats.players,
+    players: t.stats.playersDaily,
     attempts: t.stats.attempts,
     averageGuesses: t.stats.averageGuesses,
+    highestStreak: t.stats.highestStreak,
     yesterdaysDigimon: t.stats.yesterdaysDigimon,
   };
   const [statsByMode, setStatsByMode] = useState<
     Partial<Record<GameMode, PublicClassicStats>>
   >({});
+  const [highestStreakByMode, setHighestStreakByMode] = useState<
+    Partial<Record<GameMode, number>>
+  >({});
   const [loadedModes, setLoadedModes] = useState<Set<GameMode>>(() => new Set());
   const [storageWarning, setStorageWarning] = useState<string | null>(null);
   const [remainingMs, setRemainingMs] = useState(() => getMsUntilNextDailyDay());
 
+  const refreshHighestStreaks = useCallback(() => {
+    setHighestStreakByMode(
+      Object.fromEntries(modes.map((m) => [m, getHighestStreak(m)])),
+    );
+  }, [modes]);
+
   useEffect(() => {
     setLoadedModes(new Set());
     setStatsByMode({});
-  }, [mode]);
+    refreshHighestStreaks();
+  }, [mode, refreshHighestStreaks]);
+
+  useEffect(() => {
+    refreshHighestStreaks();
+    window.addEventListener("digidle-streak-updated", refreshHighestStreaks);
+    return () =>
+      window.removeEventListener("digidle-streak-updated", refreshHighestStreaks);
+  }, [refreshHighestStreaks]);
 
   const loadStats = useCallback(async () => {
     const entries = await Promise.all(
@@ -214,6 +237,7 @@ export function DailyStatsContent({ mode }: DailyStatsContentProps) {
           mode={m}
           stats={statsByMode[m] ?? null}
           localAttempts={getLocalAttemptCount(m, sessions)}
+          highestStreak={highestStreakByMode[m] ?? 0}
           isStatsLoading={!loadedModes.has(m)}
           modeLabel={getModeLabel(settings.language, m)}
           labels={statLabels}

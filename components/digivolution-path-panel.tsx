@@ -20,6 +20,12 @@ import { DigivolutionPathCluePanel } from "@/components/digivolution-path-clue-p
 import { GamePanelActions } from "@/components/game-panel-actions";
 import { useTranslations } from "@/components/game-settings-provider";
 import type { Digimon } from "@/lib/digimon";
+import type { DigivolutionPathClueId } from "@/lib/digivolution-path-clues";
+import type { PlayType } from "@/lib/play-type";
+import {
+  hasPurchasedUnlimitedHint,
+  type UnlimitedEconomy,
+} from "@/lib/unlimited-points";
 
 type DigivolutionPathPanelProps = {
   evolvesFrom: string[];
@@ -27,6 +33,9 @@ type DigivolutionPathPanelProps = {
   answer: Digimon;
   won: boolean;
   guessCount: number;
+  playType: PlayType;
+  unlimitedEconomy?: UnlimitedEconomy | null;
+  onPurchaseHint?: (clueId: DigivolutionPathClueId) => void;
 };
 
 type PathNode = {
@@ -47,8 +56,6 @@ const NODE_SIZE =
 const CONNECTOR_STROKE = "#FFD700";
 const CONNECTOR_STROKE_WIDTH = 2;
 const NODE_IMAGE_LAYER = "relative z-10";
-const NODE_IMAGE_DROP_SHADOW =
-  "[filter:drop-shadow(0_2px_8px_rgba(255,200,0,0.4))]";
 const NODE_NAME_BUBBLE =
   "relative z-20 max-w-[5.5rem] rounded-full border border-white/15 bg-[#232323] px-2 py-0.5 text-center text-[8px] font-bold leading-tight text-white/90 shadow-[0_1px_0_rgba(0,0,0,0.35)] sm:max-w-[6rem] sm:text-[9px]";
 const MYSTERY_NAME_BUBBLE =
@@ -140,7 +147,8 @@ function PathDigimonNode({
           <DigimonPortrait
             src={node.digimon.image}
             sizes="68px"
-            className={`object-cover object-center ${NODE_IMAGE_DROP_SHADOW}`}
+            className="object-cover object-center"
+            glow
           />
         ) : (
           <span
@@ -291,10 +299,16 @@ export function DigivolutionPathPanel({
   answer,
   won,
   guessCount,
+  playType,
+  unlimitedEconomy = null,
+  onPurchaseHint,
 }: DigivolutionPathPanelProps) {
   const t = useTranslations();
   const [silhouetteActive, setSilhouetteActive] = useState(false);
-  const silhouetteUnlocked = isDigivolutionPathSilhouetteUnlocked(guessCount);
+  const silhouetteUnlocked =
+    playType === "unlimited" && unlimitedEconomy
+      ? hasPurchasedUnlimitedHint(unlimitedEconomy, "silhouette")
+      : isDigivolutionPathSilhouetteUnlocked(guessCount);
   const showSilhouetteOnTree = !won && silhouetteUnlocked && silhouetteActive;
 
   useEffect(() => {
@@ -387,8 +401,11 @@ export function DigivolutionPathPanel({
       <DigivolutionPathCluePanel
         answer={answer}
         guessCount={guessCount}
+        playType={playType}
         silhouetteActive={silhouetteActive}
         onSilhouetteToggle={() => setSilhouetteActive((current) => !current)}
+        unlimitedEconomy={unlimitedEconomy}
+        onPurchaseHint={onPurchaseHint}
       />
       <p className="mt-4 text-center text-[11px] leading-relaxed text-white/70 sm:text-xs">
         Guess which Digimon is in this digivolution tree!

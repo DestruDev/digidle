@@ -38,4 +38,5 @@ yarn-error.log*
 
 # runtime stats
 /data/daily-classic-stats.json
+/data/unlimited-stats.json
 

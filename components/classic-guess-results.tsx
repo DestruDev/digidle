@@ -28,6 +28,7 @@ import {
 import {
   guessCellTextClass,
   guessHeaderTextClass,
+  guessPersonalityCellTextClass,
   guessTraitsCellTextClass,
   guessTraitsLineClass,
 } from "@/lib/guess-text-size";
@@ -39,6 +40,9 @@ const TOTAL_COLUMNS = 7;
 
 const HIDDEN_CELL_CLASS =
   "relative aspect-square min-w-0 overflow-hidden bg-transparent";
+
+/** Digimon portrait cell — no correct/incorrect color cue. */
+const DIGIMON_CELL_BACKGROUND = "#2b2b2b";
 
 function ColumnHeader({ children }: { children: ReactNode }) {
   return (
@@ -53,12 +57,24 @@ function ColumnHeader({ children }: { children: ReactNode }) {
 function FeedbackText({
   value,
   locale,
+  compactLongPersonality = false,
 }: {
   value: string;
   locale: "en" | "es";
+  compactLongPersonality?: boolean;
 }) {
   const displayValue = translateGameValue(locale, value);
-  return <span className={guessCellTextClass(displayValue)}>{displayValue}</span>;
+  return (
+    <span
+      className={
+        compactLongPersonality
+          ? guessPersonalityCellTextClass(displayValue)
+          : guessCellTextClass(displayValue)
+      }
+    >
+      {displayValue}
+    </span>
+  );
 }
 
 function TraitLine({
@@ -320,7 +336,7 @@ function ClassicGuessRow({
   return (
     <div className={`grid ${GUESS_GRID_COLS} gap-1`}>
       <FeedbackCell
-        backgroundColor={cellColor(result.correct.name)}
+        backgroundColor={DIGIMON_CELL_BACKGROUND}
         variant="image"
         revealed={isRevealed(0)}
       >
@@ -363,7 +379,11 @@ function ClassicGuessRow({
         backgroundColor={cellColor(result.correct.personality)}
         revealed={isRevealed(5)}
       >
-        <FeedbackText value={result.guess.personality} locale={locale} />
+        <FeedbackText
+          value={result.guess.personality}
+          locale={locale}
+          compactLongPersonality
+        />
       </FeedbackCell>
       <FeedbackCell
         backgroundColor={cellColor(

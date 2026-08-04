@@ -5,9 +5,11 @@ import Image from "next/image";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import { UnlimitedNewRandomButton } from "@/components/unlimited-new-random-button";
+import { UnlimitedGameOverSummary } from "@/components/unlimited-game-over-summary";
 import { DigivolutionPathPanel } from "@/components/digivolution-path-panel";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
 import { useDailyStreakSync } from "@/components/use-daily-streak";
+import { useUnlimitedPlayerSync } from "@/components/use-unlimited-player-sync";
 import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
@@ -31,14 +33,32 @@ import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 import { shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
+import type { DigivolutionPathClueId } from "@/lib/digivolution-path-clues";
+import {
+  applyUnlimitedCorrectGuess,
+  applyUnlimitedWrongGuess,
+  beginUnlimitedNextRound,
+  createUnlimitedEconomy,
+  normalizeUnlimitedEconomy,
+  purchaseUnlimitedHint,
+} from "@/lib/unlimited-points";
+import {
+  notifyUnlimitedStatsUpdated,
+  recordUnlimitedStatsEvent,
+  syncUnlimitedStatsPeaks,
+} from "@/lib/unlimited-stats";
 
 export function DigivolutionPathGame() {
   const { settings, updateSession } = useGameSettings();
   const t = useTranslations();
   const playType = usePlayType("digivolutionpath");
   const { triggerSpriteRain } = useSpriteRain();
-  const { answer, evolvesFrom, evolvesTo, digivolutionGuesses } =
-    useGameSession("digivolutionpath");
+  const session = useGameSession("digivolutionpath");
+  const { answer, evolvesFrom, evolvesTo, digivolutionGuesses } = session;
+  const unlimitedEconomy =
+    playType === "unlimited"
+      ? normalizeUnlimitedEconomy(session.unlimitedEconomy)
+      : null;
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -49,6 +69,7 @@ export function DigivolutionPathGame() {
   const [error, setError] = useState<string | null>(null);
 
   const won = digivolutionGuesses.some((g) => g.correct);
+  const gameOver = Boolean(unlimitedEconomy?.gameOver);
   const showIdenticalParametersMessage =
     !won &&
     digivolutionGuesses.length > 0 &&
@@ -64,14 +85,19 @@ export function DigivolutionPathGame() {
     [query, guessedIds],
   );
 
-  const showDropdown = open && query.trim().length > 0 && !won;
+  const showDropdown = open && query.trim().length > 0 && !won && !gameOver;
 
   useDailyStatsSync("digivolutionpath", digivolutionGuesses.length, won, trackStats);
   useDailyStreakSync("digivolutionpath", won, answer.id, playType);
+  useUnlimitedPlayerSync(
+    "digivolutionpath",
+    digivolutionGuesses.length,
+    playType === "unlimited",
+  );
 
   const submitGuess = useCallback(
     (name?: string) => {
-      if (won) return;
+      if (won || gameOver) return;
 
       const trimmed = (name ?? query).trim();
       if (!trimmed) {
@@ -97,16 +123,74 @@ export function DigivolutionPathGame() {
       if (result.correct) {
         triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
       }
-      updateSession("digivolutionpath", (session) => ({
-        ...session,
-        digivolutionGuesses: [result, ...session.digivolutionGuesses],
-      }));
+
+      updateSession("digivolutionpath", (current) => {
+        const economy =
+          playType === "unlimited"
+            ? normalizeUnlimitedEconomy(current.unlimitedEconomy)
+            : null;
+        const nextEconomy = economy
+          ? result.correct
+            ? applyUnlimitedCorrectGuess(economy)
+            : applyUnlimitedWrongGuess(economy)
+          : null;
+        if (nextEconomy) {
+          recordUnlimitedStatsEvent("digivolutionpath", {
+            score: nextEconomy.points,
+            streak: nextEconomy.roundsWon,
+            correct: result.correct,
+            attemptsThisRun: current.digivolutionGuesses.length + 1,
+          });
+          notifyUnlimitedStatsUpdated();
+        }
+
+        return {
+          ...current,
+          digivolutionGuesses: [result, ...current.digivolutionGuesses],
+          unlimitedEconomy: nextEconomy,
+        };
+      });
+
       setQuery("");
       setOpen(false);
       setHighlightIndex(-1);
       inputRef.current?.focus();
     },
-    [query, won, guessedIds, updateSession, answer, evolvesFrom, evolvesTo, triggerSpriteRain, t],
+    [
+      query,
+      won,
+      gameOver,
+      guessedIds,
+      updateSession,
+      answer,
+      evolvesFrom,
+      evolvesTo,
+      triggerSpriteRain,
+      playType,
+      t,
+    ],
+  );
+
+  const purchaseHint = useCallback(
+    (clueId: DigivolutionPathClueId) => {
+      if (playType !== "unlimited") return;
+      updateSession("digivolutionpath", (current) => {
+        const nextEconomy = purchaseUnlimitedHint(
+          normalizeUnlimitedEconomy(current.unlimitedEconomy),
+          clueId,
+        );
+        syncUnlimitedStatsPeaks("digivolutionpath", {
+          score: nextEconomy.points,
+          streak: nextEconomy.roundsWon,
+        });
+        notifyUnlimitedStatsUpdated();
+        return {
+          ...current,
+          unlimitedEconomy: nextEconomy,
+        };
+      });
+    },
+    [playType, updateSession],
   );
 
   const submitFromDropdown = useCallback(
@@ -135,16 +219,20 @@ export function DigivolutionPathGame() {
   ]);
 
   const newRandomPuzzle = useCallback(() => {
-    updateSession("digivolutionpath", (session) => {
-      const nextAnswer = getRandomAnswer(session.answer.id);
+    updateSession("digivolutionpath", (current) => {
+      const nextAnswer = getRandomAnswer(current.answer.id);
       const { evolvesFrom: from, evolvesTo: to } =
         createDigivolutionPathSessionFields(nextAnswer);
       return {
-        ...session,
+        ...current,
         answer: nextAnswer,
         evolvesFrom: from,
         evolvesTo: to,
         digivolutionGuesses: [],
+        unlimitedEconomy:
+          playType === "unlimited"
+            ? createUnlimitedEconomy()
+            : current.unlimitedEconomy,
       };
     });
     setQuery("");
@@ -152,7 +240,32 @@ export function DigivolutionPathGame() {
     setOpen(false);
     setHighlightIndex(-1);
     inputRef.current?.focus();
-  }, [updateSession]);
+  }, [updateSession, playType]);
+
+  const advanceUnlimitedRound = useCallback(() => {
+    if (playType !== "unlimited") return;
+    updateSession("digivolutionpath", (current) => {
+      const economy = normalizeUnlimitedEconomy(current.unlimitedEconomy);
+      if (economy.gameOver) return current;
+
+      const nextAnswer = getRandomAnswer(current.answer.id);
+      const { evolvesFrom: from, evolvesTo: to } =
+        createDigivolutionPathSessionFields(nextAnswer);
+      return {
+        ...current,
+        answer: nextAnswer,
+        evolvesFrom: from,
+        evolvesTo: to,
+        digivolutionGuesses: [],
+        unlimitedEconomy: beginUnlimitedNextRound(economy),
+      };
+    });
+    setQuery("");
+    setError(null);
+    setOpen(false);
+    setHighlightIndex(-1);
+    inputRef.current?.focus();
+  }, [playType, updateSession]);
 
   useEffect(() => {
     setHighlightIndex(-1);
@@ -231,6 +344,9 @@ export function DigivolutionPathGame() {
         answer={answer}
         won={won}
         guessCount={digivolutionGuesses.length}
+        playType={playType}
+        unlimitedEconomy={unlimitedEconomy}
+        onPurchaseHint={purchaseHint}
       />
 
       {!won || playType === "unlimited" ? (
@@ -238,18 +354,25 @@ export function DigivolutionPathGame() {
         <div
           ref={containerRef}
           className={`relative w-full max-w-sm${
-            playType === "unlimited" && won ? " min-h-[2.875rem]" : ""
+            playType === "unlimited"
+              ? " max-sm:flex max-sm:items-stretch max-sm:gap-2"
+              : ""
+          }${
+            playType === "unlimited" && (won || gameOver) ? " min-h-[2.875rem]" : ""
           }`}
         >
           {playType === "unlimited" ? (
-            <div className="absolute right-full top-0 mr-2 flex h-full min-h-[inherit] items-stretch">
+            <div className="absolute right-full top-0 mr-2 flex h-full min-h-[inherit] items-stretch max-sm:static max-sm:mr-0 max-sm:self-stretch">
               <UnlimitedNewRandomButton
                 onClick={newRandomPuzzle}
                 label={t.game.newRandom}
+                confirmLabel={gameOver ? undefined : t.game.confirmReset}
+                variant="danger"
               />
             </div>
           ) : null}
-        {!won ? (
+        <div className="relative min-w-0 flex-1">
+        {!won && !gameOver ? (
         <form
           className="flex items-stretch gap-2"
           onSubmit={(e) => {
@@ -302,6 +425,19 @@ export function DigivolutionPathGame() {
             />
           </button>
         </form>
+        ) : playType === "unlimited" && won && !gameOver ? (
+          <UnlimitedNewRandomButton
+            onClick={advanceUnlimitedRound}
+            label={t.game.nextDigimon}
+            variant="primary"
+          />
+        ) : playType === "unlimited" && gameOver ? (
+          <div
+            className="flex min-h-[2.875rem] w-full items-center justify-center border-2 border-[#c9a86a]/60 bg-[#141414] px-3 py-2.5 text-center text-sm font-bold uppercase tracking-wide text-[#e74c3c]"
+            role="status"
+          >
+            {t.game.unlimitedGameOver}
+          </div>
         ) : null}
 
         {!won && error ? (
@@ -366,12 +502,18 @@ export function DigivolutionPathGame() {
           </ul>
         ) : null}
         </div>
+        </div>
       </div>
       ) : null}
 
-      {won ? (
+      {playType === "unlimited" && gameOver ? (
+        <UnlimitedGameOverSummary
+          bestScore={unlimitedEconomy?.runBestScore ?? 0}
+          longestStreak={unlimitedEconomy?.runBestStreak ?? 0}
+        />
+      ) : playType === "daily" && won ? (
         <p className="mt-4 text-center text-base font-bold text-[#ffcb05]">
-          {playType === "daily" ? t.game.winMessage : t.game.winMessageUnlimited}
+          {t.game.winMessage}
         </p>
       ) : null}
 

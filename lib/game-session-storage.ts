@@ -15,6 +15,10 @@ import {
   UNLIMITED_DAY_KEY,
   type PlayType,
 } from "@/lib/play-type";
+import {
+  normalizeUnlimitedEconomy,
+  type UnlimitedEconomy,
+} from "@/lib/unlimited-points";
 
 const STORAGE_KEY = "digidle-sessions";
 
@@ -31,6 +35,7 @@ type StoredGameSession = {
   evolvesFrom: string[];
   evolvesTo: string[];
   digivolutionGuesses: StoredDigivolutionPathGuess[];
+  unlimitedEconomy?: UnlimitedEconomy | null;
 };
 
 type StoredModeSessions = Record<PlayType, StoredGameSession | null>;
@@ -76,6 +81,10 @@ function serializeSession(session: GameSession): StoredGameSession {
       .filter(
         (guess): guess is StoredDigivolutionPathGuess => guess !== null,
       ),
+    unlimitedEconomy:
+      session.playType === "unlimited"
+        ? normalizeUnlimitedEconomy(session.unlimitedEconomy)
+        : null,
   };
 }
 
@@ -140,6 +149,10 @@ function deserializeSession(
     digivolutionGuesses: stored.digivolutionGuesses
       .map(deserializeDigivolutionGuess)
       .filter((guess): guess is DigivolutionPathGuess => guess !== null),
+    unlimitedEconomy:
+      playType === "unlimited"
+        ? normalizeUnlimitedEconomy(stored.unlimitedEconomy)
+        : null,
   };
 }
 

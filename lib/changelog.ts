@@ -8,6 +8,25 @@ export type ChangelogRelease = {
 /** Newest first. */
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-08-03",
+    items: {
+      en: [
+        "Added Unlimited mode: score/streak practice runs with purchasable hints, Next Digimon, and RESET.",
+        "How to Play rewritten as short bullet points.",
+        "Classic: Digimon portrait cells no longer turn green or red; other columns still show feedback colors.",
+        "Classic Digimon portraits use the same soft gold glow as Digi-Path sprites.",
+        "Classic: long Base Personality names (over 9 characters) use a slightly smaller text size so they fit.",
+      ],
+      es: [
+        "Añadido el modo Ilimitado: partidas de práctica con puntuación/racha, pistas comprables, Siguiente Digimon y REINICIAR.",
+        "Cómo jugar reescrito en viñetas cortas.",
+        "Clásico: las casillas del retrato Digimon ya no se ponen verdes ni rojas; las demás columnas siguen mostrando colores de pistas.",
+        "Los retratos Digimon del Clásico usan el mismo brillo dorado suave que los sprites de Digi-Path.",
+        "Clásico: los nombres largos de Personalidad base (más de 9 caracteres) usan un tamaño de texto un poco menor para caber.",
+      ],
+    },
+  },
+  {
     date: "2026-07-09",
     items: {
       en: [

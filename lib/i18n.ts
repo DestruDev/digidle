@@ -59,7 +59,6 @@ export type Messages = {
     guessPathLabel: string;
     submitGuess: string;
     winMessage: string;
-    winMessageUnlimited: string;
     identicalElements: string;
     identicalParameters: string;
     errorPickName: string;
@@ -68,6 +67,8 @@ export type Messages = {
     target: string;
     targetDevTitle: string;
     newRandom: string;
+    nextDigimon: string;
+    confirmReset: string;
     bonusClues: string;
     tapToHide: string;
     tapToView: string;
@@ -75,6 +76,15 @@ export type Messages = {
     inNTries: (count: number) => string;
     evolutionPath: string;
     enlargeImage: string;
+    points: string;
+    pointsCost: (cost: number) => string;
+    buyHint: string;
+    cannotAffordHint: string;
+    unlimitedGameOver: string;
+    unlimitedGameOverFinalScore: string;
+    unlimitedGameOverLongestStreak: string;
+    unlimitedPlayAgain: string;
+    streak: string;
   };
   clues: {
     signatureMove: string;
@@ -103,15 +113,22 @@ export type Messages = {
     playTypeComingSoon: string;
     playTypeUnlimitedComingSoon: string;
     playTypeSwitchTo: (label: string) => string;
+    playTypeNew: string;
     streakDays: (count: number) => string;
   };
   stats: {
     players: string;
+    playersDaily: string;
+    playersUnlimited: string;
     attempts: string;
     averageGuesses: string;
     yesterdaysDigimon: string;
     timeUntilNext: string;
     dailyNote: string;
+    highestStreak: string;
+    highestScore: string;
+    totalDigimonGuessed: string;
+    unlimitedNote: string;
   };
   dev: {
     setTarget: string;
@@ -159,6 +176,25 @@ export type Messages = {
     treeAbove: string;
     treeBelow: string;
     digipathCluesIntro: string;
+    unlimited: string;
+    unlimitedIntro: string;
+    unlimitedScoreTitle: string;
+    unlimitedScore: string;
+    unlimitedWrongLabel: string;
+    unlimitedWrongCost: string;
+    unlimitedCorrectLabel: string;
+    unlimitedCorrectCost: string;
+    unlimitedStreakTitle: string;
+    unlimitedStreak: string;
+    unlimitedHintsTitle: string;
+    unlimitedHints: string;
+    unlimitedHintSignature: string;
+    unlimitedHintSilhouette: string;
+    unlimitedHintDescription: string;
+    unlimitedHintFirstLetter: string;
+    unlimitedContinueTitle: string;
+    unlimitedNextDigimon: string;
+    unlimitedReset: string;
     homeIntro1: string;
     homeIntro2: string;
   };
@@ -222,7 +258,6 @@ const en: Messages = {
     guessPathLabel: "Guess a Digimon on the path",
     submitGuess: "Submit guess",
     winMessage: "Correct! Come back tomorrow for a new Digimon!",
-    winMessageUnlimited: "Correct! Press New Digimon to play again.",
     identicalElements: "You found a Digimon with identical elements!",
     identicalParameters: "You guessed a Digimon with the exact parameters!",
     errorPickName: "Pick a Digimon name.",
@@ -230,7 +265,9 @@ const en: Messages = {
     errorAlreadyGuessed: "Already guessed.",
     target: "Target",
     targetDevTitle: "Current guess target (dev)",
-    newRandom: "New Digimon",
+    newRandom: "RESET",
+    nextDigimon: "Next Digimon",
+    confirmReset: "CONFIRM",
     bonusClues: "Bonus clues",
     tapToHide: "Tap to hide",
     tapToView: "Tap to view",
@@ -238,6 +275,15 @@ const en: Messages = {
     inNTries: (count) => `In ${count} tries`,
     evolutionPath: "Evolution path for today's answer",
     enlargeImage: "View larger image",
+    points: "Score",
+    pointsCost: (cost) => `−${cost}`,
+    buyHint: "Tap to buy",
+    cannotAffordHint: "Not enough score",
+    unlimitedGameOver: "GAME OVER",
+    unlimitedGameOverFinalScore: "Best Score",
+    unlimitedGameOverLongestStreak: "Longest Streak",
+    unlimitedPlayAgain: "RESET",
+    streak: "Streak",
   },
   clues: {
     signatureMove: "Signature Move Hint",
@@ -266,16 +312,23 @@ const en: Messages = {
     playTypeComingSoon: "Coming soon",
     playTypeUnlimitedComingSoon: "Unlimited — Coming Soon",
     playTypeSwitchTo: (label) => `Switch to ${label}`,
+    playTypeNew: "New",
     streakDays: (count) =>
       count === 1 ? "1 day streak" : `${count} day streak`,
   },
   stats: {
     players: "Players",
+    playersDaily: "Players (Daily)",
+    playersUnlimited: "Players (Unlimited)",
     attempts: "Attempts",
-    averageGuesses: "Average attempts",
+    averageGuesses: "Average attempts (Global)",
     yesterdaysDigimon: "Yesterday's Digimon",
     timeUntilNext: "Time until next puzzle",
     dailyNote: "Stats are for today's daily puzzle in this mode.",
+    highestStreak: "Highest streak achieved",
+    highestScore: "Highest score achieved",
+    totalDigimonGuessed: "Total Digimon guessed",
+    unlimitedNote: "Stats are for Unlimited mode in this game mode.",
   },
   dev: {
     setTarget: "Set target Digimon",
@@ -300,51 +353,56 @@ const en: Messages = {
       red: "Red",
       yellow: "Yellow",
     },
-    classicIntro1:
-      "One Digimon is chosen each day in Classic mode. Enter a name and submit guesses until you land on the answer.",
+    classicIntro1: "Guess Digimon names until you find today's answer.",
     classicIntro2:
-      "Every guess fills in a row of feedback across Digimon, Generation, Attribute, Elements, Type, Base Personality, and Traits. Use those hints to narrow the field.",
-    classicReset:
-      "Solve the puzzle in as few guesses as possible. A new challenge unlocks at midnight Mountain Time (MDT).",
-    classicCluesIntro:
-      "Extra hints unlock as you keep guessing. Tap a clue to show it.",
-    classicElementsIntro:
-      "Each guess is compared across these Digimon fields. Values below are every option that can appear in Classic mode.",
+      "Each guess shows feedback on Generation, Attribute, Elements, Type, Personality, and Traits.",
+    classicReset: "Fewer guesses is better. New puzzle at midnight MDT.",
+    classicCluesIntro: "Unlock as you guess — tap to view.",
+    classicElementsIntro: "Every option that can appear in Classic:",
     generation: "Generation",
     attribute: "Attribute",
     type: "Type",
     basePersonality: "Base Personality",
     traits: "Traits",
-    greenExact: "means that element matches the answer exactly.",
-    orangePartial:
-      "means a partial match—for example, one shared trait when the full trait list does not match.",
-    redMiss: "means your guess and the answer share nothing for that element.",
-    elementsYellowPartial:
-      "on Elements means your guess shares at least one combat element with the answer, but not the full set.",
-    generationArrows:
-      "On Generation, arrows can appear when the stage is wrong, pointing up if the answer evolves further along the line or down if it sits earlier.",
-    digipathIntro1:
-      "Each day, one Digimon is hidden in the Digivolution Path tree. Type a name and submit guesses until you find it.",
-    digipathIntro2:
-      "Every guess becomes a colored result card showing whether it was right, wrong, or shares the answer's evolution lists.",
-    digipathReset:
-      "Solve it in as few guesses as you can. A new tree arrives at midnight Mountain Time (MDT).",
-    digipathGreen: "means you found the mystery Digimon.",
-    digipathRed: "means that guess is incorrect.",
-    digipathYellow:
-      "means a different Digimon with the exact same evolves from and evolves to lists as the answer.",
-    treeIntro:
-      "The tree centers on a hidden mystery Digimon marked with ?.",
-    treeAbove:
-      "Above the ? are post-evolutions — what the mystery Digimon evolves to.",
-    treeBelow:
-      "Below the ? are pre-evolutions — what the mystery Digimon evolves from.",
-    digipathCluesIntro:
-      "Bonus clues unlock on the mystery node. Toggle them on when they become available.",
-    homeIntro1:
-      "A new Digimon puzzle is waiting in each mode every day. Pick Classic or Digivolution Path below the logo, then start guessing.",
-    homeIntro2:
-      "Open How to Play on a mode page for rules, clues, and feedback specific to that game.",
+    greenExact: "exact match",
+    orangePartial: "partial match",
+    redMiss: "no match",
+    elementsYellowPartial: "Elements: some shared, not all",
+    generationArrows: "Generation arrows: ↑ answer is higher, ↓ answer is lower",
+    digipathIntro1: "Find the hidden Digimon in today's evolution tree.",
+    digipathIntro2: "Each guess shows a colored result card.",
+    digipathReset: "Fewer guesses is better. New tree at midnight MDT.",
+    digipathGreen: "correct",
+    digipathRed: "incorrect",
+    digipathYellow: "same evolves-from / evolves-to lists as the answer",
+    treeIntro: "Center ? is the mystery Digimon.",
+    treeAbove: "Above: what it evolves to",
+    treeBelow: "Below: what it evolves from",
+    digipathCluesIntro: "Unlock on the mystery node — tap to toggle.",
+    unlimited: "Unlimited",
+    unlimitedIntro: "Practice mode with its own score and streak — separate from Daily.",
+    unlimitedScoreTitle: "Score",
+    unlimitedScore: "Start at 100 (display won't go below 0).",
+    unlimitedWrongLabel: "Wrong guess",
+    unlimitedWrongCost: "−5",
+    unlimitedCorrectLabel: "Correct guess",
+    unlimitedCorrectCost: "+60",
+    unlimitedStreakTitle: "Streak",
+    unlimitedStreak:
+      "Digimon solved in a row. Clears and the run ends (game over) only if a wrong guess would drop your score below 0 — not from hitting exactly 0 or buying hints.",
+    unlimitedHintsTitle: "Hints",
+    unlimitedHints: "Buy anytime if you can afford them:",
+    unlimitedHintSignature: "−15",
+    unlimitedHintSilhouette: "−15",
+    unlimitedHintDescription: "−30",
+    unlimitedHintFirstLetter: "−60",
+    unlimitedContinueTitle: "Continuing",
+    unlimitedNextDigimon:
+      "Correct → tap Next Digimon to continue (keeps score/streak).",
+    unlimitedReset:
+      "RESET asks for confirm, then restarts at 100. After game over, RESET starts a new run.",
+    homeIntro1: "Pick Classic or Digivolution Path — each has a daily Digimon.",
+    homeIntro2: "Open How to Play on a mode page for that mode's rules.",
   },
 };
 
@@ -406,7 +464,6 @@ const es: Messages = {
     guessPathLabel: "Adivina un Digimon en la ruta",
     submitGuess: "Enviar intento",
     winMessage: "¡Correcto! ¡Vuelve mañana por un nuevo Digimon!",
-    winMessageUnlimited: "¡Correcto! Pulsa Nuevo Digimon para jugar otra vez.",
     identicalElements: "¡Encontraste un Digimon con elementos idénticos!",
     identicalParameters: "¡Adivinaste un Digimon con los mismos parámetros exactos!",
     errorPickName: "Elige un nombre de Digimon.",
@@ -414,7 +471,9 @@ const es: Messages = {
     errorAlreadyGuessed: "Ya lo adivinaste.",
     target: "Objetivo",
     targetDevTitle: "Objetivo actual de adivinanza (dev)",
-    newRandom: "Nuevo Digimon",
+    newRandom: "REINICIAR",
+    nextDigimon: "Siguiente Digimon",
+    confirmReset: "CONFIRMAR",
     bonusClues: "Pistas extra",
     tapToHide: "Toca para ocultar",
     tapToView: "Toca para ver",
@@ -422,6 +481,14 @@ const es: Messages = {
     inNTries: (count) => `En ${count} intentos`,
     evolutionPath: "Ruta de evolución de la respuesta de hoy",
     enlargeImage: "Ver imagen ampliada",
+    points: "Puntuación",
+    pointsCost: (cost) => `−${cost}`,
+    buyHint: "Toca para comprar",
+    cannotAffordHint: "Puntuación insuficiente",
+    unlimitedGameOver: "FIN DE PARTIDA",
+    unlimitedGameOverLongestStreak: "Racha más larga",
+    unlimitedPlayAgain: "REINICIAR",
+    streak: "Racha",
   },
   clues: {
     signatureMove: "Pista de movimiento especial",
@@ -450,16 +517,23 @@ const es: Messages = {
     playTypeComingSoon: "Próximamente",
     playTypeUnlimitedComingSoon: "Ilimitado — Próximamente",
     playTypeSwitchTo: (label) => `Cambiar a ${label}`,
+    playTypeNew: "Nuevo",
     streakDays: (count) =>
       count === 1 ? "Racha de 1 día" : `Racha de ${count} días`,
   },
   stats: {
     players: "Jugadores",
+    playersDaily: "Jugadores (Diario)",
+    playersUnlimited: "Jugadores (Ilimitado)",
     attempts: "Intentos",
-    averageGuesses: "Promedio de intentos",
+    averageGuesses: "Promedio de intentos (Global)",
     yesterdaysDigimon: "Digimon de ayer",
     timeUntilNext: "Tiempo hasta el próximo puzzle",
     dailyNote: "Las estadísticas corresponden al puzzle diario de hoy en este modo.",
+    highestStreak: "Mejor racha alcanzada",
+    highestScore: "Mejor puntuación alcanzada",
+    totalDigimonGuessed: "Total de Digimon adivinados",
+    unlimitedNote: "Las estadísticas corresponden al modo Ilimitado en este modo de juego.",
   },
   dev: {
     setTarget: "Fijar Digimon objetivo",
@@ -484,51 +558,56 @@ const es: Messages = {
       red: "Rojo",
       yellow: "Amarillo",
     },
-    classicIntro1:
-      "Cada día se elige un Digimon en el modo Clásico. Escribe un nombre y envía intentos hasta acertar la respuesta.",
+    classicIntro1: "Adivina nombres de Digimon hasta dar con el de hoy.",
     classicIntro2:
-      "Cada intento llena una fila de retroalimentación sobre Digimon, Generación, Atributo, Elementos, Tipo, Personalidad base y Rasgos. Usa esas pistas para acotar el campo.",
-    classicReset:
-      "Resuelve el puzzle con la menor cantidad de intentos posible. Un nuevo reto se desbloquea a medianoche, hora de las Montañas (MDT).",
-    classicCluesIntro:
-      "Las pistas extra se desbloquean a medida que sigues adivinando. Toca una pista para mostrarla.",
-    classicElementsIntro:
-      "Cada intento se compara en estos campos de Digimon. Los valores abajo son todas las opciones que pueden aparecer en el modo Clásico.",
+      "Cada intento muestra pistas de Generación, Atributo, Elementos, Tipo, Personalidad y Rasgos.",
+    classicReset: "Menos intentos es mejor. Nuevo puzzle a medianoche MDT.",
+    classicCluesIntro: "Se desbloquean al adivinar — tócalas para verlas.",
+    classicElementsIntro: "Todas las opciones posibles en Clásico:",
     generation: "Generación",
     attribute: "Atributo",
     type: "Tipo",
     basePersonality: "Personalidad base",
     traits: "Rasgos",
-    greenExact: "significa que ese elemento coincide exactamente con la respuesta.",
-    orangePartial:
-      "significa coincidencia parcial; por ejemplo, un rasgo compartido cuando la lista completa no coincide.",
-    redMiss: "significa que tu intento y la respuesta no comparten nada en ese elemento.",
-    elementsYellowPartial:
-      "en Elementos significa que tu intento comparte al menos un elemento de combate con la respuesta, pero no el conjunto completo.",
-    generationArrows:
-      "En Generación, pueden aparecer flechas cuando la etapa es incorrecta: hacia arriba si la respuesta evoluciona más adelante en la línea, o hacia abajo si está antes.",
-    digipathIntro1:
-      "Cada día, un Digimon está oculto en el árbol de Ruta de Digivolución. Escribe un nombre y envía intentos hasta encontrarlo.",
-    digipathIntro2:
-      "Cada intento se convierte en una tarjeta de resultado coloreada que indica si fue correcto, incorrecto o comparte las listas de evolución de la respuesta.",
-    digipathReset:
-      "Resuélvelo con la menor cantidad de intentos posible. Un nuevo árbol llega a medianoche, hora de las Montañas (MDT).",
-    digipathGreen: "significa que encontraste al Digimon misterioso.",
-    digipathRed: "significa que ese intento es incorrecto.",
-    digipathYellow:
-      "significa un Digimon distinto con exactamente las mismas listas de evoluciona desde y evoluciona hacia que la respuesta.",
-    treeIntro:
-      "El árbol se centra en un Digimon misterioso oculto marcado con ?.",
-    treeAbove:
-      "Arriba del ? están las post-evoluciones: hacia qué evoluciona el Digimon misterioso.",
-    treeBelow:
-      "Abajo del ? están las pre-evoluciones: de qué evoluciona el Digimon misterioso.",
-    digipathCluesIntro:
-      "Las pistas extra se desbloquean en el nodo misterioso. Actívalas cuando estén disponibles.",
-    homeIntro1:
-      "Cada día hay un nuevo puzzle de Digimon en cada modo. Elige Clásico o Ruta de Digivolución debajo del logo y empieza a adivinar.",
-    homeIntro2:
-      "Abre Cómo jugar en la página de un modo para ver reglas, pistas y retroalimentación específicas de ese juego.",
+    greenExact: "coincidencia exacta",
+    orangePartial: "coincidencia parcial",
+    redMiss: "sin coincidencia",
+    elementsYellowPartial: "Elementos: algunos compartidos, no todos",
+    generationArrows: "Flechas de Generación: ↑ la respuesta es mayor, ↓ es menor",
+    digipathIntro1: "Encuentra el Digimon oculto en el árbol de evolución de hoy.",
+    digipathIntro2: "Cada intento muestra una tarjeta de resultado coloreada.",
+    digipathReset: "Menos intentos es mejor. Nuevo árbol a medianoche MDT.",
+    digipathGreen: "correcto",
+    digipathRed: "incorrecto",
+    digipathYellow: "mismas listas de evoluciona desde / evoluciona hacia",
+    treeIntro: "El ? del centro es el Digimon misterioso.",
+    treeAbove: "Arriba: hacia qué evoluciona",
+    treeBelow: "Abajo: de qué evoluciona",
+    digipathCluesIntro: "Se desbloquean en el nodo misterioso — tócalas para activarlas.",
+    unlimited: "Ilimitado",
+    unlimitedIntro: "Modo práctica con puntuación y racha propias — aparte del Diario.",
+    unlimitedScoreTitle: "Puntuación",
+    unlimitedScore: "Empiezas con 100 (la puntuación mostrada no baja de 0).",
+    unlimitedWrongLabel: "Intento fallido",
+    unlimitedWrongCost: "−5",
+    unlimitedCorrectLabel: "Acierto",
+    unlimitedCorrectCost: "+60",
+    unlimitedStreakTitle: "Racha",
+    unlimitedStreak:
+      "Digimon resueltos seguidos. Se borra y la partida termina (fin de partida) solo si un fallo bajaría tu puntuación de 0 — no por llegar exactamente a 0 ni por comprar pistas.",
+    unlimitedHintsTitle: "Pistas",
+    unlimitedHints: "Cómpralas cuando quieras si te alcanza:",
+    unlimitedHintSignature: "−15",
+    unlimitedHintSilhouette: "−15",
+    unlimitedHintDescription: "−30",
+    unlimitedHintFirstLetter: "−60",
+    unlimitedContinueTitle: "Continuar",
+    unlimitedNextDigimon:
+      "Acierto → pulsa Siguiente Digimon para continuar (mantiene puntuación/racha).",
+    unlimitedReset:
+      "REINICIAR pide confirmación y reinicia a 100. Tras el fin de partida, REINICIAR empieza una nueva.",
+    homeIntro1: "Elige Clásico o Ruta de Digivolución — cada uno tiene un Digimon diario.",
+    homeIntro2: "Abre Cómo jugar en un modo para ver sus reglas.",
   },
 };
 

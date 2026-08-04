@@ -7,6 +7,8 @@ import type { GameMode } from "@/lib/game-session";
 
 export type StreakRecord = {
   streak: number;
+  /** Best consecutive-day streak ever reached for this mode. */
+  highestStreak: number;
   lastCompletedDayKey: string | null;
 };
 
@@ -14,6 +16,7 @@ const STORAGE_KEY = "digidle-streak";
 
 const defaultRecord = (): StreakRecord => ({
   streak: 0,
+  highestStreak: 0,
   lastCompletedDayKey: null,
 });
 
@@ -38,11 +41,18 @@ function loadAllStreaks(): Record<GameMode, StreakRecord> {
 
     const readMode = (mode: GameMode): StreakRecord => {
       const stored = parsed[mode];
+      const streak =
+        typeof stored?.streak === "number" && stored.streak >= 0
+          ? stored.streak
+          : 0;
+      const storedHighest =
+        typeof stored?.highestStreak === "number" && stored.highestStreak >= 0
+          ? stored.highestStreak
+          : 0;
       return {
-        streak:
-          typeof stored?.streak === "number" && stored.streak >= 0
-            ? stored.streak
-            : 0,
+        streak,
+        // Seed from current streak so existing players keep their peak.
+        highestStreak: Math.max(storedHighest, streak),
         lastCompletedDayKey:
           typeof stored?.lastCompletedDayKey === "string"
             ? stored.lastCompletedDayKey
@@ -84,6 +94,11 @@ export function getDisplayStreak(mode: GameMode, from = new Date()): number {
   return 0;
 }
 
+/** Best daily streak ever recorded for this mode (local). */
+export function getHighestStreak(mode: GameMode): number {
+  return loadAllStreaks()[mode].highestStreak;
+}
+
 /** Record a daily puzzle win and return the updated streak. */
 export function recordDailyWin(mode: GameMode, from = new Date()): number {
   const today = getDailyDayKey(from);
@@ -98,7 +113,11 @@ export function recordDailyWin(mode: GameMode, from = new Date()): number {
   const streak =
     record.lastCompletedDayKey === yesterday ? record.streak + 1 : 1;
 
-  all[mode] = { streak, lastCompletedDayKey: today };
+  all[mode] = {
+    streak,
+    highestStreak: Math.max(record.highestStreak, streak),
+    lastCompletedDayKey: today,
+  };
   saveAllStreaks(all);
   return streak;
 }

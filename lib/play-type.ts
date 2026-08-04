@@ -1,7 +1,7 @@
 import type { GameMode } from "@/lib/game-session";
 
 /** Flip to true when unlimited mode is ready to ship. */
-export const UNLIMITED_MODE_ENABLED = false;
+export const UNLIMITED_MODE_ENABLED = true;
 
 export type PlayType = "daily" | "unlimited";
 

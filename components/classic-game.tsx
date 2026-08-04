@@ -7,8 +7,10 @@ import { ClassicCluePanel } from "@/components/classic-clue-panel";
 import { ClassicGuessResults } from "@/components/classic-guess-results";
 import { DevSetTargetButton } from "@/components/dev-set-target-button";
 import { UnlimitedNewRandomButton } from "@/components/unlimited-new-random-button";
+import { UnlimitedGameOverSummary } from "@/components/unlimited-game-over-summary";
 import { useDailyStatsSync } from "@/components/use-daily-stats-sync";
 import { useDailyStreakSync } from "@/components/use-daily-streak";
+import { useUnlimitedPlayerSync } from "@/components/use-unlimited-player-sync";
 import { useSpriteRain } from "@/components/sprite-rain-provider";
 import {
   useGameSession,
@@ -27,13 +29,32 @@ import { shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
 import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
+import type { ClassicClueId } from "@/lib/classic-clues";
+import {
+  applyUnlimitedCorrectGuess,
+  applyUnlimitedWrongGuess,
+  beginUnlimitedNextRound,
+  createUnlimitedEconomy,
+  normalizeUnlimitedEconomy,
+  purchaseUnlimitedHint,
+} from "@/lib/unlimited-points";
+import {
+  notifyUnlimitedStatsUpdated,
+  recordUnlimitedStatsEvent,
+  syncUnlimitedStatsPeaks,
+} from "@/lib/unlimited-stats";
 
 export function ClassicGame() {
   const { settings, updateSession } = useGameSettings();
   const t = useTranslations();
   const playType = usePlayType("classic");
   const { triggerSpriteRain } = useSpriteRain();
-  const { answer, guesses } = useGameSession("classic");
+  const session = useGameSession("classic");
+  const { answer, guesses } = session;
+  const unlimitedEconomy =
+    playType === "unlimited"
+      ? normalizeUnlimitedEconomy(session.unlimitedEconomy)
+      : null;
   const listboxId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -45,6 +66,7 @@ export function ClassicGame() {
   const [revealGuessId, setRevealGuessId] = useState<number | null>(null);
 
   const won = guesses.some((g) => g.correct.name);
+  const gameOver = Boolean(unlimitedEconomy?.gameOver);
   const showIdenticalElementsMessage =
     !won && guesses.length > 0 && isIdenticalElementsGuess(guesses[0]);
   const trackStats = shouldTrackDailyStats("classic", answer.id, playType);
@@ -58,14 +80,15 @@ export function ClassicGame() {
     [query, guessedIds],
   );
 
-  const showDropdown = open && query.trim().length > 0 && !won;
+  const showDropdown = open && query.trim().length > 0 && !won && !gameOver;
 
   useDailyStatsSync("classic", guesses.length, won, trackStats);
   useDailyStreakSync("classic", won, answer.id, playType);
+  useUnlimitedPlayerSync("classic", guesses.length, playType === "unlimited");
 
   const submitGuess = useCallback(
     (name?: string) => {
-      if (won) return;
+      if (won || gameOver) return;
 
       const trimmed = (name ?? query).trim();
       if (!trimmed) {
@@ -84,24 +107,66 @@ export function ClassicGame() {
       setError(null);
       setRevealGuessId(digimon.id);
       const result = evaluateGuess(digimon, answer);
-      updateSession("classic", (session) => ({
-        ...session,
-        guesses: [result, ...session.guesses],
-      }));
+      updateSession("classic", (current) => {
+        const economy =
+          playType === "unlimited"
+            ? normalizeUnlimitedEconomy(current.unlimitedEconomy)
+            : null;
+        const nextEconomy = economy
+          ? result.correct.name
+            ? applyUnlimitedCorrectGuess(economy)
+            : applyUnlimitedWrongGuess(economy)
+          : null;
+        if (nextEconomy) {
+          recordUnlimitedStatsEvent("classic", {
+            score: nextEconomy.points,
+            streak: nextEconomy.roundsWon,
+            correct: Boolean(result.correct.name),
+            attemptsThisRun: current.guesses.length + 1,
+          });
+          notifyUnlimitedStatsUpdated();
+        }
+        return {
+          ...current,
+          guesses: [result, ...current.guesses],
+          unlimitedEconomy: nextEconomy,
+        };
+      });
       setQuery("");
       setOpen(false);
       setHighlightIndex(-1);
       inputRef.current?.focus();
     },
-    [query, won, guessedIds, updateSession, answer, t],
+    [query, won, gameOver, guessedIds, updateSession, answer, playType, t],
+  );
+
+  const purchaseHint = useCallback(
+    (clueId: ClassicClueId) => {
+      if (playType !== "unlimited") return;
+      updateSession("classic", (current) => {
+        const nextEconomy = purchaseUnlimitedHint(
+          normalizeUnlimitedEconomy(current.unlimitedEconomy),
+          clueId,
+        );
+        syncUnlimitedStatsPeaks("classic", {
+          score: nextEconomy.points,
+          streak: nextEconomy.roundsWon,
+        });
+        notifyUnlimitedStatsUpdated();
+        return {
+          ...current,
+          unlimitedEconomy: nextEconomy,
+        };
+      });
+    },
+    [playType, updateSession],
   );
 
   const handleRevealComplete = useCallback(
     (correct: boolean) => {
       setRevealGuessId(null);
-      if (correct) {
-        triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
-      }
+      if (!correct) return;
+      triggerSpriteRain(CORRECT_GUESS_SPRITE_COUNT);
     },
     [triggerSpriteRain],
   );
@@ -135,11 +200,36 @@ export function ClassicGame() {
     submitGuess,
   ]);
 
+  const advanceUnlimitedRound = useCallback(() => {
+    if (playType !== "unlimited") return;
+    updateSession("classic", (current) => {
+      const economy = normalizeUnlimitedEconomy(current.unlimitedEconomy);
+      if (economy.gameOver) return current;
+
+      return {
+        ...current,
+        answer: getRandomAnswer(current.answer.id),
+        guesses: [],
+        unlimitedEconomy: beginUnlimitedNextRound(economy),
+      };
+    });
+    setRevealGuessId(null);
+    setQuery("");
+    setError(null);
+    setOpen(false);
+    setHighlightIndex(-1);
+    inputRef.current?.focus();
+  }, [playType, updateSession]);
+
   const newRandomPuzzle = useCallback(() => {
-    updateSession("classic", (session) => ({
-      ...session,
-      answer: getRandomAnswer(session.answer.id),
+    updateSession("classic", (current) => ({
+      ...current,
+      answer: getRandomAnswer(current.answer.id),
       guesses: [],
+      unlimitedEconomy:
+        playType === "unlimited"
+          ? createUnlimitedEconomy()
+          : current.unlimitedEconomy,
     }));
     setRevealGuessId(null);
     setQuery("");
@@ -147,7 +237,7 @@ export function ClassicGame() {
     setOpen(false);
     setHighlightIndex(-1);
     inputRef.current?.focus();
-  }, [updateSession]);
+  }, [updateSession, playType]);
 
   useEffect(() => {
     setHighlightIndex(-1);
@@ -220,25 +310,38 @@ export function ClassicGame() {
         </div>
       ) : null}
 
-      <ClassicCluePanel answer={answer} guessCount={guesses.length} />
+      <ClassicCluePanel
+        answer={answer}
+        guessCount={guesses.length}
+        playType={playType}
+        unlimitedEconomy={unlimitedEconomy}
+        onPurchaseHint={purchaseHint}
+      />
 
       {!won || playType === "unlimited" ? (
       <div className="flex w-full justify-center">
         <div
           ref={containerRef}
           className={`relative w-full max-w-sm${
-            playType === "unlimited" && won ? " min-h-[2.875rem]" : ""
+            playType === "unlimited"
+              ? " max-sm:flex max-sm:items-stretch max-sm:gap-2"
+              : ""
+          }${
+            playType === "unlimited" && (won || gameOver) ? " min-h-[2.875rem]" : ""
           }`}
         >
           {playType === "unlimited" ? (
-            <div className="absolute right-full top-0 mr-2 flex h-full min-h-[inherit] items-stretch">
+            <div className="absolute right-full top-0 mr-2 flex h-full min-h-[inherit] items-stretch max-sm:static max-sm:mr-0 max-sm:self-stretch">
               <UnlimitedNewRandomButton
                 onClick={newRandomPuzzle}
                 label={t.game.newRandom}
+                confirmLabel={gameOver ? undefined : t.game.confirmReset}
+                variant="danger"
               />
             </div>
           ) : null}
-        {!won ? (
+        <div className="relative min-w-0 flex-1">
+        {!won && !gameOver ? (
         <form
           className="flex items-stretch gap-2"
           onSubmit={(e) => {
@@ -291,6 +394,19 @@ export function ClassicGame() {
             />
           </button>
         </form>
+        ) : playType === "unlimited" && won && !gameOver ? (
+          <UnlimitedNewRandomButton
+            onClick={advanceUnlimitedRound}
+            label={t.game.nextDigimon}
+            variant="primary"
+          />
+        ) : playType === "unlimited" && gameOver ? (
+          <div
+            className="flex min-h-[2.875rem] w-full items-center justify-center border-2 border-[#c9a86a]/60 bg-[#141414] px-3 py-2.5 text-center text-sm font-bold uppercase tracking-wide text-[#e74c3c]"
+            role="status"
+          >
+            {t.game.unlimitedGameOver}
+          </div>
         ) : null}
 
         {!won && error ? (
@@ -355,12 +471,18 @@ export function ClassicGame() {
           </ul>
         ) : null}
         </div>
+        </div>
       </div>
       ) : null}
 
-      {won ? (
+      {playType === "unlimited" && gameOver ? (
+        <UnlimitedGameOverSummary
+          bestScore={unlimitedEconomy?.runBestScore ?? 0}
+          longestStreak={unlimitedEconomy?.runBestStreak ?? 0}
+        />
+      ) : playType === "daily" && won ? (
         <p className="mt-4 text-center text-base font-bold text-[#ffcb05]">
-          {playType === "daily" ? t.game.winMessage : t.game.winMessageUnlimited}
+          {t.game.winMessage}
         </p>
       ) : null}
 

@@ -7,11 +7,18 @@ import { DailyStreakBadge } from "@/components/daily-streak-badge";
 import { GameModal } from "@/components/game-modal";
 import { HowToPlayContent } from "@/components/how-to-play-content";
 import { PlayTypeToggle } from "@/components/play-type-toggle";
+import { UnlimitedPointsBadge } from "@/components/unlimited-points-badge";
+import { UnlimitedStatsContent } from "@/components/unlimited-stats-content";
 import {
+  useGameSession,
   usePlayType,
   useTranslations,
 } from "@/components/game-settings-provider";
 import type { GameMode } from "@/lib/game-session";
+import {
+  createUnlimitedEconomy,
+  normalizeUnlimitedEconomy,
+} from "@/lib/unlimited-points";
 
 const HOW_TO_PLAY_ICON_SRC = "/images/other/book icon.png";
 const STATS_ICON_SRC = "/images/other/stats icon.png";
@@ -32,8 +39,15 @@ type GamePanelActionsProps = {
 export function GamePanelActions({ mode }: GamePanelActionsProps) {
   const t = useTranslations();
   const playType = usePlayType(mode);
+  const session = useGameSession(mode);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
   const [statsOpen, setStatsOpen] = useState(false);
+  const unlimitedEconomy =
+    playType === "unlimited"
+      ? normalizeUnlimitedEconomy(
+          session.unlimitedEconomy ?? createUnlimitedEconomy(),
+        )
+      : null;
 
   return (
     <>
@@ -43,53 +57,61 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
         </div>
         <div className="mx-auto flex items-center gap-2 sm:gap-3">
           <div className="group relative">
-              <span aria-hidden className={panelIconHoverLabelClass}>
-                {t.panel.howToPlay}
-              </span>
-              <button
-                type="button"
-                onClick={() => setHowToPlayOpen(true)}
-                className={panelIconButtonClass}
-                aria-haspopup="dialog"
-                aria-expanded={howToPlayOpen}
-                aria-label={t.panel.howToPlay}
-              >
-                <Image
-                  src={HOW_TO_PLAY_ICON_SRC}
-                  alt=""
-                  width={28}
-                  height={28}
-                  aria-hidden
-                  className="h-7 w-7 object-contain brightness-0 invert"
-                />
-              </button>
-            </div>
-            <div className="group relative">
-              <span aria-hidden className={panelIconHoverLabelClass}>
-                {t.panel.stats}
-              </span>
-              <button
-                type="button"
-                onClick={() => setStatsOpen(true)}
-                className={panelIconButtonClass}
-                aria-haspopup="dialog"
-                aria-expanded={statsOpen}
-                aria-label={t.panel.stats}
-              >
-                <Image
-                  src={STATS_ICON_SRC}
-                  alt=""
-                  width={28}
-                  height={28}
-                  aria-hidden
-                  className="h-7 w-7 object-contain brightness-0 invert"
-                />
-              </button>
-            </div>
+            <span aria-hidden className={panelIconHoverLabelClass}>
+              {t.panel.howToPlay}
+            </span>
+            <button
+              type="button"
+              onClick={() => setHowToPlayOpen(true)}
+              className={panelIconButtonClass}
+              aria-haspopup="dialog"
+              aria-expanded={howToPlayOpen}
+              aria-label={t.panel.howToPlay}
+            >
+              <Image
+                src={HOW_TO_PLAY_ICON_SRC}
+                alt=""
+                width={28}
+                height={28}
+                aria-hidden
+                className="h-7 w-7 object-contain brightness-0 invert"
+              />
+            </button>
+          </div>
+          <div className="group relative">
+            <span aria-hidden className={panelIconHoverLabelClass}>
+              {t.panel.stats}
+            </span>
+            <button
+              type="button"
+              onClick={() => setStatsOpen(true)}
+              className={panelIconButtonClass}
+              aria-haspopup="dialog"
+              aria-expanded={statsOpen}
+              aria-label={t.panel.stats}
+            >
+              <Image
+                src={STATS_ICON_SRC}
+                alt=""
+                width={28}
+                height={28}
+                aria-hidden
+                className="h-7 w-7 object-contain brightness-0 invert"
+              />
+            </button>
+          </div>
           <div className={panelIconSlotClass}>
             {playType === "daily" ? <DailyStreakBadge mode={mode} /> : null}
           </div>
         </div>
+        {unlimitedEconomy ? (
+          <div className="absolute right-3 top-1/2 z-10 -translate-y-1/2">
+            <UnlimitedPointsBadge
+              points={unlimitedEconomy.points}
+              streak={unlimitedEconomy.roundsWon}
+            />
+          </div>
+        ) : null}
       </div>
 
       <GameModal
@@ -105,7 +127,11 @@ export function GamePanelActions({ mode }: GamePanelActionsProps) {
         onClose={() => setStatsOpen(false)}
         title={t.panel.statsTitle}
       >
-        <DailyStatsContent mode={mode} />
+        {playType === "unlimited" ? (
+          <UnlimitedStatsContent mode={mode} />
+        ) : (
+          <DailyStatsContent mode={mode} />
+        )}
       </GameModal>
     </>
   );

@@ -36,6 +36,16 @@ function HowToPlaySection({
   );
 }
 
+function BulletList({ items }: { items: ReactNode[] }) {
+  return (
+    <ul className="list-disc space-y-1 pl-4 text-white/75">
+      {items.map((item, index) => (
+        <li key={index}>{item}</li>
+      ))}
+    </ul>
+  );
+}
+
 function ElementGroup({
   label,
   values,
@@ -104,25 +114,31 @@ function ClassicColorHints() {
   const t = useTranslations();
 
   return (
-    <ul className="list-disc space-y-1.5 pl-4 text-white/75">
-      <li>
-        <span className="font-bold text-[#3d9c46]">{t.howToPlay.colors.green}</span>{" "}
-        {t.howToPlay.greenExact}
-      </li>
-      <li>
-        <span className="font-bold text-[#e07b39]">{t.howToPlay.colors.orange}</span>{" "}
-        {t.howToPlay.orangePartial}
-      </li>
-      <li>
-        <span className="font-bold text-[#b83a3a]">{t.howToPlay.colors.red}</span>{" "}
-        {t.howToPlay.redMiss}
-      </li>
-      <li>
-        <span className="font-bold text-[#e6b800]">{t.howToPlay.colors.yellow}</span>{" "}
-        {t.howToPlay.elementsYellowPartial}
-      </li>
-      <li>{t.howToPlay.generationArrows}</li>
-    </ul>
+    <BulletList
+      items={[
+        <>
+          <span className="font-bold text-[#3d9c46]">{t.howToPlay.colors.green}</span>
+          {" — "}
+          {t.howToPlay.greenExact}
+        </>,
+        <>
+          <span className="font-bold text-[#e07b39]">{t.howToPlay.colors.orange}</span>
+          {" — "}
+          {t.howToPlay.orangePartial}
+        </>,
+        <>
+          <span className="font-bold text-[#b83a3a]">{t.howToPlay.colors.red}</span>
+          {" — "}
+          {t.howToPlay.redMiss}
+        </>,
+        <>
+          <span className="font-bold text-[#e6b800]">{t.howToPlay.colors.yellow}</span>
+          {" — "}
+          {t.howToPlay.elementsYellowPartial}
+        </>,
+        t.howToPlay.generationArrows,
+      ]}
+    />
   );
 }
 
@@ -130,20 +146,25 @@ function DigipathColorHints() {
   const t = useTranslations();
 
   return (
-    <ul className="list-disc space-y-1.5 pl-4 text-white/75">
-      <li>
-        <span className="font-bold text-[#3d9c46]">{t.howToPlay.colors.green}</span>{" "}
-        {t.howToPlay.digipathGreen}
-      </li>
-      <li>
-        <span className="font-bold text-[#b83a3a]">{t.howToPlay.colors.red}</span>{" "}
-        {t.howToPlay.digipathRed}
-      </li>
-      <li>
-        <span className="font-bold text-[#e6b800]">{t.howToPlay.colors.yellow}</span>{" "}
-        {t.howToPlay.digipathYellow}
-      </li>
-    </ul>
+    <BulletList
+      items={[
+        <>
+          <span className="font-bold text-[#3d9c46]">{t.howToPlay.colors.green}</span>
+          {" — "}
+          {t.howToPlay.digipathGreen}
+        </>,
+        <>
+          <span className="font-bold text-[#b83a3a]">{t.howToPlay.colors.red}</span>
+          {" — "}
+          {t.howToPlay.digipathRed}
+        </>,
+        <>
+          <span className="font-bold text-[#e6b800]">{t.howToPlay.colors.yellow}</span>
+          {" — "}
+          {t.howToPlay.digipathYellow}
+        </>,
+      ]}
+    />
   );
 }
 
@@ -152,11 +173,102 @@ function DigipathTreeSection() {
 
   return (
     <HowToPlaySection title={t.howToPlay.theTree}>
-      <p className="text-white/75">{t.howToPlay.treeIntro}</p>
-      <ul className="list-disc space-y-1.5 pl-4 text-white/75">
-        <li>{t.howToPlay.treeAbove}</li>
-        <li>{t.howToPlay.treeBelow}</li>
-      </ul>
+      <BulletList
+        items={[
+          t.howToPlay.treeIntro,
+          t.howToPlay.treeAbove,
+          t.howToPlay.treeBelow,
+        ]}
+      />
+    </HowToPlaySection>
+  );
+}
+
+function UnlimitedHowToPlaySection({
+  variant,
+}: {
+  variant: "classic" | "digivolutionpath";
+}) {
+  const t = useTranslations();
+
+  const hintItems =
+    variant === "classic"
+      ? [
+          <>
+            <span className="font-bold text-white">{t.clues.signatureMove}</span>
+            {` ${t.howToPlay.unlimitedHintSignature}`}
+          </>,
+          <>
+            <span className="font-bold text-white">{t.clues.description}</span>
+            {` ${t.howToPlay.unlimitedHintDescription}`}
+          </>,
+          <>
+            <span className="font-bold text-white">{t.clues.firstLetter}</span>
+            {` ${t.howToPlay.unlimitedHintFirstLetter}`}
+          </>,
+        ]
+      : [
+          <>
+            <span className="font-bold text-white">{t.clues.silhouette}</span>
+            {` ${t.howToPlay.unlimitedHintSilhouette}`}
+          </>,
+          <>
+            <span className="font-bold text-white">{t.clues.description}</span>
+            {` ${t.howToPlay.unlimitedHintDescription}`}
+          </>,
+          <>
+            <span className="font-bold text-white">{t.clues.firstLetter}</span>
+            {` ${t.howToPlay.unlimitedHintFirstLetter}`}
+          </>,
+        ];
+
+  return (
+    <HowToPlaySection title={t.howToPlay.unlimited}>
+      <p className="text-white/75">{t.howToPlay.unlimitedIntro}</p>
+
+      <div className="space-y-3.5">
+        <div className="space-y-1.5">
+          <p className="font-bold text-white">{t.howToPlay.unlimitedScoreTitle}</p>
+          <BulletList
+            items={[
+              t.howToPlay.unlimitedScore,
+              <>
+                <span className="font-bold text-white">
+                  {t.howToPlay.unlimitedWrongLabel}
+                </span>
+                {`: ${t.howToPlay.unlimitedWrongCost}`}
+              </>,
+              <>
+                <span className="font-bold text-white">
+                  {t.howToPlay.unlimitedCorrectLabel}
+                </span>
+                {`: ${t.howToPlay.unlimitedCorrectCost}`}
+              </>,
+            ]}
+          />
+        </div>
+
+        <div className="space-y-1.5 border-t border-white/10 pt-3">
+          <p className="font-bold text-white">{t.howToPlay.unlimitedStreakTitle}</p>
+          <BulletList items={[t.howToPlay.unlimitedStreak]} />
+        </div>
+
+        <div className="space-y-1.5 border-t border-white/10 pt-3">
+          <p className="font-bold text-white">{t.howToPlay.unlimitedHintsTitle}</p>
+          <p className="text-white/75">{t.howToPlay.unlimitedHints}</p>
+          <BulletList items={hintItems} />
+        </div>
+
+        <div className="space-y-1.5 border-t border-white/10 pt-3">
+          <p className="font-bold text-white">{t.howToPlay.unlimitedContinueTitle}</p>
+          <BulletList
+            items={[
+              t.howToPlay.unlimitedNextDigimon,
+              t.howToPlay.unlimitedReset,
+            ]}
+          />
+        </div>
+      </div>
     </HowToPlaySection>
   );
 }
@@ -168,26 +280,28 @@ export function HowToPlayContent({ variant }: HowToPlayContentProps) {
     return (
       <div className="space-y-5">
         <HowToPlaySection title={t.howToPlay.howToPlay}>
-          <p>{t.howToPlay.classicIntro1}</p>
-          <p>{t.howToPlay.classicIntro2}</p>
+          <BulletList
+            items={[
+              t.howToPlay.classicIntro1,
+              t.howToPlay.classicIntro2,
+              t.howToPlay.classicReset,
+            ]}
+          />
           <ClassicColorHints />
-          <p className="text-white/75">{t.howToPlay.classicReset}</p>
         </HowToPlaySection>
 
         <HowToPlaySection title={t.howToPlay.clues}>
-          <p className="text-white/75">{t.howToPlay.classicCluesIntro}</p>
-          <ul className="list-disc space-y-1 pl-4 text-white/75">
-            <li>
-              <span className="font-bold text-white">{t.clues.signatureMove}</span>
-            </li>
-            <li>
-              <span className="font-bold text-white">{t.clues.description}</span>
-            </li>
-            <li>
-              <span className="font-bold text-white">{t.clues.firstLetter}</span>
-            </li>
-          </ul>
+          <BulletList
+            items={[
+              t.howToPlay.classicCluesIntro,
+              <span className="font-bold text-white">{t.clues.signatureMove}</span>,
+              <span className="font-bold text-white">{t.clues.description}</span>,
+              <span className="font-bold text-white">{t.clues.firstLetter}</span>,
+            ]}
+          />
         </HowToPlaySection>
+
+        <UnlimitedHowToPlaySection variant="classic" />
 
         <ClassicElementsSection />
       </div>
@@ -198,36 +312,37 @@ export function HowToPlayContent({ variant }: HowToPlayContentProps) {
     return (
       <div className="space-y-5">
         <HowToPlaySection title={t.howToPlay.howToPlay}>
-          <p>{t.howToPlay.digipathIntro1}</p>
-          <p className="text-white/75">{t.howToPlay.digipathIntro2}</p>
+          <BulletList
+            items={[
+              t.howToPlay.digipathIntro1,
+              t.howToPlay.digipathIntro2,
+              t.howToPlay.digipathReset,
+            ]}
+          />
           <DigipathColorHints />
-          <p className="text-white/75">{t.howToPlay.digipathReset}</p>
         </HowToPlaySection>
 
         <DigipathTreeSection />
 
         <HowToPlaySection title={t.howToPlay.clues}>
-          <p className="text-white/75">{t.howToPlay.digipathCluesIntro}</p>
-          <ul className="list-disc space-y-1 pl-4 text-white/75">
-            <li>
-              <span className="font-bold text-white">{t.clues.silhouette}</span>
-            </li>
-            <li>
-              <span className="font-bold text-white">{t.clues.description}</span>
-            </li>
-            <li>
-              <span className="font-bold text-white">{t.clues.firstLetter}</span>
-            </li>
-          </ul>
+          <BulletList
+            items={[
+              t.howToPlay.digipathCluesIntro,
+              <span className="font-bold text-white">{t.clues.silhouette}</span>,
+              <span className="font-bold text-white">{t.clues.description}</span>,
+              <span className="font-bold text-white">{t.clues.firstLetter}</span>,
+            ]}
+          />
         </HowToPlaySection>
+
+        <UnlimitedHowToPlaySection variant="digivolutionpath" />
       </div>
     );
   }
 
   return (
     <div className="space-y-4">
-      <p>{t.howToPlay.homeIntro1}</p>
-      <p className="text-white/75">{t.howToPlay.homeIntro2}</p>
+      <BulletList items={[t.howToPlay.homeIntro1, t.howToPlay.homeIntro2]} />
     </div>
   );
 }

@@ -29,6 +29,7 @@ export function GuessDigimonPortrait({
         alt=""
         sizes={sizes}
         className={className}
+        glow
       />
       <span aria-hidden className={nameOverlayClass}>
         {digimon.name}

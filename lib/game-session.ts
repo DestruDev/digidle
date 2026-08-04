@@ -2,6 +2,7 @@ import type { GuessResult } from "@/lib/classic-game";
 import type { DigivolutionPathGuess } from "@/lib/digivolution-path-game";
 import type { Digimon } from "@/lib/digimon";
 import type { PlayType } from "@/lib/play-type";
+import type { UnlimitedEconomy } from "@/lib/unlimited-points";
 
 export type GameMode = "classic" | "digivolutionpath";
 
@@ -17,6 +18,8 @@ export type GameSession = {
   evolvesTo: string[];
   /** Digivolution path mode guesses. */
   digivolutionGuesses: DigivolutionPathGuess[];
+  /** Points wallet for unlimited mode only; null/undefined for daily. */
+  unlimitedEconomy?: UnlimitedEconomy | null;
 };
 
 export type ModeSessions = Record<PlayType, GameSession | null>;
