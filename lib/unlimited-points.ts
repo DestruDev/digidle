@@ -2,7 +2,7 @@ import type { ClassicClueId } from "@/lib/classic-clues";
 import type { DigivolutionPathClueId } from "@/lib/digivolution-path-clues";
 
 export const UNLIMITED_STARTING_POINTS = 100;
-export const UNLIMITED_WRONG_GUESS_COST = 5;
+export const UNLIMITED_WRONG_GUESS_COST = 3;
 export const UNLIMITED_CORRECT_GUESS_REWARD = 60;
 export const UNLIMITED_DISPLAY_CAP = 99_999;
 
