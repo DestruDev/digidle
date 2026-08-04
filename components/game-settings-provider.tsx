@@ -120,6 +120,28 @@ function ensureCurrentSessions(loaded: GameSessions): GameSessions {
   return next;
 }
 
+/** Create any missing session for the active play type of each mode. */
+function ensureSessionsForPlayTypes(
+  sessions: GameSessions,
+  playTypeByMode: GameSettings["playTypeByMode"],
+): GameSessions {
+  let changed = false;
+  const next: GameSessions = {
+    classic: { ...sessions.classic },
+    digivolutionpath: { ...sessions.digivolutionpath },
+  };
+
+  for (const mode of GAME_MODES) {
+    const playType = getEffectivePlayType(playTypeByMode, mode);
+    if (!next[mode][playType]) {
+      next[mode][playType] = createSession(mode, playType);
+      changed = true;
+    }
+  }
+
+  return changed ? next : sessions;
+}
+
 export function GameSettingsProvider({
   children,
 }: {
@@ -131,8 +153,14 @@ export function GameSettingsProvider({
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    setSettings(loadGameSettings());
-    setSessions(ensureCurrentSessions(loadGameSessions()));
+    const loadedSettings = loadGameSettings();
+    setSettings(loadedSettings);
+    setSessions(
+      ensureSessionsForPlayTypes(
+        ensureCurrentSessions(loadGameSessions()),
+        loadedSettings.playTypeByMode,
+      ),
+    );
     setHydrated(true);
   }, []);
 
@@ -162,23 +190,9 @@ export function GameSettingsProvider({
   useEffect(() => {
     if (!hydrated) return;
 
-    setSessions((prev) => {
-      let changed = false;
-      const next: GameSessions = {
-        classic: { ...prev.classic },
-        digivolutionpath: { ...prev.digivolutionpath },
-      };
-
-      for (const mode of GAME_MODES) {
-        const playType = getEffectivePlayType(settings.playTypeByMode, mode);
-        if (!next[mode][playType]) {
-          next[mode][playType] = createSession(mode, playType);
-          changed = true;
-        }
-      }
-
-      return changed ? next : prev;
-    });
+    setSessions((prev) =>
+      ensureSessionsForPlayTypes(prev, settings.playTypeByMode),
+    );
   }, [hydrated, settings.playTypeByMode]);
 
   useEffect(() => {
@@ -211,6 +225,14 @@ export function GameSettingsProvider({
 
   const setSetting = useCallback(
     <K extends keyof GameSettings>(key: K, value: GameSettings[K]) => {
+      if (key === "playTypeByMode") {
+        const playTypeByMode = value as GameSettings["playTypeByMode"];
+        // Materialize sessions in the same update as the play-type change so
+        // useGameSession never renders against a missing unlimited session.
+        setSessions((prev) =>
+          ensureSessionsForPlayTypes(prev, playTypeByMode),
+        );
+      }
       setSettings((prev) => ({ ...prev, [key]: value }));
     },
     [],
