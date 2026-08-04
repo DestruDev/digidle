@@ -486,6 +486,7 @@ const es: Messages = {
     buyHint: "Toca para comprar",
     cannotAffordHint: "Puntuación insuficiente",
     unlimitedGameOver: "FIN DE PARTIDA",
+    unlimitedGameOverFinalScore: "Mejor puntuación",
     unlimitedGameOverLongestStreak: "Racha más larga",
     unlimitedPlayAgain: "REINICIAR",
     streak: "Racha",
