@@ -1,6 +1,6 @@
 # Digiguessr
 
-A daily Digimon guessing game built with [Next.js](https://nextjs.org). Each day brings a new puzzle in two modes—guess the answer in as few tries as you can.
+A Digimon guessing game built with [Next.js](https://nextjs.org). Each mode has a **Daily** puzzle and an **Unlimited** practice run.
 
 ## Game modes
 
@@ -27,11 +27,24 @@ One mystery Digimon hides in the daily evolution tree. The panel shows what it c
 
 Silhouette and first-letter clues unlock on the mystery node over time.
 
-## Daily puzzles
+## Daily and Unlimited
+
+Each mode can be played as **Daily** or **Unlimited** (toggle on the mode page).
+
+### Daily
 
 - A new puzzle arrives each day at **midnight Mountain Time (MDT)**.
 - **Classic** and **Digivolution Path** each get their own daily target.
-- Stats (players, attempts, average guesses) are tracked per mode for the daily puzzle.
+- Stats track your attempts, global average attempts, unique players for that day, and your highest daily streak.
+
+### Unlimited
+
+Practice with a score and streak that stay on this device:
+
+- Start at 100. Wrong guess −3, correct guess +60. Hints can be bought with score.
+- After a correct guess, tap **Next Digimon** to continue. **RESET** starts a new run at 100.
+- A wrong guess that would drop score below 0 ends the run (game over).
+- Stats track Digimon guessed, unique players for that day, and highest score/streak. Player counts reset at the same MDT midnight as Daily.
 
 ## Getting started
 
@@ -71,10 +84,11 @@ npm run silhouette        # generate silhouette images
 | `lib/` | Game logic, stats, daily answer selection |
 | `public/images/` | Portraits, silhouettes, UI assets |
 | `app/api/stats/classic/` | Daily stats API |
+| `app/api/stats/unlimited/` | Unlimited unique-player count API |
 
 ## Deployment notes
 
-Daily stats need durable storage on serverless hosts like Vercel. Locally, stats are saved to `data/daily-classic-stats.json`. In production, stats use a connected Redis database when one of these is set:
+Shared player counts need durable storage on serverless hosts like Vercel. Locally, Daily stats are saved to `data/daily-classic-stats.json` and Unlimited player counts to `data/unlimited-stats.json`. Personal Unlimited score/streak stats stay in the browser (`localStorage`). In production, player counts use a connected Redis database when one of these is set:
 
 - `REDIS_URL` (Official Redis on Vercel)
 - `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (Upstash)
@@ -85,7 +99,7 @@ Daily stats need durable storage on serverless hosts like Vercel. Locally, stats
 2. Confirm env vars appear under **Settings → Environment Variables** (`REDIS_URL` or `UPSTASH_REDIS_REST_*`).
 3. Redeploy.
 
-Without Redis configured on Vercel, the stats API runs but counts reset on every request because the server filesystem is ephemeral.
+Without Redis configured on Vercel, the stats APIs run but counts reset on every request because the server filesystem is ephemeral.
 
 Stats use a random `localStorage` player ID in the browser—no login required.
 
