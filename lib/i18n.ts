@@ -318,8 +318,8 @@ const en: Messages = {
   },
   stats: {
     players: "Players",
-    playersDaily: "Players (Daily)",
-    playersUnlimited: "Players (Unlimited)",
+    playersDaily: "Players Today (Daily)",
+    playersUnlimited: "Players Today (Unlimited)",
     attempts: "Attempts",
     averageGuesses: "Average attempts (Global)",
     yesterdaysDigimon: "Yesterday's Digimon",
@@ -524,8 +524,8 @@ const es: Messages = {
   },
   stats: {
     players: "Jugadores",
-    playersDaily: "Jugadores (Diario)",
-    playersUnlimited: "Jugadores (Ilimitado)",
+    playersDaily: "Jugadores hoy (Diario)",
+    playersUnlimited: "Jugadores hoy (Ilimitado)",
     attempts: "Intentos",
     averageGuesses: "Promedio de intentos (Global)",
     yesterdaysDigimon: "Digimon de ayer",

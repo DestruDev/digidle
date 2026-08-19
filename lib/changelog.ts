@@ -8,6 +8,17 @@ export type ChangelogRelease = {
 /** Newest first. */
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-08-18",
+    items: {
+      en: [
+        "Stats: player counts now read Players Today (Daily) or Players Today (Unlimited).",
+      ],
+      es: [
+        "Estadísticas: el recuento de jugadores ahora dice Jugadores hoy (Diario) o Jugadores hoy (Ilimitado).",
+      ],
+    },
+  },
+  {
     date: "2026-08-03",
     items: {
       en: [
