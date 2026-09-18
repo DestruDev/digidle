@@ -29,7 +29,7 @@ import {
   getFeedbackRowStyles,
   digivolutionGuessToFeedbackTone,
 } from "@/lib/classic-feedback-colors";
-import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
+import { filterDigimonByQuery, type Digimon } from "@/lib/digimon";
 import { shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
 import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
@@ -81,7 +81,7 @@ export function DigivolutionPathGame() {
     [digivolutionGuesses],
   );
   const suggestions = useMemo(
-    () => filterDigimonByPrefix(query, guessedIds),
+    () => filterDigimonByQuery(query, guessedIds),
     [query, guessedIds],
   );
 

@@ -85,7 +85,7 @@ export function hasPartialTraitsMatch(
 
 export const digimonList = digimonData as Digimon[];
 
-export function filterDigimonByPrefix(
+export function filterDigimonByQuery(
   query: string,
   excludeIds: ReadonlySet<number> = new Set(),
 ): Digimon[] {
@@ -94,8 +94,14 @@ export function filterDigimonByPrefix(
 
   return digimonList
     .filter(
-      (d) =>
-        !excludeIds.has(d.id) && d.name.toLowerCase().startsWith(q),
+      (d) => !excludeIds.has(d.id) && d.name.toLowerCase().includes(q),
     )
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .sort((a, b) => {
+      const aName = a.name.toLowerCase();
+      const bName = b.name.toLowerCase();
+      const aStarts = aName.startsWith(q);
+      const bStarts = bName.startsWith(q);
+      if (aStarts !== bStarts) return aStarts ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    });
 }

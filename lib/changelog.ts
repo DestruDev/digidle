@@ -8,6 +8,17 @@ export type ChangelogRelease = {
 /** Newest first. */
 export const CHANGELOG: ChangelogRelease[] = [
   {
+    date: "2026-09-17",
+    items: {
+      en: [
+        "Guess search now finds names that contain the typed letters, not only names that start with them (e.g. grey shows BlackWarGreymon).",
+      ],
+      es: [
+        "La búsqueda de adivinanzas ahora encuentra nombres que contienen las letras escritas, no solo los que empiezan por ellas (p. ej. grey muestra BlackWarGreymon).",
+      ],
+    },
+  },
+  {
     date: "2026-08-18",
     items: {
       en: [

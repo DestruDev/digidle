@@ -27,7 +27,7 @@ import {
 import { getClassicFeedbackColors } from "@/lib/classic-feedback-colors";
 import { shouldTrackDailyStats } from "@/lib/classic-stats-client";
 import { DEV_OPTIONS_ENABLED } from "@/lib/dev-options";
-import { filterDigimonByPrefix, type Digimon } from "@/lib/digimon";
+import { filterDigimonByQuery, type Digimon } from "@/lib/digimon";
 import { CORRECT_GUESS_SPRITE_COUNT } from "@/lib/sprite-rain";
 import type { ClassicClueId } from "@/lib/classic-clues";
 import {
@@ -76,7 +76,7 @@ export function ClassicGame() {
     [guesses],
   );
   const suggestions = useMemo(
-    () => filterDigimonByPrefix(query, guessedIds),
+    () => filterDigimonByQuery(query, guessedIds),
     [query, guessedIds],
   );
 
